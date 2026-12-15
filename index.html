@@ -70,6 +70,7 @@ h1,h2,h3{line-height:1.12;font-weight:600;letter-spacing:-.01em}
 .mnav a[aria-current=page]{color:var(--palm);background:var(--palm3)}
 body{padding-bottom:70px}}
 </style>
+<a href="#" id="skipL" class="skip">Skip to content</a>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#home"><img src="img/icon-64.png" width="40" height="40" alt="" style="border-radius:10px"><span>Liwa Box<small>صندوق ليوا</small></span></a>
@@ -77,7 +78,7 @@ body{padding-bottom:70px}}
     <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search honey, dates, bakhoor…" aria-label="Search products"></label>
     <div class="tools">
       <select class="pill hidem" id="citySel" aria-label="Delivery city"></select>
-      <button class="pill" id="langBtn">عربي</button>
+      <button class="pill hidem" id="bigBtn" aria-label="Larger text" aria-pressed="false">A+</button><button class="pill" id="langBtn">عربي</button>
       <button class="pill" id="accBtn" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="accL">Sign in</span></button>
       <a class="pill cartb" href="#box" aria-label="My box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="hidem" id="boxLbl">My box</span><b id="boxN">0</b></a>
     </div>
@@ -413,6 +414,23 @@ footer p{opacity:.8;font-size:15px;max-width:44ch}
 .ib.on{background:var(--terra);color:#fff}
 .chn{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 10px}
 
+
+/* ===== v6 ===== */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--saf);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+html.big body{zoom:1.18}
+.fillc{display:grid;gap:10px;padding:18px 20px;border-radius:20px;background:var(--palm3)}
+.fillc.dark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.fillc .btn{justify-self:start}
+.fillc .houses i{background:#C9D9D1}.fillc.dark .houses i{background:rgba(255,255,255,.22)}
+.fillc .houses i.in{background:var(--palm)}.fillc.dark .houses i.in{background:var(--saf)}
+.fillc.dark .small{color:#CFE3DA}
+.pick{margin-top:18px;background:var(--amber2);border-color:transparent;display:grid;gap:4px}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;margin-top:12px}
+.runs b{display:block;font-size:17px;margin-bottom:4px}.runs p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.runs{grid-template-columns:1fr}}
+.srcs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}
+.srcs li{display:grid;gap:2px}.srcs a{font-weight:600;color:var(--palm)}.srcs span{color:var(--mut);font-size:14.5px}
 /* ===== v5 ===== */
 @media(max-width:720px){#accL{display:none}.tools{gap:6px}.tools .pill{padding:0 11px}.bar{gap:8px}.brand img{width:34px;height:34px}}
 @media(max-width:380px){.brand span{font-size:16px}}
@@ -526,7 +544,7 @@ footer p{opacity:.8;font-size:15px;max-width:44ch}
     <div><h4>Liwa Box · صندوق ليوا</h4><p id="ftxt"></p></div>
     <div><h4 id="fh1">Shop</h4><a href="#shop" data-i="n_shop">All products</a><a href="#producers" data-i="n_prod">Producers</a><a href="#palm" data-i="n_palm">Adopt a palm</a><a href="#orders" data-i="n_orders">My orders</a></div>
     <div><h4 id="fh2">For producers</h4><a href="#studio" data-i="n_studio">Producer studio</a><a href="#join" data-i="f_join">Work with us</a></div>
-    <div><h4 data-i="f_more">Liwa Box</h4><a href="#about" data-i="n_about">About Liwa Box</a><a href="#costs" data-i="f_costs">How the money works</a><a href="#card" data-i="f_card">Demo-day table card</a></div>
+    <div><h4 data-i="f_more">Liwa Box</h4><a href="#about" data-i="n_about">About Liwa Box</a><a href="#costs" data-i="f_costs">How the money works</a><a href="#card" data-i="f_card">Demo-day table card</a><a href="#" id="bigF">Larger text</a></div>
   </div>
 </footer>
 
@@ -554,7 +572,7 @@ shop_h:"Shop Liwa",shop_p:"Honey, dates and bakhoor from the families of Al Dhaf
 add:"Add",added:"Added to your box",inbox:"In box",by:"by",ask_p:"Ask {n}",size:"Size",qty:"Quantity",add_box:"Add to box",origin:"Origin",harvest:"Made",stock:"Left in stock",sold_by:"Sold by",
 prod_h:"Our producers",prod_p:"Three families, three crafts, one shared box.",visit:"Visit shop",chat_w:"Chat with {n}",listen:"Listen to {n}",follow:"Follow",following:"Following",story:"Their story",products:"Products",from_nb:"In their words",shop_of:"Shop {n}",voice_n:"Voice note",voice_ai:"Read by an AI voice",
 box_h:"My city box",box_p:"Everything you add from different producers is packed together in Liwa and travels in one trip to your city.",where:"Deliver to",leave:"Leaves Liwa",arrive:"Arrives",empty_box:"Your box is empty",empty_p:"Add something you loved at the festival.",remove:"Remove",
-save_h:"What the shared box saves you",sep:"{n} separate courier parcels",shared:"Your share of one city box",you_save:"You save {m} on delivery",assump:"Based on AED 35 per courier parcel from Liwa; AED 15 per family in a shared box.",
+save_h:"What the shared box saves you",sep:"Sent alone: {n} parcels",shared:"Your share of one city box",you_save:"You save {m} on delivery",assump:"A parcel sent alone from Liwa costs AED 37 plus VAT (Quiqup remote-area price). In the shared box: AED 15 per family, collected from your city's Liwa Box point.",
 sub:"Products",deliv:"Shared delivery",total:"Total",checkout:"Continue to checkout",
 co_h:"Delivery details",name:"Full name",phone:"Mobile number",area:"Area and building",gift:"Add a gift note (optional)",pay:"Payment",cod:"Pay on delivery (cash or card)",place:"Place order",back_box:"Back to box",req:"Please add your name, mobile and area.",
 ord_h:"Your box is booked",ord_p:"Order {id}. The producers have been told and a packer in Liwa will prepare your items.",track:"Track order",cont:"Continue shopping",
@@ -587,7 +605,7 @@ shop_h:"تسوّق من ليوا",shop_p:"عسل وتمور وبخور من عا
 add:"أضف",added:"أُضيف إلى صندوقك",inbox:"في الصندوق",by:"من",ask_p:"اسأل {n}",size:"الحجم",qty:"الكمية",add_box:"أضف إلى الصندوق",origin:"المصدر",harvest:"الإنتاج",stock:"المتوفر",sold_by:"البائع",
 prod_h:"منتجونا",prod_p:"ثلاث عائلات، ثلاث حِرف، وصندوق واحد مشترك.",visit:"زر المتجر",chat_w:"تحدّث مع {n}",listen:"استمع إلى {n}",follow:"تابِع",following:"تتابعه",story:"قصتهم",products:"المنتجات",from_nb:"بكلماتهم",shop_of:"تسوّق من {n}",voice_n:"رسالة صوتية",voice_ai:"بصوت ذكاء اصطناعي",
 box_h:"صندوق مدينتي",box_p:"كل ما تضيفه من منتجين مختلفين يُعبّأ معًا في ليوا ويسافر في رحلة واحدة إلى مدينتك.",where:"التوصيل إلى",leave:"يغادر ليوا",arrive:"يصل",empty_box:"صندوقك فارغ",empty_p:"أضف شيئًا أحببته في المهرجان.",remove:"إزالة",
-save_h:"ما يوفّره لك الصندوق المشترك",sep:"{n} طرود منفصلة",shared:"حصتك من صندوق المدينة",you_save:"توفّر {m} في التوصيل",assump:"على أساس ٣٥ درهمًا لكل طرد من ليوا، و١٥ درهمًا لكل عائلة في الصندوق المشترك.",
+save_h:"ما يوفّره لك الصندوق المشترك",sep:"إرسال منفرد: {n} طرود",shared:"حصتك من صندوق المدينة",you_save:"توفّر {m} في التوصيل",assump:"يكلّف الطرد المنفرد من ليوا ٣٧ درهمًا مع ضريبة القيمة المضافة (سعر Quiqup للمناطق النائية). في الصندوق المشترك: ١٥ درهمًا لكل عائلة، تستلم طلبها من نقطة صندوق ليوا في مدينتها.",
 sub:"المنتجات",deliv:"التوصيل المشترك",total:"المجموع",checkout:"تابع إلى الدفع",
 co_h:"تفاصيل التوصيل",name:"الاسم الكامل",phone:"رقم الجوال",area:"المنطقة والمبنى",gift:"أضف بطاقة هدية (اختياري)",pay:"الدفع",cod:"الدفع عند الاستلام (نقدًا أو بالبطاقة)",place:"أكّد الطلب",back_box:"رجوع إلى الصندوق",req:"يرجى إضافة الاسم والجوال والمنطقة.",
 ord_h:"تم حجز صندوقك",ord_p:"الطلب {id}. تم إشعار المنتجين، وسيجهّز شاب في ليوا منتجاتك.",track:"تتبّع الطلب",cont:"تابع التسوق",
@@ -892,7 +910,7 @@ function shell(){
   $("fabL").textContent=S.lang==="ar"?"اسأل دليل ليوا":"Ask Liwa Guide";
   $("ftxt").textContent=S.lang==="ar"?"عسل وتمور وبخور من عائلات ليوا، في صندوق واحد مشترك إلى مدينتك.":"Honey, dates and bakhoor from the families of Liwa, in one shared box to your city.";
   $("fh1").textContent=t("n_shop");$("fh2").textContent=S.lang==="ar"?"للمنتجين":"For producers";
-  document.querySelectorAll("footer [data-i]").forEach(a=>a.textContent=t(a.dataset.i));
+  document.querySelectorAll("footer [data-i]").forEach(a=>a.textContent=t(a.dataset.i));if($("skipL"))$("skipL").textContent=t("skip");
   winUI();
 }
 function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card"].includes(h)?h:"home",kind:h}}
@@ -929,12 +947,12 @@ function vBox(){
   const its=items().filter(x=>S.box[x.id]),co=cutoff();
   let h=`<div class="wrap ph2"><h1>${t("box_h")}</h1><p>${t("box_p")}</p></div><div class="wrap cols" style="padding-top:28px;padding-bottom:72px"><div>
   <h3 style="margin-bottom:10px">${t("where")}</h3><div class="city">${CITIES.map(c=>`<button data-city="${c.id}" aria-pressed="${c.id===S.city}"><b>${L(c.n)}</b><span>${S.lang==="ar"?"من ليوا":"from Liwa"} · ${c.km}</span></button>`).join("")}</div>
-  <div class="timeline2"><div><span class="mut" style="font-size:14px">${t("leave")}</span><b>${fd(co.d)}</b></div><div><span class="mut" style="font-size:14px">${t("arrive")}</span><b>${fd(co.a)}</b></div></div>`;
-  if(!its.length)return h+`<div class="empty" style="margin-top:24px"><img src="img/hd/box.jpg" alt="" style="width:120px;height:120px;border-radius:20px;object-fit:cover;margin:0 auto 14px"><h3 style="color:var(--ink)">${t("empty_box")}</h3><p style="margin:6px 0 16px">${t("empty_p")}</p><a class="btn" href="#shop">${t("shop_now")}</a></div></div><div></div></div>`;
+  <div class="box pick"><b>${t("pick_h")}</b><p class="small">${f(t("pick_p"),{c:L(CITIES.find(x=>x.id===S.city).n)})}</p></div><div class="timeline2"><div><span class="mut" style="font-size:14px">${t("leave")}</span><b>${fd(co.d)}</b></div><div><span class="mut" style="font-size:14px">${t("arrive")}</span><b>${fd(co.a)}</b></div></div>`;
+  if(!its.length)return h+`<div class="empty" style="margin-top:24px"><img src="img/hd/box.jpg" alt="" style="width:120px;height:120px;border-radius:20px;object-fit:cover;margin:0 auto 14px"><h3 style="color:var(--ink)">${t("empty_box")}</h3><p style="margin:6px 0 16px">${t("empty_p")}</p><a class="btn" href="#shop">${t("shop_now")}</a></div></div><aside class="sticky">${boxFill(S.city,false)}</aside></div>`;
   const pids=[...new Set(its.map(x=>x.p))];
   h+=pids.map(pid=>{const p=prodBy(pid);return `<div class="grp"><img src="${p.img}" alt="">${esc(L(p.shop))}</div>`+its.filter(x=>x.p===pid).map(x=>`<div class="line"><img src="${esc(x.img)}" alt=""><div><b>${esc(L(x.n))}</b><div class="mut" style="font-size:14px">${esc(L(x.sz))} · ${money(x.pr)}</div><button class="rm" data-rm="${x.id}">${t("remove")}</button></div><div class="qty"><button data-q="${x.id}|-1" aria-label="-">−</button><b>${num(S.box[x.id])}</b><button data-q="${x.id}|1" aria-label="+">+</button></div><b class="lt">${money(x.pr*S.box[x.id])}</b></div>`).join("")}).join("");
-  const sep=pids.length*35,sh=15,sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
-  h+=`</div><aside class="sticky"><div class="box"><h3>${t("save_h")}</h3><div class="save"><div class="bar2"><span>${f(t("sep"),{n:num(pids.length)})} · <b>${money(sep)}</b></span><div class="tr"><i style="width:100%;background:var(--terra)"></i></div></div><div class="bar2"><span>${t("shared")} · <b>${money(sh)}</b></span><div class="tr"><i style="width:${sh/Math.max(sep,sh)*100}%;background:var(--palm)"></i></div></div></div><div class="saving">${f(t("you_save"),{m:money(Math.max(sep-sh,0))})}</div><p class="note">${t("assump")}</p></div>
+  const sep=pids.length*BOX.alone,sh=15,sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
+  h+=`</div><aside class="sticky"><div style="margin-bottom:16px">${boxFill(S.city,false)}</div><div class="box"><h3>${t("save_h")}</h3><div class="save"><div class="bar2"><span>${f(t("sep"),{n:num(pids.length)})} · <b>${money(sep)}</b></span><div class="tr"><i style="width:100%;background:var(--terra)"></i></div></div><div class="bar2"><span>${t("shared")} · <b>${money(sh)}</b></span><div class="tr"><i style="width:${sh/Math.max(sep,sh)*100}%;background:var(--palm)"></i></div></div></div><div class="saving">${f(t("you_save"),{m:money(Math.max(sep-sh,0))})}</div><p class="note">${t("assump")}</p></div>
   <div class="box" style="margin-top:16px"><div class="sum"><span>${t("sub")}</span><span>${money(sub)}</span></div><div class="sum"><span>${t("deliv")}</span><span>${money(sh)}</span></div><div class="sum tot"><span>${t("total")}</span><span>${money(sub+sh)}</span></div><a class="btn full" href="#checkout" style="margin-top:16px">${t("checkout")}</a></div></aside></div>`;
   return h;
 }
@@ -943,7 +961,7 @@ function vCheckout(){
   const sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0),c=CITIES.find(x=>x.id===S.city),co=cutoff(),u=S.addr||{};
   return `<div class="wrap ph2"><a class="link" href="#box">← ${t("back_box")}</a><h1 style="margin-top:10px">${t("co_h")}</h1></div><div class="wrap cols" style="padding-top:24px;padding-bottom:72px"><form class="form box" id="coForm" novalidate>
   <label>${t("name")}<input class="inp" name="name" autocomplete="name" value="${esc(u.name)}" required></label><label>${t("phone")}<input class="inp" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(u.phone)}" required></label><label>${t("area")} · ${L(c.n)}<input class="inp" name="area" autocomplete="street-address" value="${esc(u.area)}" required></label><label>${t("gift")}<textarea class="inp" name="note" maxlength="200"></textarea></label>
-  <div><b style="font-size:14.5px">${t("pay")}</b><div class="saving" style="margin-top:6px;background:var(--sand);color:var(--ink)">● ${t("cod")}</div></div><p id="coErr" class="note" style="color:var(--terra)" role="alert"></p><button class="btn full">${t("place")} · ${money(sub+15)}</button></form>
+  <div class="box pick" style="padding:14px 16px"><b>${t("pick_h")}</b><p class="small">${f(t("pick_p"),{c:L(c.n)})}</p></div><div><b style="font-size:14.5px">${t("pay")}</b><div class="saving" style="margin-top:6px;background:var(--sand);color:var(--ink)">● ${t("cod")}</div></div><p id="coErr" class="note" style="color:var(--terra)" role="alert"></p><button class="btn full">${t("place")} · ${money(sub+15)}</button></form>
   <aside class="box sticky"><h3>${t("mybox")}</h3>${its.map(x=>`<div class="sum" style="color:var(--ink)"><span>${num(S.box[x.id])} × ${esc(L(x.n))}</span><span>${money(x.pr*S.box[x.id])}</span></div>`).join("")}<div class="sum"><span>${t("deliv")}</span><span>${money(15)}</span></div><div class="sum tot"><span>${t("total")}</span><span>${money(sub+15)}</span></div><p class="note">${t("arrive")}: ${fd(co.a)} · ${L(c.n)}</p></aside></div>`;
 }
 const stIdx=o=>Math.min(3,o.st||0);
@@ -1034,24 +1052,24 @@ function vAbout(){
 
 /* ================= v5: who gains, costs, jobs, harvest day, WhatsApp, demo-day card ================= */
 const NT={en:{
-h2_k:"From the families of Liwa to your door",h2_h:"One shared box from Liwa to your city",h2_p:"Reorder honey, dates and bakhoor from the families you met at the festival. Every order for your city travels together, so even one jar costs AED 15 to send instead of AED 35.",h2_b1:"Start my box",h2_b2:"Name a date bunch",
+h2_k:"From the families of Liwa to your door",h2_h:"One shared box from Liwa to your city",h2_p:"Reorder honey, dates and bakhoor from the families you met at the festival. Every order for your city travels together, so even one jar costs AED 15 to send instead of AED 37.",h2_b1:"Start my box",h2_b2:"Name a date bunch",
 h2_t:"Next {c} box",h2_t2:"leaves Liwa {d}",h2_t3:"Delivery per family",
 only_h:"Only on Liwa Box",only_p:"Two ideas you won't find at the festival stall.",
-o1_h:"The shared city box",o1_p:"Instead of one courier parcel per order, every family's order for your city leaves Liwa together once a month.",o1_a:"Sent alone",o1_a2:"one courier parcel",o1_t:"In the shared box",o1_t2:"one box, shared by every family",o1_f:"The box covers its own costs from 9 families. Every family after that makes it cheaper to run.",o1_b:"See my box",
+o1_h:"The shared city box",o1_p:"Instead of one courier parcel per order, every family's order for your city leaves Liwa together once a month.",o1_a:"Sent alone",o1_a2:"plus VAT, one parcel from Liwa",o1_t:"In the shared box",o1_t2:"collect from your city's Liwa Box point",o1_f:"The box covers its own costs from {b} families. Every family after that makes it cheaper to run.",o1_b:"See my box",
 o2_h:"Name your own date bunch",o2_p:"Adopt one bunch on a real Liwa palm. Get a photo at every stage, then pick it with the farmer on Harvest Day in July.",o2_ph:"Type a name, e.g. Noor",o2_ex:"Noor",o2_b:"Adopt this bunch",
 who_h:"Who in Al Dhafra gains",who_p:"Liwa Box is built so the money stays in the region after the festival ends.",
 w1_h:"Producers",w1_s:"Keep selling all year",w1_l:["Keep 95% of every sale","Paid for date bunches months before harvest","List products by voice in Arabic, with AI posters"],
 w2_h:"Young people of Al Dhafra",w2_s:"Paid local jobs",w2_l:["AED 4 for every order packed","AED 20 for every family hosted on Harvest Day","Real experience in hosting, packing and photos"],w2_b:"Work with us",
-w3_h:"Visitors",w3_s:"The taste of Liwa at home",w3_l:["Reorder in a few taps, in Arabic or English","Delivery from AED 15 instead of AED 35","A reason to come back to Liwa in July"],
+w3_h:"Visitors",w3_s:"The taste of Liwa at home",w3_l:["Reorder in a few taps, in Arabic or English","Delivery for AED 15 instead of AED 37","A reason to come back to Liwa in July"],
 yr_h:"A reason to come back, all year",yr_p:"The festival is the start. Liwa Box keeps visitors connected until they return.",
 yr:[["Dec – Jan","Liwa International Festival","Meet the producers and scan their QR codes."],["Every month","The shared box","Reorder. Your city's box leaves Liwa each month."],["Feb – Jun","Your bunch grows","A photo from the farm at every stage."],["July","Harvest Day in Liwa","Come back to pick your bunch with the farmer, hosted by young locals."]],
 mo_h:"Where your AED 15 goes",mo_p:"Delivery money pays for the courier, the packing and a young packer from Liwa. Producers keep 95% of the product price.",mo_b:"See how the money works",
 sample:"Umm Saeed, Abu Hamad and Mariam are sample producers. They show how real Liwa shops will look.",
 imp_h:"Our goal for the first season",
 /* costs */
-c_h:"How the money works",c_p:"Simple numbers so anyone can check that Liwa Box pays for itself.",c_est:"These are our estimates. We will replace them with real courier quotes.",
-c1_h:"One shared city box",c1_n:"Families in the box",c_fee:"Delivery paid by families",c_cour:"Courier: one large box from Liwa",c_pack:"Packing materials",c_pay:"Young packer's pay",c_left:"Left over",
-c_ok:"This box pays for itself.",c_no:"{n} more families needed. Small boxes wait for the next monthly date.",c_save:"Families save {m} together compared with sending alone.",c_each:"Sent alone: {a} each. In the shared box: {b} each.",
+c_h:"How the money works",c_p:"Simple numbers so anyone can check that Liwa Box pays for itself.",c_est:"Courier prices come from published UAE price lists (sources at the bottom of this page). We will confirm them with a written quote before the first box.",
+c1_h:"One shared city box",c1_n:"Families in the box",c_fee:"Delivery paid by families",c_cour:"Courier: Liwa to the city, two 10 kg cartons",c_pack:"Packing materials",c_pay:"Young packer's pay",c_left:"Left over",
+c_ok:"This box pays for itself.",c_no:"{n} more families needed. Small boxes wait for the next monthly date.",c_save:"Families save {m} together compared with sending alone.",c_each:"Sent alone: {a} plus VAT each. In the shared box: {b} each.",
 c2_h:"A jar of Sidr honey, {m}",c2_prod:"Umm Saeed keeps",c2_lb:"Liwa Box keeps, for the app",
 c3_h:"Adopting a bunch, {m}",c3_f:"Farmer",c3_host:"Harvest Day host",c3_ph:"Photo reporter",c3_run:"Running costs",
 c4_h:"Running the app",c4:[["Website","GitHub Pages","AED 0"],["AI helper and accounts","Cloudflare free tier","AED 0"],["Web address (optional)","liwabox.ae","about AED 150 a year"]],
@@ -1069,23 +1087,23 @@ why_h:"Why come back in July?",why_p:"July is the Liwa Date Festival and harvest
 k_h:"Taste Liwa at home",k_p:"Scan to pre-order from today's producers. Your order travels to your city in the next shared box.",k_o:"Pre-orders today",k_a:"Bunches adopted today",k_print:"Print table card",k_live:"Updates live",k_local:"Counted on this device",k_n:"Demo-day table card",
 f_more:"Liwa Box",f_costs:"How the money works",f_join:"Work with us",f_card:"Demo-day table card"
 },ar:{
-h2_k:"من عائلات ليوا إلى بابك",h2_h:"صندوق واحد مشترك من ليوا إلى مدينتك",h2_p:"اطلب مجددًا العسل والتمور والبخور من العائلات التي قابلتها في المهرجان. كل طلبات مدينتك تسافر معًا، فتكلفة إرسال جرة واحدة ١٥ درهمًا بدلًا من ٣٥.",h2_b1:"ابدأ صندوقي",h2_b2:"سمِّ عذق تمر",
+h2_k:"من عائلات ليوا إلى بابك",h2_h:"صندوق واحد مشترك من ليوا إلى مدينتك",h2_p:"اطلب مجددًا العسل والتمور والبخور من العائلات التي قابلتها في المهرجان. كل طلبات مدينتك تسافر معًا، فتكلفة إرسال جرة واحدة ١٥ درهمًا بدلًا من ٣٧.",h2_b1:"ابدأ صندوقي",h2_b2:"سمِّ عذق تمر",
 h2_t:"صندوق {c} القادم",h2_t2:"يغادر ليوا {d}",h2_t3:"التوصيل لكل عائلة",
 only_h:"فقط في صندوق ليوا",only_p:"فكرتان لن تجدهما عند منصة المهرجان.",
-o1_h:"صندوق المدينة المشترك",o1_p:"بدل طرد منفصل لكل طلب، تغادر طلبات كل العائلات في مدينتك ليوا معًا مرة كل شهر.",o1_a:"إرسال منفرد",o1_a2:"طرد واحد عبر شركة الشحن",o1_t:"في الصندوق المشترك",o1_t2:"صندوق واحد تتشاركه العائلات",o1_f:"يغطي الصندوق تكاليفه من ٩ عائلات، وكل عائلة بعدها تجعل تشغيله أرخص.",o1_b:"اعرض صندوقي",
+o1_h:"صندوق المدينة المشترك",o1_p:"بدل طرد منفصل لكل طلب، تغادر طلبات كل العائلات في مدينتك ليوا معًا مرة كل شهر.",o1_a:"إرسال منفرد",o1_a2:"مع الضريبة، طرد واحد من ليوا",o1_t:"في الصندوق المشترك",o1_t2:"استلم من نقطة صندوق ليوا في مدينتك",o1_f:"يغطي الصندوق تكاليفه من {b} عائلات، وكل عائلة بعدها تجعل تشغيله أرخص.",o1_b:"اعرض صندوقي",
 o2_h:"سمِّ عذق تمرك بنفسك",o2_p:"تبنَّ عذقًا في نخلة حقيقية في ليوا. تصلك صورة في كل مرحلة، ثم تقطفه مع المزارع في يوم الحصاد في يوليو.",o2_ph:"اكتب اسمًا، مثل نور",o2_ex:"نور",o2_b:"تبنَّ هذا العذق",
 who_h:"من المستفيد في الظفرة",who_p:"صُمّم صندوق ليوا ليبقى المال في المنطقة بعد انتهاء المهرجان.",
 w1_h:"المنتجون",w1_s:"بيع طوال العام",w1_l:["يحتفظون بـ٩٥٪ من كل عملية بيع","يُدفع لهم ثمن العذوق قبل الحصاد بأشهر","إضافة المنتجات بالصوت بالعربية، مع ملصقات بالذكاء الاصطناعي"],
 w2_h:"شباب الظفرة",w2_s:"وظائف محلية مدفوعة",w2_l:["٤ دراهم عن كل طلب يُغلَّف","٢٠ درهمًا عن كل عائلة تستضيفها في يوم الحصاد","خبرة حقيقية في الضيافة والتغليف والتصوير"],w2_b:"اعمل معنا",
-w3_h:"الزوار",w3_s:"طعم ليوا في البيت",w3_l:["إعادة الطلب بلمسات قليلة، بالعربية أو الإنجليزية","توصيل من ١٥ درهمًا بدل ٣٥","سبب للعودة إلى ليوا في يوليو"],
+w3_h:"الزوار",w3_s:"طعم ليوا في البيت",w3_l:["إعادة الطلب بلمسات قليلة، بالعربية أو الإنجليزية","توصيل بـ١٥ درهمًا بدل ٣٧","سبب للعودة إلى ليوا في يوليو"],
 yr_h:"سبب للعودة طوال العام",yr_p:"المهرجان هو البداية، وصندوق ليوا يبقي الزوار على صلة حتى يعودوا.",
 yr:[["ديسمبر – يناير","مهرجان ليوا الدولي","قابل المنتجين وامسح رموزهم."],["كل شهر","الصندوق المشترك","اطلب مجددًا، فصندوق مدينتك يغادر ليوا كل شهر."],["فبراير – يونيو","عذقك ينمو","صورة من المزرعة في كل مرحلة."],["يوليو","يوم الحصاد في ليوا","عُد لتقطف عذقك مع المزارع، بضيافة شباب المنطقة."]],
 mo_h:"أين تذهب الـ١٥ درهمًا",mo_p:"تغطي رسوم التوصيل شركة الشحن والتغليف وأجر شاب من ليوا يغلّف الصندوق. ويحتفظ المنتج بـ٩٥٪ من سعر المنتج.",mo_b:"كيف يعمل المال",
 sample:"أم سعيد وأبو حمد ومريم منتجون نموذجيون، يوضحون كيف ستبدو متاجر ليوا الحقيقية.",
 imp_h:"هدفنا للموسم الأول",
-c_h:"كيف يعمل المال",c_p:"أرقام بسيطة ليتأكد أي شخص أن صندوق ليوا يغطي تكاليفه.",c_est:"هذه تقديراتنا، وسنستبدلها بعروض أسعار حقيقية من شركات الشحن.",
-c1_h:"صندوق مدينة مشترك واحد",c1_n:"عدد العائلات في الصندوق",c_fee:"رسوم التوصيل من العائلات",c_cour:"الشحن: صندوق كبير واحد من ليوا",c_pack:"مواد التغليف",c_pay:"أجر الشاب الذي يغلّف",c_left:"المتبقي",
-c_ok:"هذا الصندوق يغطي تكاليفه.",c_no:"نحتاج {n} عائلات إضافية. الصناديق الصغيرة تنتظر الموعد الشهري التالي.",c_save:"توفّر العائلات {m} معًا مقارنة بالإرسال المنفرد.",c_each:"الإرسال المنفرد: {a} لكل عائلة. في الصندوق المشترك: {b}.",
+c_h:"كيف يعمل المال",c_p:"أرقام بسيطة ليتأكد أي شخص أن صندوق ليوا يغطي تكاليفه.",c_est:"أسعار الشحن من قوائم أسعار منشورة في الإمارات (المصادر أسفل الصفحة). سنؤكدها بعرض سعر مكتوب قبل الصندوق الأول.",
+c1_h:"صندوق مدينة مشترك واحد",c1_n:"عدد العائلات في الصندوق",c_fee:"رسوم التوصيل من العائلات",c_cour:"الشحن من ليوا إلى المدينة، كرتونتان بوزن ١٠ كغ",c_pack:"مواد التغليف",c_pay:"أجر الشاب الذي يغلّف",c_left:"المتبقي",
+c_ok:"هذا الصندوق يغطي تكاليفه.",c_no:"نحتاج {n} عائلات إضافية. الصناديق الصغيرة تنتظر الموعد الشهري التالي.",c_save:"توفّر العائلات {m} معًا مقارنة بالإرسال المنفرد.",c_each:"الإرسال المنفرد: {a} مع الضريبة لكل عائلة. في الصندوق المشترك: {b}.",
 c2_h:"جرة عسل سدر، {m}",c2_prod:"حصة أم سعيد",c2_lb:"حصة صندوق ليوا لتشغيل التطبيق",
 c3_h:"تبنّي عذق، {m}",c3_f:"المزارع",c3_host:"مضيف يوم الحصاد",c3_ph:"مصوّر المزرعة",c3_run:"تكاليف التشغيل",
 c4_h:"تشغيل التطبيق",c4:[["الموقع","GitHub Pages","٠ درهم"],["مساعد الذكاء الاصطناعي والحسابات","الباقة المجانية من Cloudflare","٠ درهم"],["عنوان الموقع (اختياري)","liwabox.ae","نحو ١٥٠ درهمًا في السنة"]],
@@ -1102,10 +1120,10 @@ f_more:"صندوق ليوا",f_costs:"كيف يعمل المال",f_join:"اعم
 Object.keys(NT).forEach(l=>Object.assign(T[l],NT[l]));
 
 const enc=encodeURIComponent;
-const BOX={fee:15,alone:35,courier:80,pack:2,pay:4};
+const BOX={fee:15,alone:37,courier:90,pack:2,pay:4};
 const boxCost=n=>{const fee=n*BOX.fee,cour=BOX.courier,pack=n*BOX.pack,pay=n*BOX.pay;return{fee,cour,pack,pay,left:fee-cour-pack-pay}};
 const BREAK=(()=>{let n=1;while(boxCost(n).left<0)n++;return n})();
-let HN="",COSTN=10,TALLY=null;
+let HN="",COSTN=12,TALLY=null;
 if(!S.wa)S.wa={};if(!S.join)S.join=[];
 const waNorm=v=>{let d=String(v||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="971"+d.slice(1);else if(d.length===9&&d.startsWith("5"))d="971"+d;return /^9715\d{8}$/.test(d)?d:""};
 function harvestDay(){const n=today(),y=n.getMonth()>6||(n.getMonth()===6&&n.getDate()>20)?n.getFullYear()+1:n.getFullYear();const d=new Date(y,6,1);while(d.getDay()!==6)d.setDate(d.getDate()+1);d.setDate(d.getDate()+14);return d}
@@ -1113,13 +1131,13 @@ const pad2=n=>String(n).padStart(2,"0");
 
 function vHome(){
   const c=CITIES.find(x=>x.id===S.city),co=cutoff();
-  const houses=Array.from({length:12},(_,i)=>`<i class="${i<BREAK?"cov":"bon"}"></i>`).join("");
+  
   return `<section class="hero hero2"><img src="img/hd/hero.jpg" alt="Liwa dunes and date palms at golden hour"><div class="wrap"><div class="hgrid"><div><span class="kicker">${ico.leaf} ${t("h2_k")}</span><h1>${t("h2_h")}</h1><p class="lead">${t("h2_p")}</p><div class="row"><a class="btn saf" href="#shop">${t("h2_b1")}</a><a class="btn glass" href="#palm">${t("h2_b2")}</a></div></div>
   <a class="ticket" href="#box"><span class="tk1">${f(t("h2_t"),{c:L(c.n)})}</span><b>${f(t("h2_t2"),{d:fd(co.d,{weekday:"long",day:"numeric",month:"long"})})}</b><span class="tk2"><img src="img/hd/box.jpg" alt="">${t("h2_t3")}<em>${money(BOX.fee)}</em></span><span class="tk3">${P.map(p=>`<img src="${p.img}" alt="">`).join("")}<span>${f(t("cut2"),{n:num(co.days)})}</span></span></a></div></div></section>
   <section class="sec"><div class="wrap"><div class="sh"><div><h2>${t("only_h")}</h2><p>${t("only_p")}</p></div></div>
    <div class="only"><article class="feat fbox"><h3>${t("o1_h")}</h3><p>${t("o1_p")}</p>
     <div class="vs"><div class="alone"><span>${t("o1_a")}</span><b>${money(BOX.alone)}</b><small>${t("o1_a2")}</small></div><div class="tog"><span>${t("o1_t")}</span><b>${money(BOX.fee)}</b><small>${t("o1_t2")}</small></div></div>
-    <div class="houses" aria-hidden="true">${houses}</div><p class="small">${t("o1_f")}</p><a class="btn" href="#box">${t("o1_b")}</a></article>
+    <div id="hFill">${boxFill(S.city,true)}</div><p class="small">${f(t("o1_f"),{b:num(BREAK)})}</p><a class="btn" href="#box">${t("o1_b")}</a></article>
    <article class="feat fpalm"><div class="fimg"><img src="img/hd/stage-3.jpg" alt="A date bunch ripening on a Liwa palm"><span class="ptag" id="hTag">${esc(HN||t("o2_ex"))}</span></div><div class="fin"><h3>${t("o2_h")}</h3><p>${t("o2_p")}</p>
     <div class="row" style="margin-top:16px;flex-wrap:nowrap"><input class="inp" id="hName" maxlength="18" placeholder="${t("o2_ph")}" value="${esc(HN)}" aria-label="${t("nameit")}" style="flex:1;min-width:0"><a class="btn saf" href="#palm" data-act="hpalm">${t("o2_b")}</a></div></div></article></div></div></section>
   <section class="sec mint"><div class="wrap"><div class="sh"><div><h2>${t("who_h")}</h2><p>${t("who_p")}</p></div></div><div class="who">${[["w1","img/hd/umm-saeed.jpg","#producers",""],["w2","img/hd/stage-4.jpg","#join","w2_b"],["w3","img/hd/box.jpg","#shop",""]].map(([k,img,href,b])=>`<article class="wcard ${k}"><img src="${img}" alt="" loading="lazy"><div class="win"><span class="wk">${t(k+"_s")}</span><h3>${t(k+"_h")}</h3><ul class="ticks">${t(k+"_l").map(x=>`<li>${x}</li>`).join("")}</ul>${b?`<a class="btn sm" href="${href}">${t(b)}</a>`:""}</div></article>`).join("")}</div></div></section>
@@ -1128,7 +1146,7 @@ function vHome(){
   <div class="grid g3">${P.map(p=>`<a class="prodc c-${p.c}" href="#producer-${p.id}"><img src="${p.img}" alt="${esc(L(p.name))}" loading="lazy"><div class="in"><h3>${esc(L(p.name))}</h3><p>${esc(L(p.craft))} · ${esc(L(p.place))}</p><div class="chips"><span class="chip">${ico.play} ${t("voice_n")}</span><span class="chip">${ico.chat} ${f(t("ask_p"),{n:L(p.name)})}</span></div></div></a>`).join("")}</div><p class="note">${t("sample")}</p></div></section>
   <section class="sec"><div class="wrap"><div class="sh"><div><h2>${S.lang==="ar"?"تسوّق حسب الفئة":"Shop by category"}</h2></div></div><div class="cats">${[["honey","img/hd/honey.jpg",{en:"Sidr and Samar, from Umm Saeed's hives",ar:"سدر وسمر من مناحل أم سعيد"}],["dates","img/hd/dates.jpg",{en:"Khalas, Fard, dibs and fresh rutab",ar:"خلاص وفرض ودبس ورطب طازج"}],["bakhoor","img/hd/bakhoor.jpg",{en:"Oud, rose blends and clay mabkhara",ar:"عود وخلطات ورد ومباخر فخار"}],["gifts","img/hd/box.jpg",{en:"Taster boxes with handwritten cards",ar:"صناديق تذوق مع بطاقات بخط اليد"}]].map(([c,img,d])=>`<a class="cat c-${c}" href="#shop" data-gocat="${c}"><div class="tx"><h3>${t(c)}</h3><p>${L(d)}</p><p style="margin-top:12px;font-weight:600;opacity:1">${num(items().filter(x=>x.cat===c).length)} ${S.lang==="ar"?"منتجات":"products"} →</p></div><img src="${img}" alt="" loading="lazy"></a>`).join("")}</div></div></section>
   <section class="sec blush"><div class="wrap"><div class="sh"><div><h2>${t("best_h")}</h2><p>${t("best_p")}</p></div><a class="link" href="#shop">${t("view_all")}</a></div><div class="grid g4 keep2">${items().filter(x=>x.tag==="best"||x.tag==="new").slice(0,4).map(pcard).join("")}</div></div></section>
-  <section class="sec palm"><div class="wrap split"><div><h2 style="font-size:clamp(28px,3vw,38px)">${t("mo_h")}</h2><p class="mut" style="margin:12px 0 22px;font-size:17px">${t("mo_p")}</p><a class="btn saf" href="#costs">${t("mo_b")}</a></div>${moneyBar(boxCost(10),10)}</div></section>
+  <section class="sec palm"><div class="wrap split"><div><h2 style="font-size:clamp(28px,3vw,38px)">${t("mo_h")}</h2><p class="mut" style="margin:12px 0 22px;font-size:17px">${t("mo_p")}</p><a class="btn saf" href="#costs">${t("mo_b")}</a></div>${moneyBar(boxCost(12),12)}</div></section>
   <section class="sec"><div class="wrap"><div class="sh"><h2>${t("how_h")}</h2></div><div class="steps">${t("how").map((s,i)=>`<div class="step"><i>${num(i+1)}</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div></div></section>`;
 }
 function moneyBar(b,n){const tot=b.fee,seg=[["c_cour",b.cour,"#E7A33E"],["c_pay",b.pay,"#6FC3B0"],["c_pack",b.pack,"#F2B8A8"],["c_left",Math.max(b.left,0),"#FFFFFF"]];
@@ -1136,7 +1154,7 @@ function moneyBar(b,n){const tot=b.fee,seg=[["c_cour",b.cour,"#E7A33E"],["c_pay"
 
 function costDyn(){const b=boxCost(COSTN),ok=b.left>=0;
   return `<span class="pillv ${ok?"ok":"no"}">${ok?t("c_ok"):f(t("c_no"),{n:num(BREAK-COSTN)})}</span>
-   <table class="ctab"><tbody><tr><td>${t("c_fee")}</td><td class="mut">${num(COSTN)} × ${money(BOX.fee)}</td><td>${money(b.fee)}</td></tr><tr><td>${t("c_cour")}</td><td></td><td>− ${money(b.cour)}</td></tr><tr><td>${t("c_pack")}</td><td class="mut">${num(COSTN)} × ${money(BOX.pack)}</td><td>− ${money(b.pack)}</td></tr><tr><td>${t("c_pay")}</td><td class="mut">${num(COSTN)} × ${money(BOX.pay)}</td><td>− ${money(b.pay)}</td></tr><tr class="tot ${ok?"ok":"no"}"><td>${t("c_left")}</td><td></td><td>${b.left<0?"− ":""}${money(Math.abs(b.left))}</td></tr></tbody></table>
+   <table class="ctab"><tbody><tr><td>${t("c_fee")}</td><td class="mut">${num(COSTN)} × ${money(BOX.fee)}</td><td>${money(b.fee)}</td></tr><tr><td>${t("c_cour")}</td><td class="mut">${t("c_cour_n")}</td><td>− ${money(b.cour)}</td></tr><tr><td>${t("c_pack")}</td><td class="mut">${num(COSTN)} × ${money(BOX.pack)}</td><td>− ${money(b.pack)}</td></tr><tr><td>${t("c_pay")}</td><td class="mut">${num(COSTN)} × ${money(BOX.pay)}</td><td>− ${money(b.pay)}</td></tr><tr class="tot ${ok?"ok":"no"}"><td>${t("c_left")}</td><td></td><td>${b.left<0?"− ":""}${money(Math.abs(b.left))}</td></tr></tbody></table>
    <p class="small" style="margin-top:12px">${f(t("c_each"),{a:money(BOX.alone),b:money(BOX.fee)})} ${f(t("c_save"),{m:"<b>"+money((BOX.alone-BOX.fee)*COSTN)+"</b>"})}</p>`}
 function vCosts(){
   const honey=item("h1")||{pr:180},hp=honey.pr,fm=FARMS[0].pr;
@@ -1148,7 +1166,7 @@ function vCosts(){
    <div id="costDyn">${costDyn()}</div></div>
   <div class="grid g2"><div class="box"><h2 style="font-size:22px">${f(t("c2_h"),{m:money(hp)})}</h2>${split([["c2_prod",hp*.95],["c2_lb",hp*.05]],["#0E4D3A","#E7A33E"])}</div>
   <div class="box"><h2 style="font-size:22px">${f(t("c3_h"),{m:money(fm)})}</h2>${split(pal,["#7A3418","#13707F","#9B2F45","#E7A33E"])}</div></div>
-  <div class="box"><h2 style="font-size:22px;margin-bottom:8px">${t("c4_h")}</h2><table class="ctab">${t("c4").map(r=>`<tr><td>${r[0]}</td><td class="mut">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div>`;
+  <div class="box"><h2 style="font-size:22px;margin-bottom:8px">${t("c4_h")}</h2><table class="ctab">${t("c4").map(r=>`<tr><td>${r[0]}</td><td class="mut">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>${runHTML()}</div>`;
 }
 
 let JOINR="packer",JOINOK="";
@@ -1177,7 +1195,7 @@ async function loadTally(){
   if(!live){o=S.orders.filter(x=>x.at>=d0).length;a=S.adopt.filter(x=>x.at>=d0).length}
   if($("tO")){$("tO").textContent=num(o);$("tA").textContent=num(a);$("tSrc").textContent=live?"● "+t("k_live"):t("k_local")}
 }
-function tallyAdd(kind){if(AI_URL&&!window.claude)fetch(AI_URL+"/tally",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"add",kind})}).catch(()=>{})}
+function tallyAdd(kind){if(AI_URL&&!window.claude)fetch(AI_URL+"/tally",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"add",kind,city:S.city})}).then(r=>r.json()).then(j=>{if(j&&j.boxes)LIVEBOX=j.boxes}).catch(()=>{})}
 setInterval(()=>{if(curRoute().base==="card"&&!document.hidden)loadTally()},10000);
 
 function invHTML(a){const fm=FARMS.find(x=>x.id===a.farm)||FARMS[0],d=harvestDay();
@@ -1208,6 +1226,46 @@ document.addEventListener("submit",e=>{
   if(u.age==="u18"&&!u.par){$("jErr").textContent=t("j_parreq");return}
   S.join.push({at:Date.now(),name:u.name.trim(),town:u.town,role:u.role,age:u.age,wa});save();JOINOK=f(t("j_ok"),{n:u.name.trim()});route();scrollTo({top:0,behavior:"smooth"});
 });
+/* ================= v6: live city box, how it runs, sources, text size ================= */
+Object.assign(T.en,{
+fill_n:"{n} of {b} families in this month's {c} box",fill_0:"Be the first family in this month's {c} box",fill_ok:"It covers its costs. Every extra family makes it cheaper to run.",fill_more:"{n} more families and it covers its costs.",fill_inv:"Invite a friend to fill it",fill_msg:"I'm adding to this month's Liwa Box to {c}: honey, dates and bakhoor from Liwa families, AED 15 delivery. {u}",fill_live:"Live count",
+pick_h:"Collect from your city's Liwa Box point",pick_p:"The shared box arrives at one collection point in {c}. We send you the address and pickup times on WhatsApp before it arrives.",
+cod:"Pay when you collect (cash or card)",
+run_h:"How Liwa Box runs",run:[["Licences","Each producer sells under an Abu Dhabi trader licence for home businesses (about AED 800 for two years). Liwa Box needs an online trade licence (Tajer eCommerce). Before the first box we confirm food-safety approval for each product with ADAFSA."],["Packing day","Once a month in Mezaira'a. Producers bring their orders, and a young packer checks every item against the list and seals the cartons."],["Heat and freshness","Honey, dried dates and bakhoor travel well all year. Fresh rutab travels only in July, in insulated cool boxes."],["Collection points","One partner shop or host home in each city keeps the box until families collect. Families pay when they collect."],["If something goes wrong","A broken or missing item is replaced in the next box or refunded. Producers are paid once families collect."],["First three months","Start with Dubai only. Add Abu Dhabi and Al Ain once a city's box reaches 10 families."]],
+src_h:"Where our numbers come from",src:[["Quiqup price list","A parcel to a remote area such as Liwa costs AED 37 plus VAT, in 3 days.","https://www.quiqup.com/terms-of-service/terms-of-service-self-service-24-10-11"],["UAE courier rates, 2026 (SellerShipment)","Aramex contract rate for 5 to 10 kg: AED 25 to 34. Remote-area surcharge: AED 2 to 8.","https://sellershipment.pages.dev/ae-en/ecommerce-shipping-cost/shipping-cost-calculator-uae/"],["Gulf News: selling food made at home","Abu Dhabi issues the home-business trader licence for AED 800 for two years.","https://gulfnews.com/living-in-uae/ask-us/uae-can-i-sell-food-that-i-have-cooked-at-home-how-you-can-become-a-food-entrepreneur-1.1617031130656"],["Gulf News: Tajer eCommerce licence","Abu Dhabi's licence for selling online, with no office needed.","https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-want-to-sell-products-online-or-on-social-media-here-is-how-to-apply-for-the-tajer-ecommerce-licence-1.1666949239326"]],
+c_cour_n:"2 × (AED 34 + AED 8 remote-area fee) + fuel",
+big_on:"Larger text",big_off:"Normal text",skip:"Skip to content"
+});
+Object.assign(T.ar,{
+fill_n:"{n} من {b} عائلات في صندوق {c} هذا الشهر",fill_0:"كن أول عائلة في صندوق {c} هذا الشهر",fill_ok:"يغطي تكاليفه، وكل عائلة إضافية تجعل تشغيله أرخص.",fill_more:"{n} عائلات إضافية ويغطي الصندوق تكاليفه.",fill_inv:"ادعُ صديقًا ليكتمل الصندوق",fill_msg:"أضيف طلبي إلى صندوق ليوا المتجه إلى {c} هذا الشهر: عسل وتمور وبخور من عائلات ليوا، والتوصيل ١٥ درهمًا. {u}",fill_live:"عدد مباشر",
+pick_h:"استلم من نقطة صندوق ليوا في مدينتك",pick_p:"يصل الصندوق المشترك إلى نقطة استلام واحدة في {c}. نرسل لك العنوان ومواعيد الاستلام على واتساب قبل وصوله.",
+cod:"ادفع عند الاستلام (نقدًا أو بالبطاقة)",
+run_h:"كيف يعمل صندوق ليوا",run:[["التراخيص","يبيع كل منتج بموجب رخصة تاجر للأعمال المنزلية في أبوظبي (نحو ٨٠٠ درهم لسنتين). ويحتاج صندوق ليوا إلى رخصة تجارة إلكترونية (تاجر). وقبل الصندوق الأول نتأكد من موافقة جهاز أبوظبي للزراعة والسلامة الغذائية على كل منتج."],["يوم التغليف","مرة في الشهر في مزيرعة. يحضر المنتجون طلباتهم، ويطابق شاب من المنطقة كل منتج مع القائمة ويغلق الكراتين."],["الحر والطزاجة","العسل والتمر المجفف والبخور تسافر جيدًا طوال العام. أما الرطب الطازج فيُرسل في يوليو فقط، في صناديق مبردة."],["نقاط الاستلام","متجر شريك أو بيت مضيف في كل مدينة يحفظ الصندوق حتى تستلم العائلات طلباتها، وتدفع العائلات عند الاستلام."],["إذا حدثت مشكلة","يُستبدل المنتج المكسور أو الناقص في الصندوق التالي أو يُرد ثمنه. ويُدفع للمنتجين بعد أن تستلم العائلات."],["الأشهر الثلاثة الأولى","نبدأ بدبي فقط، ثم نضيف أبوظبي والعين عندما يصل صندوق المدينة إلى ١٠ عائلات."]],
+src_h:"من أين جاءت أرقامنا",src:[["قائمة أسعار Quiqup","الطرد إلى منطقة نائية مثل ليوا يكلّف ٣٧ درهمًا مع الضريبة، خلال ٣ أيام.","https://www.quiqup.com/terms-of-service/terms-of-service-self-service-24-10-11"],["أسعار الشحن في الإمارات ٢٠٢٦ (SellerShipment)","سعر Aramex بعقد لوزن ٥ إلى ١٠ كغ: ٢٥ إلى ٣٤ درهمًا. رسوم المناطق النائية: ٢ إلى ٨ دراهم.","https://sellershipment.pages.dev/ae-en/ecommerce-shipping-cost/shipping-cost-calculator-uae/"],["غلف نيوز: بيع الطعام المنزلي","تصدر أبوظبي رخصة التاجر للأعمال المنزلية بـ٨٠٠ درهم لسنتين.","https://gulfnews.com/living-in-uae/ask-us/uae-can-i-sell-food-that-i-have-cooked-at-home-how-you-can-become-a-food-entrepreneur-1.1617031130656"],["غلف نيوز: رخصة تاجر للتجارة الإلكترونية","رخصة أبوظبي للبيع عبر الإنترنت دون الحاجة إلى مكتب.","https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-want-to-sell-products-online-or-on-social-media-here-is-how-to-apply-for-the-tajer-ecommerce-licence-1.1666949239326"]],
+c_cour_n:"٢ × (٣٤ درهمًا + ٨ دراهم للمناطق النائية) + الوقود",
+big_on:"نص أكبر",big_off:"نص عادي",skip:"انتقل إلى المحتوى"
+});
+let LIVEBOX=null,LIVEAT=0;
+const monthKey=()=>{const d=new Date(Date.now()+4*3600e3);return d.toISOString().slice(0,7)};
+function localBox(c){const m=monthKey();return S.orders.filter(o=>o.city===c&&new Date(o.at+4*3600e3).toISOString().slice(0,7)===m).length}
+function boxCount2(c){return LIVEBOX&&typeof LIVEBOX[c]==="number"?LIVEBOX[c]:localBox(c)}
+async function loadBoxes(force){
+  if(!(AI_URL&&!window.claude))return;
+  if(!force&&Date.now()-LIVEAT<30000)return;LIVEAT=Date.now();
+  try{const r=await fetch(AI_URL+"/tally",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"get"})});if(r.ok){const j=await r.json();if(j.boxes){LIVEBOX=j.boxes;document.querySelectorAll("[data-fill]").forEach(el=>el.outerHTML=boxFill(el.dataset.fill,el.dataset.dark==="1"))}}}catch(e){}
+}
+function boxFill(c,dark){
+  const n=boxCount2(c),cn=L((CITIES.find(x=>x.id===c)||CITIES[0]).n),ok=n>=BREAK;
+  const houses=Array.from({length:Math.max(BREAK,n)},(_,i)=>`<i class="${i<n?"in":""}"></i>`).join("");
+  return `<div class="fillc ${dark?"dark":""}" data-fill="${c}" data-dark="${dark?1:0}"><b>${n?f(t("fill_n"),{n:num(n),b:num(BREAK),c:cn}):f(t("fill_0"),{c:cn})}</b><div class="houses" aria-hidden="true">${houses}</div><span class="small">${ok?t("fill_ok"):f(t("fill_more"),{n:num(BREAK-n)})}</span><a class="btn ${dark?"saf":"ghost"} sm" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(f(t("fill_msg"),{c:cn,u:APP_URL+"#shop"}))}">${ico.wa} ${t("fill_inv")}</a></div>`;
+}
+function runHTML(){return `<div class="box"><h2 style="font-size:22px;margin-bottom:6px">${t("run_h")}</h2><div class="runs">${t("run").map(([h,p])=>`<div><b>${h}</b><p>${p}</p></div>`).join("")}</div></div>
+  <div class="box"><h2 style="font-size:22px;margin-bottom:6px">${t("src_h")}</h2><ul class="srcs">${t("src").map(([h,p,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${h}</a><span>${p}</span></li>`).join("")}</ul></div>`}
+function applyBig(){document.documentElement.classList.toggle("big",!!S.big);const b=$("bigBtn");if(b){b.textContent=S.big?"A−":"A+";b.setAttribute("aria-label",S.big?t("big_off"):t("big_on"));b.setAttribute("aria-pressed",!!S.big)}const fb=$("bigF");if(fb)fb.textContent=S.big?t("big_off"):t("big_on")}
+document.addEventListener("click",e=>{const el=e.target.closest("#bigBtn,#bigF,#skipL");if(!el)return;e.preventDefault();
+  if(el.id==="skipL"){const v=$("view");v.focus();v.scrollIntoView();return}
+  S.big=!S.big;save();applyBig()});
+setInterval(()=>{const b=curRoute().base;if((b==="home"||b==="box")&&!document.hidden)loadBoxes()},30000);
 
 function route(){
   const r=curRoute();shell();
@@ -1219,6 +1277,7 @@ function route(){
   v.innerHTML=html;
   if(r.kind==="producer")drawQR("pqr",APP_URL+"#producer-"+r.id,132);
   if(r.base==="card"){drawQR("cqr",APP_URL,240);loadTally()}
+  if(r.base==="home"||r.base==="box")loadBoxes();applyBig();
 }
 let lastHash=location.hash||"#home",backHash=lastHash.startsWith("#product-")?"#shop":lastHash;
 addEventListener("hashchange",()=>{const h=location.hash||"#home",prev=lastHash;lastHash=h;
@@ -1280,7 +1339,7 @@ async function sendChat(text){
   const now=new Date().toDateString();
   let prompt,tools;
   if(g){
-    prompt=`You are Liwa Guide, the friendly, expert AI assistant inside Liwa Box, a bilingual (English/Arabic) marketplace app made as a student hackathon prototype by Zayn and Arush (Year 7, Dubai) for the Tatweer Hackathon 2026. Liwa Box lets visitors to the Liwa festivals reorder from producers in Al Dhafra (Abu Dhabi emirate, UAE) and share one monthly delivery box per city, which cuts delivery cost (demo: AED 35 per separate courier parcel vs AED 15 per family in the shared box). Other features: Adopt a Palm (adopt a date bunch on a Liwa farm, AED 120-150, harvest in July), Producer Studio (voice listing and AI poster maker).
+    prompt=`You are Liwa Guide, the friendly, expert AI assistant inside Liwa Box, a bilingual (English/Arabic) marketplace app made as a student hackathon prototype by Zayn and Arush (Year 7, Dubai) for the Tatweer Hackathon 2026. Liwa Box lets visitors to the Liwa festivals reorder from producers in Al Dhafra (Abu Dhabi emirate, UAE) and share one monthly delivery box per city, which cuts delivery cost (AED 37 plus VAT for a parcel sent alone from Liwa, Quiqup remote-area price, vs AED 15 per family in the shared box, collected from a Liwa Box collection point in each city; the box covers its costs from 10 families). Other features: Adopt a Palm (adopt a date bunch on a Liwa farm, AED 120-150, harvest in July), Producer Studio (voice listing and AI poster maker).
 Today is ${now}. Visitor's city: ${CITIES.find(c=>c.id===S.city).n.en}. Box schedule: ${cityText()}.
 Catalog (all producers and products are fictional demo data):
 ${catalogText()}
