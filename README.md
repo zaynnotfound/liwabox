@@ -29,6 +29,7 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | **Accounts** | Visitors can create an account so their box, orders and chats follow them to any device. |
 | **Arabic and English** | The whole app works in both languages, including right-to-left layout. |
 | **Easy testing** | A "Try it as: Producer / Visitor" bar on every page takes testers straight to the producer sign-in or the shop. |
+| **Online card payment** | Visitors pay by card when they order, through a licensed payment provider's secure page in the live service. Liwa Box never sees or stores card numbers. In this prototype the payment step is a demo and takes no real money or card details. |
 | **Accessibility** | A larger-text button, a skip-to-content link, keyboard focus outlines, and less motion for people who turn motion off. |
 
 ## Who in Al Dhafra benefits
@@ -70,7 +71,7 @@ Courier prices come from published UAE price lists (sources below). We will conf
 | **Licences** | Each producer sells under an Abu Dhabi trader licence for home businesses (about AED 800 for two years). Liwa Box needs an online trade licence (Tajer eCommerce). Before the first box we confirm food-safety approval for each product with ADAFSA. |
 | **Packing day** | Once a month in Mezaira'a. Producers bring their orders, and a young packer checks every item and seals the cartons. |
 | **Heat and freshness** | Honey, dried dates and bakhoor travel well all year. Fresh rutab travels only in July, in insulated cool boxes. |
-| **Collection points** | One partner shop or host home in each city keeps the box until families collect. Families pay when they collect. |
+| **Collection points** | One partner shop or host home in each city keeps the box until families collect. Families have already paid online by card, so collecting takes a minute. |
 | **If something goes wrong** | A broken or missing item is replaced in the next box or refunded. Producers are paid once families collect. |
 | **First three months** | Start with Dubai only. Add Abu Dhabi and Al Ain once a city's box reaches 10 families. |
 
