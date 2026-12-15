@@ -28,7 +28,7 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | **Demo-day table card** | A printable card with a QR code and a live count of pre-orders and adoptions. |
 | **Accounts** | Visitors can create an account so their box, orders and chats follow them to any device. |
 | **Arabic and English** | The whole app works in both languages, including right-to-left layout. |
-| **Easy testing** | A "Try it as: Producer / Visitor" bar on every page lets testers and judges explore both sides without signing in. |
+| **Easy testing** | A "Try it as: Producer / Visitor" bar on every page takes testers straight to the producer sign-in or the shop. |
 | **Accessibility** | A larger-text button, a skip-to-content link, keyboard focus outlines, and less motion for people who turn motion off. |
 
 ## Who in Al Dhafra benefits
@@ -89,10 +89,9 @@ Courier prices come from published UAE price lists (sources below). We will conf
 
 Open https://zaynnotfound.github.io/liwabox/ and use the **"Testing Liwa Box? Try it as: Producer / Visitor"** bar at the top of every page. No sign-up is needed.
 
-- **Producer:** signs in as Umm Saeed, a sample beekeeper, and opens **List by voice**. Say or type a product, size and price, for example "Samar honey, 500 gram jar, 140 dirhams". AI writes the listing in Arabic and English, and a **Producer payout** card shows the producer's 95% share, updating as the price changes. The microphone listens in the language the app is set to (English or Arabic) and works best in Chrome, Edge or Safari. The **AI poster maker** tab designs a poster.
+- **Producer:** opens the producer sign-in. Sign in with username `ummsaeed.honey` and password `honey` (Umm Saeed, a sample beekeeper) to open **List by voice**. Say or type a product, size and price, for example "Samar honey, 500 gram jar, 140 dirhams". AI writes the listing in Arabic and English, and a **Producer payout** card shows the producer's 95% share, updating as the price changes. The microphone listens in the language the app is set to (English or Arabic) and works best in Chrome, Edge or Safari. The **AI poster maker** tab designs a poster.
 - **Visitor:** opens the shop. Switch between English and Arabic at the top, add products to your box, check out into your city's AED 15 shared box, or adopt and name a date bunch under **Adopt a palm**.
 
-Producer login, if you prefer to type it: username `ummsaeed.honey`, password `honey`.
 
 ## Sample data
 

@@ -1365,16 +1365,16 @@ document.addEventListener("click",e=>{const el=e.target.closest("#bigBtn,#bigF,#
 setInterval(()=>{const b=curRoute().base;if((b==="home"||b==="box")&&!document.hidden)loadBoxes()},30000);
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.lf==="price"){const pb=$("payb");if(pb)pb.outerHTML=payBox(e.target.value)}});
 /* ================= v8: tester role switch, 95% payout, voice language ================= */
-Object.assign(T.en,{bd_95:"95% direct producer share",bd_fam:"Al Dhafra family producer",bd_harv:"July harvest",fill_cmp:"Sent alone {a} · in the shared box {b}",tb_q:"Testing Liwa Box? Try it as:",tb_p:"Producer",tb_v:"Visitor",tb_pd:"Signs in as Umm Saeed and opens voice listing",tb_vd:"Opens the shop, no sign-in needed",tb_ok_p:"You're now Umm Saeed, a producer. Try listing a product by voice.",tb_ok_v:"You're browsing as a visitor. Add something to your box.",
+Object.assign(T.en,{bd_95:"95% direct producer share",bd_fam:"Al Dhafra family producer",bd_harv:"July harvest",fill_cmp:"Sent alone {a} · in the shared box {b}",tb_q:"Testing Liwa Box? Try it as:",tb_p:"Producer",tb_v:"Visitor",tb_pd:"Opens the producer sign-in",tb_vd:"Opens the shop, no sign-in needed",tb_ok_p:"You're now Umm Saeed, a producer. Try listing a product by voice.",tb_ok_v:"You're browsing as a visitor. Add something to your box.",
 pay_h:"Producer payout",pay_line:"95% of the {p} sale price. The 5% platform fee ({b}) keeps the app running.",pay_kpi:"Your share of sales",v_lang:"The microphone listens in {l}; switch the language at the top to speak in the other one. Voice works best in Chrome, Edge or Safari, and you can always type instead.",lang_en:"English",lang_ar:"Arabic"});
-Object.assign(T.ar,{bd_95:"٩٥٪ حصة مباشرة للمنتج",bd_fam:"عائلة منتجة من الظفرة",bd_harv:"حصاد يوليو",fill_cmp:"إرسال منفرد {a} · في الصندوق المشترك {b}",tb_q:"هل تجرّب صندوق ليوا؟ جرّبه بصفة:",tb_p:"منتج",tb_v:"زائر",tb_pd:"يسجّل الدخول باسم أم سعيد ويفتح الإضافة بالصوت",tb_vd:"يفتح المتجر دون تسجيل دخول",tb_ok_p:"أنت الآن أم سعيد، منتجة. جرّب إضافة منتج بالصوت.",tb_ok_v:"أنت تتصفح كزائر. أضف شيئًا إلى صندوقك.",
+Object.assign(T.ar,{bd_95:"٩٥٪ حصة مباشرة للمنتج",bd_fam:"عائلة منتجة من الظفرة",bd_harv:"حصاد يوليو",fill_cmp:"إرسال منفرد {a} · في الصندوق المشترك {b}",tb_q:"هل تجرّب صندوق ليوا؟ جرّبه بصفة:",tb_p:"منتج",tb_v:"زائر",tb_pd:"يفتح صفحة دخول المنتجين",tb_vd:"يفتح المتجر دون تسجيل دخول",tb_ok_p:"أنت الآن أم سعيد، منتجة. جرّب إضافة منتج بالصوت.",tb_ok_v:"أنت تتصفح كزائر. أضف شيئًا إلى صندوقك.",
 pay_h:"حصة المنتج",pay_line:"٩٥٪ من سعر البيع البالغ {p}. أما رسوم المنصة ٥٪ ({b}) فتغطي تشغيل التطبيق.",pay_kpi:"حصتك من المبيعات",v_lang:"يستمع الميكروفون باللغة {l}، ويمكنك تغيير اللغة من الأعلى للتحدث باللغة الأخرى. يعمل الإدخال الصوتي بأفضل شكل في Chrome أو Edge أو Safari، ويمكنك الكتابة دائمًا بدلًا من ذلك.",lang_en:"الإنجليزية",lang_ar:"العربية"});
 const payBox=pr=>{pr=Math.max(0,Math.round(+pr||0));const a=Math.round(pr*.95*100)/100,b=Math.round((pr-a)*100)/100;return `<div class="payb" id="payb"><div class="payt"><b>${t("pay_h")}</b><span class="badge g">${t("bd_95")}</span></div><strong class="paya">${money(a)}</strong><span>${f(t("pay_line"),{p:money(pr),b:money(b)})}</span><div class="paybar" aria-hidden="true"><i style="flex:95"></i><i style="flex:5"></i></div></div>`};
-function testBar(){const el=$("testbar");if(!el)return;const r=curRoute(),prod=S.session==="honey"&&r.base==="studio",vis=!prod&&(S.guest||ACC)&&r.base!=="studio";
+function testBar(){const el=$("testbar");if(!el)return;const r=curRoute(),prod=r.base==="studio",vis=!prod&&(S.guest||ACC)&&r.base!=="studio";
   el.innerHTML=`<div class="wrap tbw"><span class="tbq">${t("tb_q")}</span><button data-act="as-prod" aria-pressed="${prod}" title="${t("tb_pd")}">${ico.studio} ${t("tb_p")}</button><button data-act="as-vis" aria-pressed="${vis}" title="${t("tb_vd")}">${ico.shop} ${t("tb_v")}</button></div>`}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=as-prod],[data-act=as-vis]");if(!el)return;e.preventDefault();e.stopPropagation();
   if(!ACC)S.guest=true;closeGate();CHAT=null;$("chat")?.classList.remove("on");
-  if(el.dataset.act==="as-prod"){S.session="honey";S.me="honey";STAB="voice";LISTING=null;save();if(location.hash==="#studio")route();else location.hash="#studio";scrollTo({top:0});toast(t("tb_ok_p"))}
+  if(el.dataset.act==="as-prod"){S.session=null;STAB="voice";LISTING=null;save();if(location.hash==="#studio")route();else location.hash="#studio";scrollTo({top:0});setTimeout(()=>document.querySelector("#liForm [name=u]")?.focus(),80)}
   else{S.session=null;save();if(location.hash==="#shop")route();else location.hash="#shop";scrollTo({top:0});toast(t("tb_ok_v"))}},true);
 
 function route(){
@@ -1684,7 +1684,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="liForm"){e.preventDefault();const fd3=new FormData(e.target),u=String(fd3.get("u")||"").trim().toLowerCase(),pw=String(fd3.get("pw")||"").trim().toLowerCase();
     const acc=ACCOUNTS[u];(async()=>{let ok=false;try{ok=!!acc&&(await sha("liwabox:"+pw))===acc.h}catch(x){}
       if(!ok){$("liErr").textContent=t("li_bad");$("lipw").value="";$("lipw").focus();return}
-      S.session=acc.p;S.me=acc.p;STAB="over";LISTING=null;POSTER.spec=null;POSTER.url=null;POSTER.prod="";save();route();scrollTo({top:0});toast(f(t("li_hi"),{n:L(P.find(p=>p.id===acc.p).name)}))})();return}
+      S.session=acc.p;S.me=acc.p;STAB="voice";LISTING=null;POSTER.spec=null;POSTER.url=null;POSTER.prod="";save();route();scrollTo({top:0});toast(f(t("li_hi"),{n:L(P.find(p=>p.id===acc.p).name)}))})();return}
   if(e.target.id==="coForm"){e.preventDefault();const fd2=new FormData(e.target),u=Object.fromEntries(fd2);
     if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}
     const its=items().filter(x=>S.box[x.id]),sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
