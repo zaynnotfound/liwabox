@@ -22,17 +22,18 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | **Shared city box** | Orders for each city leave Liwa together once a month. Delivery is AED 15 per family instead of AED 37 plus VAT for a parcel sent alone. A live counter shows how full each city's box is. |
 | **Name your own date bunch** | Adopt one bunch on a real palm, get a photo at each stage (flowering to rutab), then pick it with the farmer on Harvest Day in July. Comes with a certificate and a calendar invitation. |
 | **Producer shops** | Each producer has a page with their story, a voice note, a QR code for their festival stall, a chat that answers in the producer's own voice, and WhatsApp buttons. |
-| **Producer studio** | Producers list products by speaking Arabic, and AI writes the listing in Arabic and English. AI also designs posters for Instagram or the stall. |
+| **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. AI also designs posters for Instagram or the stall. |
 | **Liwa Guide** | An AI assistant (bottom right) that answers any question, adds products to the box and opens pages. |
 | **Work with us** | Paid roles for young people of Al Dhafra: box packer, Harvest Day host, photo reporter. |
 | **Demo-day table card** | A printable card with a QR code and a live count of pre-orders and adoptions. |
 | **Accounts** | Visitors can create an account so their box, orders and chats follow them to any device. |
 | **Arabic and English** | The whole app works in both languages, including right-to-left layout. |
+| **Easy testing** | A "Try it as: Producer / Visitor" bar on every page lets testers and judges explore both sides without signing in. |
 | **Accessibility** | A larger-text button, a skip-to-content link, keyboard focus outlines, and less motion for people who turn motion off. |
 
-## Who in Al Dhafra gains
+## Who in Al Dhafra benefits
 
-![Who gains](docs/who.jpg)
+![Who benefits](docs/who.jpg)
 
 | Who | What they gain |
 |---|---|
@@ -84,12 +85,14 @@ Courier prices come from published UAE price lists (sources below). We will conf
 | Feb – Jun | Adopted bunches grow, with a photo from the farm at each stage. |
 | July | Harvest Day in Liwa: visitors return to pick their bunch, hosted by young locals. |
 
-## Testing with real people
+## Try it yourself
 
-| Who tested it | What they tried | What they said | What we changed |
-|---|---|---|---|
-| | | | |
-| | | | |
+Open https://zaynnotfound.github.io/liwabox/ and use the **"Testing Liwa Box? Try it as: Producer / Visitor"** bar at the top of every page. No sign-up is needed.
+
+- **Producer:** signs in as Umm Saeed, a sample beekeeper, and opens **List by voice**. Say or type a product, size and price, for example "Samar honey, 500 gram jar, 140 dirhams". AI writes the listing in Arabic and English, and a **Producer payout** card shows the producer's 95% share, updating as the price changes. The microphone listens in the language the app is set to (English or Arabic) and works best in Chrome, Edge or Safari. The **AI poster maker** tab designs a poster.
+- **Visitor:** opens the shop. Switch between English and Arabic at the top, add products to your box, check out into your city's AED 15 shared box, or adopt and name a date bunch under **Adopt a palm**.
+
+Producer login, if you prefer to type it: username `ummsaeed.honey`, password `honey`.
 
 ## Sample data
 
@@ -99,7 +102,7 @@ Umm Saeed, Abu Hamad and Mariam are sample producers that show how real Liwa sho
 
 AI tools are encouraged in this hackathon. We used:
 
-- **Claude** to help design and build the app.
+- **Claude** to generate the code, design the app and troubleshoot problems as we built it.
 - **Figma AI** to make the photos of producers, products and palm stages.
 - **Cloudflare Workers AI** inside the app: Llama 3.1 8B (quick answers) and Llama 3.3 70B (Arabic and harder questions) for chat and listings, and FLUX.1 schnell for poster artwork.
 
@@ -117,3 +120,46 @@ AI tools are encouraged in this hackathon. We used:
 | ![Work with us](docs/join.jpg) | ![Table card](docs/card.jpg) | ![Arabic phone view](docs/phone-arabic.jpg) |
 
 ![Producer page](docs/producer-honey.jpg)
+
+## How we built it
+
+We used **Claude** to generate the code, design the app and troubleshoot problems. We worked in short rounds: describe a feature, build it, test it in the browser on a computer and a phone, find what was wrong, and fix it. Some of the problems we found and fixed along the way:
+
+| Problem we found | How we fixed it |
+|---|---|
+| Product and producer photos looked blurry | Replaced them with full-resolution photos |
+| AI answers took 7 to 17 seconds | Switched to a faster AI model and made answers stream word by word, so they start in under a second |
+| The AI chat only worked inside Claude | Built our own AI helper on Cloudflare so it works on the public website |
+| Delivery costs were our own guesses | Replaced them with published UAE courier prices and listed the sources |
+| On phones, the top bar was wider than the screen | Rearranged the header so it fits |
+| Voice listing only understood Arabic | The microphone now listens in the language the app is set to |
+| Testers could get stuck on the sign-in screen | Added a "Try it as: Producer / Visitor" bar to every page |
+| The design looked too playful for judges | Moved to a formal palette (palm green, bronze and sand) with Inter and Tajawal fonts, line icons and clear badges |
+
+## Milestone 3: User-test videos and screenshots
+
+**Google Drive folder:** [PASTE GOOGLE DRIVE LINK HERE]
+
+## Tester 1 (producer flow): summary and feedback
+
+- **Who:** [ROLE, e.g. "a home baker who sells at markets"]
+- **What they tried:** [e.g. listed a product by voice, checked the payout, made a poster]
+- **What worked:** [WHAT WENT WELL]
+- **What was confusing:** [WHERE THEY GOT STUCK]
+- **In their words:** "[QUOTE]"
+
+## Tester 2 (visitor flow): summary and feedback
+
+- **Who:** [ROLE, e.g. "a parent who visited the Liwa festival"]
+- **What they tried:** [e.g. browsed in Arabic, ordered into the Dubai box, adopted a date bunch]
+- **What worked:** [WHAT WENT WELL]
+- **What was confusing:** [WHERE THEY GOT STUCK]
+- **In their words:** "[QUOTE]"
+
+## Post-test improvements implemented
+
+| What a tester told us | What we changed |
+|---|---|
+| [FEEDBACK] | [CHANGE] |
+| [FEEDBACK] | [CHANGE] |
+
