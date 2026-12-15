@@ -630,6 +630,15 @@ footer{background:#142F24}
 .phead{align-items:start}.phead>div:nth-child(2){padding-top:92px}
 @media(max-width:800px){.phead>div:nth-child(2){padding-top:0}}
 .fbox .cmp{display:none}
+.tag.few{background:#FFF4E5;color:#9A5B13;border:1px solid #F1D3A6}.tag.out{background:#FBEAEA;color:#B42318;border:1px solid #F3C7C3}
+.tag.sm{position:static;font-size:12px;padding:2px 8px;white-space:nowrap}
+.add.soldout,.btn.soldout{background:#E5E7EB!important;color:#6B7280!important;cursor:not-allowed}
+.pc:has(.add.soldout) .ph img{filter:grayscale(.6) opacity(.8)}
+.soldnote,.fewnote{margin-top:16px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14.5px}
+.soldnote{background:#FBEAEA;color:#B42318}.fewnote{background:#FFF4E5;color:#9A5B13}
+.rmp{color:#B42318;font-weight:600;font-size:14px;text-decoration:underline}
+.btn.danger{background:#B42318}.btn.danger:hover{background:#912018}
+
 .pc .by{align-items:flex-start}.byt{display:grid;gap:1px;line-height:1.3}.byt>span:first-child{color:var(--ink);font-weight:500}
 .byp{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--bronze)}
 .vpay{display:grid;gap:6px;margin-top:10px;padding:12px 14px;border-radius:12px;background:#F4F8F5;border:1px solid #C9DCCF}
@@ -785,8 +794,11 @@ const num=n=>Number(n).toLocaleString(S.lang==="ar"?"ar-EG":"en-US");
 const money=n=>S.lang==="ar"?num(n)+" درهم":"AED "+num(n);
 const $=id=>document.getElementById(id);
 const prodBy=id=>P.find(p=>p.id===id)||BOXP;
-const items=()=>[...S.custom,...ITEMS].map(x=>S.edits[x.id]?{...x,...S.edits[x.id]}:x);
-const item=id=>items().find(x=>x.id===id);
+const allItems=()=>[...S.custom,...ITEMS].map(x=>S.edits[x.id]?{...x,...S.edits[x.id]}:x);
+const items=()=>allItems().filter(x=>!(S.hidden||[]).includes(x.id));
+const item=id=>allItems().find(x=>x.id===id);
+const stk=x=>Math.max(0,Math.round(+(x&&x.stock)||0));
+const stockTag=x=>{const n=stk(x);return n<=0?"out":n<10?"few":(x.tag==="few"?"":x.tag)};
 const boxCount=()=>Object.entries(S.box).reduce((a,[id,q])=>a+(item(id)?q:0),0);
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 function cutoff(cid=S.city){const c=CITIES.find(x=>x.id===cid),d0=today();let d=new Date(d0.getFullYear(),d0.getMonth(),26+c.off);if(d<d0)d=new Date(d0.getFullYear(),d0.getMonth()+1,26+c.off);const a=new Date(d);a.setDate(a.getDate()+3);return{d,a,days:Math.round((d-d0)/864e5)}}
@@ -1027,7 +1039,7 @@ function shell(){
 function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card"].includes(h)?h:"home",kind:h}}
 
 /* ================= views ================= */
-const pcard=x=>{const p=prodBy(x.p),q=S.box[x.id];return `<article class="card pc c-${x.cat}" data-open="${x.id}" tabindex="0" role="link" aria-label="${esc(L(x.n))}"><div class="ph"><img src="${esc(x.img)}" alt="${esc(L(x.n))}" loading="lazy">${x.tag?`<span class="tag ${x.tag==="new"?"new":""}">${x.tag==="new"?(S.lang==="ar"?"جديد":"New"):x.tag==="few"?(S.lang==="ar"?"كمية محدودة":"Only a few left"):(S.lang==="ar"?"الأكثر مبيعًا":"Bestseller")}</span>`:""}</div><div class="bd"><div class="by"><img src="${p.img}" alt=""><span class="byt"><span>${esc(L(p.shop))}</span><span class="byp">${ico.pin}${esc(L(p.place||{en:"Liwa, Al Dhafra",ar:"ليوا، الظفرة"}))}</span></span></div><span class="ctag">${t(x.cat)}</span><h3>${esc(L(x.n))}</h3><span class="mut" style="font-size:14px">${esc(L(x.sz))}</span><div class="ft"><span class="price">${money(x.pr)}</span><button class="add ${q?"in":""}" data-add="${x.id}" aria-label="${t("add_box")}: ${esc(L(x.n))}">${q?ico.check+num(q):ico.plus+t("add")}</button></div></div></article>`};
+const pcard=x=>{const p=prodBy(x.p),q=S.box[x.id];return `<article class="card pc c-${x.cat}" data-open="${x.id}" tabindex="0" role="link" aria-label="${esc(L(x.n))}"><div class="ph"><img src="${esc(x.img)}" alt="${esc(L(x.n))}" loading="lazy">${(tg=>tg?`<span class="tag ${tg==="new"?"new":tg==="few"?"few":tg==="out"?"out":""}">${tg==="new"?(S.lang==="ar"?"جديد":"New"):tg==="few"?t("st_few"):tg==="out"?t("st_out"):(S.lang==="ar"?"الأكثر مبيعًا":"Bestseller")}</span>`:"")(stockTag(x))}</div><div class="bd"><div class="by"><img src="${p.img}" alt=""><span class="byt"><span>${esc(L(p.shop))}</span><span class="byp">${ico.pin}${esc(L(p.place||{en:"Liwa, Al Dhafra",ar:"ليوا، الظفرة"}))}</span></span></div><span class="ctag">${t(x.cat)}</span><h3>${esc(L(x.n))}</h3><span class="mut" style="font-size:14px">${esc(L(x.sz))}</span><div class="ft"><span class="price">${money(x.pr)}</span>${stk(x)<=0?`<button class="add soldout" disabled aria-label="${t("st_out")}: ${esc(L(x.n))}">${t("st_out")}</button>`:`<button class="add ${q?"in":""}" data-add="${x.id}" aria-label="${t("add_box")}: ${esc(L(x.n))}">${q?ico.check+num(q):ico.plus+t("add")}</button>`}</div></div></article>`};
 
 let FIL={cat:"all",sort:"pop"};
 function vShop(){
@@ -1144,7 +1156,7 @@ function vStudio(){
     <div><div class="posterwrap" id="pview">${POSTER.busy?`<div style="text-align:center"><div class="dots" style="justify-content:center"><i></i><i></i><i></i></div><b>${t("po_wait")}</b></div>`:POSTER.url?`<img src="${POSTER.url}" alt="Generated poster">`:`<div class="mut" style="text-align:center;max-width:30ch">${ico.spark} ${t("po_p")}</div>`}</div>${POSTER.url&&!POSTER.busy?`<button class="btn full" style="margin-top:14px" data-act="pdl">${t("po_dl")}</button>`:""}</div></div>`;
   }
   if(STAB==="items"){
-    h+=`<div class="box" style="overflow-x:auto"><table class="tbl"><thead><tr><th>${t("it_name")}</th><th>${t("it_price")}</th><th>${t("it_stock")}</th><th></th></tr></thead><tbody>${mine.map(x=>`<tr><td><div class="row" style="flex-wrap:nowrap"><img src="${esc(x.img)}" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><span><b>${esc(L(x.n))}</b><span class="mut" style="display:block;font-size:13.5px">${esc(L(x.sz))}</span></span></div></td><td><input type="number" min="1" data-ep="${x.id}" value="${x.pr}"></td><td><input type="number" min="0" data-es="${x.id}" value="${x.stock}"></td><td><a class="link" href="#product-${x.id}">${S.lang==="ar"?"عرض":"View"}</a></td></tr>`).join("")}</tbody></table><button class="btn" style="margin-top:16px" data-act="saveitems">${t("it_save")}</button></div>`;
+    h+=`<div class="box" style="overflow-x:auto"><table class="tbl"><thead><tr><th>${t("it_name")}</th><th>${t("it_price")}</th><th>${t("it_stock")}</th><th></th></tr></thead><tbody>${mine.map(x=>`<tr><td><div class="row" style="flex-wrap:nowrap"><img src="${esc(x.img)}" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><span><b>${esc(L(x.n))}</b><span class="mut" style="display:block;font-size:13.5px">${esc(L(x.sz))}</span></span></div></td><td><input type="number" min="1" data-ep="${x.id}" value="${x.pr}"></td><td><input type="number" min="0" data-es="${x.id}" value="${x.stock}"></td><td><div class="row" style="gap:10px;flex-wrap:nowrap">${stk(x)<=0?`<span class="tag out sm">${t("st_out")}</span>`:stk(x)<10?`<span class="tag few sm">${t("st_few")}</span>`:""}<a class="link" href="#product-${x.id}">${S.lang==="ar"?"عرض":"View"}</a><button class="rmp" data-rmp="${x.id}">${t("rm_b")}</button></div></td></tr>`).join("")}</tbody></table>${(S.hidden||[]).some(id=>(item(id)||{}).p===S.me)?`<p class="note" style="margin-top:12px">${t("rm_hid")} <button class="link" data-act="unhide">${t("rm_restore")}</button></p>`:""}<button class="btn" style="margin-top:16px" data-act="saveitems">${t("it_save")}</button></div>`;
   }
   if(STAB==="orders"){
     h+=myOrders.length?`<div style="display:grid;gap:14px">${myOrders.slice().reverse().map(o=>{const ls=o.lines.filter(l=>(item(l.id)||{}).p===S.me);const i=stIdx(o);return `<div class="box"><div class="row" style="justify-content:space-between"><div><b>${t("ord")} ${esc(o.id)}</b> · <span class="mut">${esc(o.name||"")} · ${L(CITIES.find(c=>c.id===o.city).n)}</span></div><span class="status">${t("st")[i]}</span></div><div style="margin:10px 0">${ls.map(l=>`<div>${num(l.q)} × ${esc(L((item(l.id)||{}).n))}</div>`).join("")}${o.note?`<div class="mut" style="margin-top:6px">“${esc(o.note)}”</div>`:""}</div>${i<3?`<button class="btn sm" data-adv="${esc(o.id)}">${f(t("mark"),{s:t("st")[i+1]})}</button>`:""}</div>`}).join("")}</div>`:`<div class="empty">${t("so_none")}</div>`;
@@ -1411,6 +1423,16 @@ let VPLAST=null;
 setInterval(()=>{const v=$("vtxt"),o=$("vpay");if(!v||!o)return;if(v.value!==VPLAST){VPLAST=v.value;o.innerHTML=vPay(v.value)}},400);
 document.addEventListener("input",e=>{if(e.target.id==="vtxt"){VPLAST=e.target.value;const o=$("vpay");if(o)o.innerHTML=vPay(e.target.value)}});
 
+/* ================= v12: stock limits and removing products ================= */
+Object.assign(T.en,{st_few:"Nearly sold out",st_out:"Sold out",st_few_p:"Nearly sold out: only {n} left.",st_out_p:"This product is sold out. The producer will restock it soon.",st_out_t:"Sorry, this product is sold out.",st_max:"Only {n} available, so your box is at the limit.",st_co:"Not enough stock for: {p}. Please lower the quantity in your box.",rm_b:"Remove",rm_h:"Remove this product?",rm_p:"{n} will no longer appear in your shop, and it will be taken out of visitors' boxes.",rm_go:"Remove product",rm_cancel:"Keep it",rm_done:"Product removed from your shop.",rm_hid:"Some sample products are hidden.",rm_restore:"Restore them"});
+Object.assign(T.ar,{st_few:"أوشك على النفاد",st_out:"نفدت الكمية",st_few_p:"أوشك على النفاد: تبقّى {n} فقط.",st_out_p:"نفدت كمية هذا المنتج، وسيعيد المنتج توفيره قريبًا.",st_out_t:"عذرًا، نفدت كمية هذا المنتج.",st_max:"المتوفر {n} فقط، وقد وصل صندوقك إلى الحد الأقصى.",st_co:"الكمية غير كافية من: {p}. يرجى تقليل الكمية في صندوقك.",rm_b:"إزالة",rm_h:"هل تريد إزالة هذا المنتج؟",rm_p:"لن يظهر {n} في متجرك بعد الآن، وسيُزال من صناديق الزوار.",rm_go:"إزالة المنتج",rm_cancel:"إبقاؤه",rm_done:"أُزيل المنتج من متجرك.",rm_hid:"بعض المنتجات النموذجية مخفية.",rm_restore:"استعادتها"});
+if(!S.hidden)S.hidden=[];
+document.addEventListener("click",e=>{const el=e.target.closest("[data-rmp],[data-act=rmgo],[data-act=unhide]");if(!el)return;e.preventDefault();e.stopPropagation();
+  if(el.dataset.rmp){const x=item(el.dataset.rmp);if(!x)return;modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center;display:grid;gap:10px"><img src="${esc(x.img)}" alt="" style="width:96px;height:96px;border-radius:16px;object-fit:cover;margin:0 auto"><h2 style="font-size:24px">${t("rm_h")}</h2><p class="mut">${esc(f(t("rm_p"),{n:L(x.n)}))}</p><div class="row" style="justify-content:center"><button class="btn danger" data-act="rmgo" data-id="${esc(x.id)}">${t("rm_go")}</button><button class="btn ghost" data-act="close">${t("rm_cancel")}</button></div></div>`,"narrow");return}
+  if(el.dataset.act==="rmgo"){const id=el.dataset.id;if(S.custom.some(c=>c.id===id))S.custom=S.custom.filter(c=>c.id!==id);else if(!S.hidden.includes(id))S.hidden.push(id);delete S.box[id];delete S.edits[id];save();closeModal(true);route();toast(t("rm_done"));return}
+  if(el.dataset.act==="unhide"){const mineIds=allItems().filter(x=>x.p===S.me).map(x=>x.id);S.hidden=S.hidden.filter(id=>!mineIds.includes(id));save();route();return}
+},true);
+
 function route(){
   const r=curRoute();shell();
   const v=$("view");
@@ -1435,7 +1457,7 @@ function openProduct(id){
   const x=item(id);if(!x)return;mq=1;const p=prodBy(x.p);
   modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pd"><div class="im"><img src="${esc(x.img)}" alt="${esc(L(x.n))}"></div><div class="tx"><a class="by row" href="${p.id==="liwa"?"#shop":"#producer-"+p.id}" style="text-decoration:none;gap:8px"><img src="${p.img}" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><span class="mut">${t("sold_by")} <b style="color:var(--ink)">${esc(L(p.shop))}</b></span></a><h2>${esc(L(x.n))}</h2><div class="price" style="font-size:24px">${money(x.pr)} <small>· ${esc(L(x.sz))}</small></div><p style="margin:16px 0;color:var(--mut);font-size:16.5px">${esc(L(x.d))}</p>
   <div class="facts box" style="padding:14px 16px"><div><span class="mut">${t("origin")}</span><b>${esc(L(p.place||{en:"Liwa",ar:"ليوا"}))}</b></div><div><span class="mut">${t("harvest")}</span><b>${esc(L(x.made))}</b></div><div><span class="mut">${t("stock")}</span><b>${num(x.stock)}</b></div></div>
-  <div class="row" style="margin-top:20px"><div class="qty"><button data-mq="-1" aria-label="-">−</button><b id="mqv">${num(mq)}</b><button data-mq="1" aria-label="+">+</button></div><button class="btn" style="flex:1" data-madd="${x.id}">${t("add_box")}</button></div>
+  ${stk(x)<=0?`<div class="soldnote">${t("st_out_p")}</div><button class="btn full soldout" style="margin-top:12px" disabled>${t("st_out")}</button>`:`${stk(x)<10?`<div class="fewnote">${f(t("st_few_p"),{n:num(stk(x))})}</div>`:""}<div class="row" style="margin-top:20px"><div class="qty"><button data-mq="-1" aria-label="-">−</button><b id="mqv">${num(mq)}</b><button data-mq="1" aria-label="+">+</button></div><button class="btn" style="flex:1" data-madd="${x.id}">${t("add_box")}</button></div>`}
   ${p.id!=="liwa"?`<button class="btn ghost full" style="margin-top:10px" data-chat="${p.id}" data-about="${x.id}">${ico.chat} ${f(t("ask_p"),{n:L(p.name)})}</button>`:""}</div></div>`);
 }
 function modal(html,cls=""){$("dlg").className="dlg "+cls;$("dlg").innerHTML=html;$("layer").classList.add("on");setTimeout(()=>$("dlg").querySelector(".x")?.focus(),30)}
@@ -1443,7 +1465,7 @@ function closeModal(silent){$("layer").classList.remove("on");stopSpeak();if(!si
 
 /* ================= box actions ================= */
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2400)}
-function addBox(id,q=1){S.box[id]=(S.box[id]||0)+q;save();$("boxN").textContent=num(boxCount());document.querySelectorAll(`[data-add="${id}"]`).forEach(b=>{b.classList.add("in");b.innerHTML=ico.check+num(S.box[id])});toast(t("added")+" · "+L(item(id).n))}
+function addBox(id,q=1){const xs=item(id),have=S.box[id]||0,left=stk(xs)-have;if(!xs||stk(xs)<=0){toast(t("st_out_t"));return}if(left<=0){toast(f(t("st_max"),{n:num(stk(xs))}));return}if(q>left){q=left;toast(f(t("st_max"),{n:num(stk(xs))}))}S.box[id]=have+q;save();$("boxN").textContent=num(boxCount());document.querySelectorAll(`[data-add="${id}"]`).forEach(b=>{b.classList.add("in");b.innerHTML=ico.check+num(S.box[id])});toast(t("added")+" · "+L(item(id).n))}
 
 /* ================= QR ================= */
 function qrSvg(text,size,dark="#1B1410",light="#fff"){
@@ -1673,10 +1695,10 @@ document.addEventListener("click",async e=>{
   if(d.add){e.stopPropagation();addBox(d.add);return}
   if(d.open){location.hash="#product-"+d.open;return}
   if(d.madd){addBox(d.madd,mq);closeModal();route();return}
-  if(d.mq){mq=Math.max(1,Math.min(20,mq+ +d.mq));$("mqv").textContent=num(mq);return}
+  if(d.mq){const xx=item(location.hash.slice(9));const cap=Math.max(1,Math.min(20,xx?stk(xx)-(S.box[xx.id]||0):20));mq=Math.max(1,Math.min(cap,mq+ +d.mq));$("mqv").textContent=num(mq);return}
   if(d.cat){FIL.cat=d.cat;route();return}
   if(d.gocat){FIL.cat=d.gocat;FIL.q="";if(location.hash==="#shop"){e.preventDefault();route()}return}
-  if(d.q){const[id,n]=d.q.split("|");S.box[id]=(S.box[id]||0)+ +n;if(S.box[id]<=0)delete S.box[id];save();route();return}
+  if(d.q){const[id,n]=d.q.split("|");if(+n>0){const xs=item(id);if(!xs||(S.box[id]||0)+1>stk(xs)){toast(f(t("st_max"),{n:num(stk(xs))}));return}}S.box[id]=(S.box[id]||0)+ +n;if(S.box[id]<=0)delete S.box[id];save();route();return}
   if(d.rm){delete S.box[d.rm];save();route();return}
   if(d.city){S.city=d.city;save();route();return}
   if(d.follow){S.follow[d.follow]=!S.follow[d.follow];save();route();return}
@@ -1720,7 +1742,7 @@ document.addEventListener("submit",e=>{
       if(!ok){$("liErr").textContent=t("li_bad");$("lipw").value="";$("lipw").focus();return}
       S.session=acc.p;S.me=acc.p;STAB="voice";LISTING=null;POSTER.spec=null;POSTER.url=null;POSTER.prod="";save();route();scrollTo({top:0});toast(f(t("li_hi"),{n:L(P.find(p=>p.id===acc.p).name)}))})();return}
   if(e.target.id==="coForm"){e.preventDefault();const fd2=new FormData(e.target),u=Object.fromEntries(fd2);
-    if(!PAYOK){if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}$("coErr").textContent="";PAYFORM=e.target;const tot=items().filter(x=>S.box[x.id]).reduce((a,x)=>a+x.pr*S.box[x.id],0)+15;modal(payHTML(tot),"narrow");return}PAYOK=false;
+    if(!PAYOK){if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}const bad=items().filter(x=>S.box[x.id]&&S.box[x.id]>stk(x));if(bad.length){$("coErr").textContent=f(t("st_co"),{p:bad.map(x=>L(x.n)).join(", ")});return}$("coErr").textContent="";PAYFORM=e.target;const tot=items().filter(x=>S.box[x.id]).reduce((a,x)=>a+x.pr*S.box[x.id],0)+15;modal(payHTML(tot),"narrow");return}PAYOK=false;
     if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}
     const its=items().filter(x=>S.box[x.id]),sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
     const id="LB-"+(Date.now()%1e6).toString().padStart(6,"0");
