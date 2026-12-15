@@ -415,6 +415,12 @@ footer p{opacity:.8;font-size:15px;max-width:44ch}
 .chn{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 10px}
 
 
+/* ===== v7 ===== */
+.cnew{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--w);color:var(--ink);font-weight:600;font-size:13.5px;margin-inline-start:auto;flex:none}
+.cnew:hover{border-color:var(--palm);color:var(--palm)}
+.chd .cnew~.x{margin-inline-start:0}
+.cundo{display:flex;align-items:center;gap:10px;justify-content:center}
+.cundo button{font-weight:700;color:var(--palm);text-decoration:underline}
 /* ===== v6 ===== */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--saf);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
@@ -1234,7 +1240,7 @@ cod:"Pay when you collect (cash or card)",
 run_h:"How Liwa Box runs",run:[["Licences","Each producer sells under an Abu Dhabi trader licence for home businesses (about AED 800 for two years). Liwa Box needs an online trade licence (Tajer eCommerce). Before the first box we confirm food-safety approval for each product with ADAFSA."],["Packing day","Once a month in Mezaira'a. Producers bring their orders, and a young packer checks every item against the list and seals the cartons."],["Heat and freshness","Honey, dried dates and bakhoor travel well all year. Fresh rutab travels only in July, in insulated cool boxes."],["Collection points","One partner shop or host home in each city keeps the box until families collect. Families pay when they collect."],["If something goes wrong","A broken or missing item is replaced in the next box or refunded. Producers are paid once families collect."],["First three months","Start with Dubai only. Add Abu Dhabi and Al Ain once a city's box reaches 10 families."]],
 src_h:"Where our numbers come from",src:[["Quiqup price list","A parcel to a remote area such as Liwa costs AED 37 plus VAT, in 3 days.","https://www.quiqup.com/terms-of-service/terms-of-service-self-service-24-10-11"],["UAE courier rates, 2026 (SellerShipment)","Aramex contract rate for 5 to 10 kg: AED 25 to 34. Remote-area surcharge: AED 2 to 8.","https://sellershipment.pages.dev/ae-en/ecommerce-shipping-cost/shipping-cost-calculator-uae/"],["Gulf News: selling food made at home","Abu Dhabi issues the home-business trader licence for AED 800 for two years.","https://gulfnews.com/living-in-uae/ask-us/uae-can-i-sell-food-that-i-have-cooked-at-home-how-you-can-become-a-food-entrepreneur-1.1617031130656"],["Gulf News: Tajer eCommerce licence","Abu Dhabi's licence for selling online, with no office needed.","https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-want-to-sell-products-online-or-on-social-media-here-is-how-to-apply-for-the-tajer-ecommerce-licence-1.1666949239326"]],
 c_cour_n:"2 × (AED 34 + AED 8 remote-area fee) + fuel",
-big_on:"Larger text",big_off:"Normal text",skip:"Skip to content"
+big_on:"Larger text",big_off:"Normal text",skip:"Skip to content",c_reset:"Start a new chat",c_done:"Chat cleared. Start a new one."
 });
 Object.assign(T.ar,{
 fill_n:"{n} من {b} عائلات في صندوق {c} هذا الشهر",fill_0:"كن أول عائلة في صندوق {c} هذا الشهر",fill_ok:"يغطي تكاليفه، وكل عائلة إضافية تجعل تشغيله أرخص.",fill_more:"{n} عائلات إضافية ويغطي الصندوق تكاليفه.",fill_inv:"ادعُ صديقًا ليكتمل الصندوق",fill_msg:"أضيف طلبي إلى صندوق ليوا المتجه إلى {c} هذا الشهر: عسل وتمور وبخور من عائلات ليوا، والتوصيل ١٥ درهمًا. {u}",fill_live:"عدد مباشر",
@@ -1243,8 +1249,9 @@ cod:"ادفع عند الاستلام (نقدًا أو بالبطاقة)",
 run_h:"كيف يعمل صندوق ليوا",run:[["التراخيص","يبيع كل منتج بموجب رخصة تاجر للأعمال المنزلية في أبوظبي (نحو ٨٠٠ درهم لسنتين). ويحتاج صندوق ليوا إلى رخصة تجارة إلكترونية (تاجر). وقبل الصندوق الأول نتأكد من موافقة جهاز أبوظبي للزراعة والسلامة الغذائية على كل منتج."],["يوم التغليف","مرة في الشهر في مزيرعة. يحضر المنتجون طلباتهم، ويطابق شاب من المنطقة كل منتج مع القائمة ويغلق الكراتين."],["الحر والطزاجة","العسل والتمر المجفف والبخور تسافر جيدًا طوال العام. أما الرطب الطازج فيُرسل في يوليو فقط، في صناديق مبردة."],["نقاط الاستلام","متجر شريك أو بيت مضيف في كل مدينة يحفظ الصندوق حتى تستلم العائلات طلباتها، وتدفع العائلات عند الاستلام."],["إذا حدثت مشكلة","يُستبدل المنتج المكسور أو الناقص في الصندوق التالي أو يُرد ثمنه. ويُدفع للمنتجين بعد أن تستلم العائلات."],["الأشهر الثلاثة الأولى","نبدأ بدبي فقط، ثم نضيف أبوظبي والعين عندما يصل صندوق المدينة إلى ١٠ عائلات."]],
 src_h:"من أين جاءت أرقامنا",src:[["قائمة أسعار Quiqup","الطرد إلى منطقة نائية مثل ليوا يكلّف ٣٧ درهمًا مع الضريبة، خلال ٣ أيام.","https://www.quiqup.com/terms-of-service/terms-of-service-self-service-24-10-11"],["أسعار الشحن في الإمارات ٢٠٢٦ (SellerShipment)","سعر Aramex بعقد لوزن ٥ إلى ١٠ كغ: ٢٥ إلى ٣٤ درهمًا. رسوم المناطق النائية: ٢ إلى ٨ دراهم.","https://sellershipment.pages.dev/ae-en/ecommerce-shipping-cost/shipping-cost-calculator-uae/"],["غلف نيوز: بيع الطعام المنزلي","تصدر أبوظبي رخصة التاجر للأعمال المنزلية بـ٨٠٠ درهم لسنتين.","https://gulfnews.com/living-in-uae/ask-us/uae-can-i-sell-food-that-i-have-cooked-at-home-how-you-can-become-a-food-entrepreneur-1.1617031130656"],["غلف نيوز: رخصة تاجر للتجارة الإلكترونية","رخصة أبوظبي للبيع عبر الإنترنت دون الحاجة إلى مكتب.","https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-want-to-sell-products-online-or-on-social-media-here-is-how-to-apply-for-the-tajer-ecommerce-licence-1.1666949239326"]],
 c_cour_n:"٢ × (٣٤ درهمًا + ٨ دراهم للمناطق النائية) + الوقود",
-big_on:"نص أكبر",big_off:"نص عادي",skip:"انتقل إلى المحتوى"
+big_on:"نص أكبر",big_off:"نص عادي",skip:"انتقل إلى المحتوى",c_reset:"ابدأ محادثة جديدة",c_done:"تم مسح المحادثة. ابدأ محادثة جديدة."
 });
+Object.assign(T.en,{c_new:"New chat",c_undo:"Undo",c_done:"Chat cleared."});Object.assign(T.ar,{c_new:"محادثة جديدة",c_undo:"تراجع",c_done:"تم مسح المحادثة."});
 let LIVEBOX=null,LIVEAT=0;
 const monthKey=()=>{const d=new Date(Date.now()+4*3600e3);return d.toISOString().slice(0,7)};
 function localBox(c){const m=monthKey();return S.orders.filter(o=>o.city===c&&new Date(o.at+4*3600e3).toISOString().slice(0,7)===m).length}
@@ -1315,13 +1322,14 @@ let CHAT=null;/* {kind:'guide'|'producer', id, about} */
 const chatKey=()=>CHAT?(CHAT.kind==="guide"?"guide":"p-"+CHAT.id):null;
 function openChat(kind,id,about){CHAT={kind,id,about};$("chat").classList.add("on");renderChat();setTimeout(()=>$("cin")?.focus(),50)}
 function closeChat(){$("chat").classList.remove("on");stopSpeak();CHAT=null}
+let CUNDO=null;
 function renderChat(){
   const el=$("chat");if(!CHAT){return}
   const k=chatKey(),msgs=S.chats[k]||[];
   const g=CHAT.kind==="guide",p=g?null:P.find(x=>x.id===CHAT.id);
   const hello=g?t("g_hi"):L(p.story);
-  el.innerHTML=`<div class="chd">${g?`<span class="ai">${ico.spark}</span>`:`<img src="${p.img}" alt="">`}<div><b>${g?t("g_name"):esc(L(p.name))}</b><small>${g?t("g_sub"):t("p_sub")}</small></div>${g?"":`<button class="sp" data-pspk aria-label="${t("speak")}">${ico.spk}</button>`}<button class="x" data-act="cclose" aria-label="${t("close")}">×</button></div>
-  <div class="chb" id="chb" aria-live="polite"><div class="msg">${esc(hello)}</div>${msgs.map(m=>`<div class="msg ${m.r==="u"?"me":m.r==="s"?"sys":m.r==="e"?"err":""}">${esc(m.t)}</div>`).join("")}</div>
+  el.innerHTML=`<div class="chd">${g?`<span class="ai">${ico.spark}</span>`:`<img src="${p.img}" alt="">`}<div><b>${g?t("g_name"):esc(L(p.name))}</b><small>${g?t("g_sub"):t("p_sub")}</small></div>${msgs.length?`<button class="cnew" data-act="creset" aria-label="${t("c_reset")}" title="${t("c_reset")}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${t("c_new")}</span></button>`:""}${g?"":`<button class="sp" data-pspk aria-label="${t("speak")}">${ico.spk}</button>`}<button class="x" data-act="cclose" aria-label="${t("close")}">×</button></div>
+  <div class="chb" id="chb" aria-live="polite"><div class="msg">${esc(hello)}</div>${!msgs.length&&CUNDO&&CUNDO.k===k?`<div class="msg sys cundo">${t("c_done")} <button data-act="cundo">${t("c_undo")}</button></div>`:""}${msgs.map(m=>`<div class="msg ${m.r==="u"?"me":m.r==="s"?"sys":m.r==="e"?"err":""}">${esc(m.t)}</div>`).join("")}</div>
   <div class="sugs">${(g?t("g_sugs"):t("p_sugs")).map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <form class="chf" id="cform"><button type="button" class="ib" data-mic="cin" aria-label="Dictate">${ico.mic}</button><input id="cin" dir="auto" placeholder="${t("g_ph")}" autocomplete="off" aria-label="${t("g_ph")}"><button class="ib send" aria-label="Send">${ico.send}</button></form>
   <div class="chn">${g?t("g_note"):f(t("p_note"),{n:L(p.name)})}</div>`;
@@ -1333,7 +1341,7 @@ function cityText(){return CITIES.map(c=>{const co=cutoff(c.id);return `${c.n.en
 async function sendChat(text){
   if(!CHAT||!text.trim())return;
   const k=chatKey(),g=CHAT.kind==="guide",p=g?null:P.find(x=>x.id===CHAT.id);
-  (S.chats[k]=S.chats[k]||[]).push({r:"u",t:text.trim()});save();renderChat();
+  CUNDO=null;(S.chats[k]=S.chats[k]||[]).push({r:"u",t:text.trim()});save();renderChat();
   const b=$("chb");b.insertAdjacentHTML("beforeend",`<div class="msg" id="live"><span class="dots" style="padding:2px 0"><i></i><i></i><i></i></span></div>`);b.scrollTop=b.scrollHeight;
   const hist=(S.chats[k]||[]).filter(m=>m.r==="u"||m.r==="a").slice(-14).map(m=>(m.r==="u"?"Visitor: ":(g?"Liwa Guide: ":p.name.en+": "))+m.t).join("\n");
   const now=new Date().toDateString();
@@ -1551,6 +1559,8 @@ document.addEventListener("click",async e=>{
   const a=d.act;
   if(a==="close"){closeModal();return}
   if(a==="cclose"){closeChat();return}
+  if(a==="creset"){const k=chatKey();CUNDO={k,m:S.chats[k]||[]};S.chats[k]=[];save();renderChat();setTimeout(()=>$("cin")?.focus(),50);return}
+  if(a==="cundo"){if(CUNDO){S.chats[CUNDO.k]=CUNDO.m;CUNDO=null;save();renderChat()}return}
   if(a==="adopt"){const fm=FARMS[PALM.farm];const nm=($("bname").value||"").trim()||t("your_bunch");const rec={id:"A"+Date.now().toString(36),farm:fm.id,name:nm,mode:PALM.mode,at:Date.now()};S.adopt.push(rec);if(fm.left>0)fm.left--;save();route();tallyAdd("adopt");
     modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center"><img src="img/hd/bunch.jpg" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 14px"><h2 style="font-size:30px">${esc(f(t("cert_h"),{b:nm}))}</h2><p class="mut" style="margin:10px 0 20px">${esc(f(t("cert_p"),{f:L(fm.n)}))}</p><div class="row" style="justify-content:center"><button class="btn" data-cert="${rec.id}">${t("dl_cert")}</button>${rec.mode==="visit"?`<button class="btn saf" data-inv="${rec.id}">${t("inv_b")}</button>`:""}<button class="btn ghost" data-act="close">${t("close")}</button></div></div>`,"narrow");return}
   if(a==="pwshow"){const i=$("lipw");const show=i.type==="password";i.type=show?"text":"password";el.textContent=t(show?"li_hide":"li_show");return}
