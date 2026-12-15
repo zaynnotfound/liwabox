@@ -1,4 +1,4 @@
-// Liwa Box helper v3: fast AI + visitor accounts.
+// Liwa Box helper v5: fast AI, visitor accounts, demo-day tally and live city boxes.
 // Bindings: Workers AI named AI, and a KV namespace named LIWA_KV.
 const FAST = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 const SMART = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -22,7 +22,7 @@ export default {
     const cors = { "Access-Control-Allow-Origin": allowed.includes("*") ? "*" : (ok ? origin : "null"), "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Vary": "Origin" };
     const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
-    if (request.method === "GET") return json({ ok: true, service: "Liwa Box AI", version: 4, accounts: !!env.LIWA_KV, tally: !!env.LIWA_KV });
+    if (request.method === "GET") return json({ ok: true, service: "Liwa Box AI", version: 5, accounts: !!env.LIWA_KV, tally: !!env.LIWA_KV });
     if (request.method !== "POST") return json({ error: "Use POST" }, 405);
     if (!ok) return json({ error: "Site not allowed" }, 403);
     let body; try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
@@ -34,6 +34,8 @@ export default {
       if (!KV) return json({ error: "tally_off" }, 503);
       const day = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
       const read = async k => { try { return JSON.parse(await KV.get(k) || "null") || { orders: 0, adopt: 0 }; } catch { return { orders: 0, adopt: 0 }; } };
+      const month = day.slice(0, 7), CITY = ["ad", "dxb", "ain"];
+      const boxes = async () => { const o = {}; for (const c of CITY) o[c] = +(await KV.get("box:" + month + ":" + c) || 0); return o; };
       if (body.op === "add") {
         const kind = body.kind === "adopt" ? "adopt" : "orders";
         const ip = request.headers.get("CF-Connecting-IP") || "x";
@@ -44,9 +46,10 @@ export default {
         d[kind]++; a[kind]++;
         await KV.put("tally:" + day, JSON.stringify(d), { expirationTtl: 60 * DAY });
         await KV.put("tally:all", JSON.stringify(a));
-        return json({ ok: true, day, today: d, all: a });
+        if (kind === "orders" && CITY.includes(body.city)) { const bk = "box:" + month + ":" + body.city; await KV.put(bk, String(+(await KV.get(bk) || 0) + 1), { expirationTtl: 70 * DAY }); }
+        return json({ ok: true, day, today: d, all: a, boxes: await boxes() });
       }
-      return json({ ok: true, day, today: await read("tally:" + day), all: await read("tally:all") });
+      return json({ ok: true, day, today: await read("tally:" + day), all: await read("tally:all"), boxes: await boxes() });
     }
 
     /* ---------- accounts ---------- */
