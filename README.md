@@ -134,32 +134,4 @@ We used **Claude** to generate the code, design the app and troubleshoot problem
 | On phones, the top bar was wider than the screen | Rearranged the header so it fits |
 | Voice listing only understood Arabic | The microphone now listens in the language the app is set to |
 | Testers could get stuck on the sign-in screen | Added a "Try it as: Producer / Visitor" bar to every page |
-| The design looked too playful for judges | Moved to a formal palette (palm green, bronze and sand) with Inter and Tajawal fonts, line icons and clear badges |
-
-## Milestone 3: User-test videos and screenshots
-
-**Google Drive folder:** [PASTE GOOGLE DRIVE LINK HERE]
-
-## Tester 1 (producer flow): summary and feedback
-
-- **Who:** [ROLE, e.g. "a home baker who sells at markets"]
-- **What they tried:** [e.g. listed a product by voice, checked the payout, made a poster]
-- **What worked:** [WHAT WENT WELL]
-- **What was confusing:** [WHERE THEY GOT STUCK]
-- **In their words:** "[QUOTE]"
-
-## Tester 2 (visitor flow): summary and feedback
-
-- **Who:** [ROLE, e.g. "a parent who visited the Liwa festival"]
-- **What they tried:** [e.g. browsed in Arabic, ordered into the Dubai box, adopted a date bunch]
-- **What worked:** [WHAT WENT WELL]
-- **What was confusing:** [WHERE THEY GOT STUCK]
-- **In their words:** "[QUOTE]"
-
-## Post-test improvements implemented
-
-| What a tester told us | What we changed |
-|---|---|
-| [FEEDBACK] | [CHANGE] |
-| [FEEDBACK] | [CHANGE] |
-
+| The design looked too playful for judges | Moved to a formal palette (palm green, bronze and sand) with Inter and Tajawal fonts, line icons and clear badges.
