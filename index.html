@@ -755,6 +755,49 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;bac
 h1 .arsub,h2 .arsub{line-height:1.3}
 .sec.palm .arsub,.fbox .arsub,.hero .arsub{color:rgba(255,255,255,.9)}
 .sec.palm .arsub::before,.hero .arsub::before{filter:brightness(0) invert(1)}
+/* v19: Bridge, Visit, Story */
+.bgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;padding-top:20px;padding-bottom:64px;align-items:start}
+.bchat{display:grid;gap:12px}
+.bhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bhead img{width:44px;height:44px;border-radius:50%;object-fit:cover}.bhead b{display:block}.bhead span{font-size:13px;color:var(--mut)}
+.blang{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:13.5px}.blang select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.blist{min-height:220px;max-height:420px;overflow:auto;display:grid;gap:10px;align-content:start;padding:12px;background:#F6F7F6;border-radius:14px}
+.bempty{color:var(--mut);font-size:14px;text-align:center;padding:30px 10px}
+.bmsg{display:grid;justify-items:start;gap:2px}.bmsg.me{justify-items:end}
+.bb{max-width:85%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.bmsg.me .bb{background:#E7F3EB;border-color:#BFDDC9}
+.bm{font-size:15px}.bs{font-size:12.5px;color:var(--mut);display:grid;gap:2px;border-top:1px dashed var(--line);padding-top:6px}.bs .bl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--uae-red)}
+.bt{font-size:11px;color:var(--mut)}
+.bplay{justify-self:start;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.bform{display:flex;gap:8px;align-items:flex-end}.bform textarea{flex:1;min-height:52px}
+.bmic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;flex:none}.bmic.on{background:var(--uae-red);color:#fff;border-color:var(--uae-red);animation:bpulse 1s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 0 8px rgba(210,16,52,.15)}}
+.bside ol{padding-inline-start:18px;display:grid;gap:6px;margin:10px 0}.bdemo{margin-top:14px;padding:12px;border:1.5px dashed var(--uae-red);border-radius:12px;display:grid;gap:6px}
+.bpick{display:grid;gap:6px;margin-top:14px}.bpick a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid transparent}.bpick a.on{border-color:var(--uae-green);background:#E7F3EB}.bpick img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.hstrip{background:#fff}.hsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hcard{display:grid;gap:6px;padding:20px;border-radius:18px;text-decoration:none;color:inherit;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);transition:transform .2s}.hcard:hover{transform:translateY(-3px)}
+.hcard h3{font-size:19px}.hcard p{font-size:14px;color:var(--mut)}.hk{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--uae-red)}.hgo{font-weight:600;color:var(--uae-green);margin-top:4px}
+.hc1{border-top:4px solid var(--uae-red)}.hc2{border-top:4px solid var(--uae-green)}.hc3{border-top:4px solid #111}
+.vgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;padding-top:20px;padding-bottom:24px;align-items:start}
+.vmapc{display:grid;gap:12px}.vmap{background:linear-gradient(180deg,#F2F7F4,#FBF3EC);border:1px solid var(--line);border-radius:16px;padding:8px}.vmap svg{width:100%;display:block}
+.vroute{fill:none;stroke:var(--uae-red);stroke-width:2.5;stroke-dasharray:5 6}.vc{fill:#fff;stroke:var(--uae-green);stroke-width:3}.vdune{fill:#D8A15B}.vpin{fill:var(--uae-red);stroke:#fff;stroke-width:3}
+.vmap text{font-size:12px;font-weight:700;fill:#1F2937}.vmap .vpt{font-size:12.5px}
+.vbig{justify-content:center;font-size:16px;padding:14px 18px}
+.vfrom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vfrom span{font-size:14px;color:var(--mut)}
+.vfacts{display:grid;gap:10px;margin:10px 0 0}.vfacts div{display:grid;grid-template-columns:130px 1fr;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.vfacts dt{color:var(--mut);font-size:13.5px}.vfacts dd{margin:0;font-weight:600}
+.vtips{padding-inline-start:18px;display:grid;gap:6px;margin-top:8px}
+.vcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-inline-start:4px solid var(--uae-green)}
+.vsrc{margin-top:14px;line-height:1.7}
+.stl{list-style:none;padding:0;margin:20px 0 0;position:relative;display:grid;gap:18px}
+.stl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:86px;width:3px;background:linear-gradient(180deg,var(--uae-red),var(--uae-green),#111);border-radius:3px}
+.stl li{display:grid;grid-template-columns:72px 1fr;gap:30px;align-items:start;position:relative}
+.stl li::before{content:"";position:absolute;inset-inline-start:80px;top:10px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--uae-green)}
+.sy{font-weight:700;color:var(--uae-red);font-size:14px;text-align:end;padding-top:6px}
+.sbx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}.sbx h3{font-size:18px;margin-bottom:4px}.sbx p{color:#374151}
+.stl li.lore .sbx{background:linear-gradient(160deg,#FFFDF6,#FBF3E4);border-color:#EAD9B5}.slb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9A6A1E;background:#F6E9CF;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+@media(max-width:900px){.bgrid,.vgrid{grid-template-columns:1fr}.hsg{grid-template-columns:1fr}.blang{margin-inline-start:0}}
+@media(max-width:720px){.stl::before{inset-inline-start:8px}.stl li{grid-template-columns:1fr;gap:6px;padding-inline-start:26px}.stl li::before{inset-inline-start:2px}.sy{text-align:start;padding-top:0}.vfacts div{grid-template-columns:1fr;gap:2px}.bb{max-width:95%}}
+.ph2 p.rk{color:var(--uae-red);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:720px){.vmap text{font-size:17px}.vmap .vpt{font-size:17px}}
 </style>
 
 <footer>
@@ -762,7 +805,7 @@ h1 .arsub,h2 .arsub{line-height:1.3}
     <div><h4>Liwa Box · صندوق ليوا</h4><p id="ftxt"></p></div>
     <div><h4 id="fh1">Shop</h4><a href="#shop" data-i="n_shop">All products</a><a href="#producers" data-i="n_prod">Producers</a><a href="#palm" data-i="n_palm">Adopt a palm</a><a href="#orders" data-i="n_orders">My orders</a></div>
     <div><h4 id="fh2">For producers</h4><a href="#studio" data-i="n_studio">Producer studio</a><a href="#join" data-i="f_join">Work with us</a></div>
-    <div><h4 data-i="f_more">Liwa Box</h4><a href="#about" data-i="n_about">About Liwa Box</a><a href="#costs" data-i="f_costs">How the money works</a><!-- Demo-day table card link hidden until demo day: <a href="#card" data-i="f_card">Demo-day table card</a> --><a href="#" id="bigF">Larger text</a></div>
+    <div><h4 data-i="f_more">Liwa Box</h4><a href="#about" data-i="n_about">About Liwa Box</a><a href="#costs" data-i="f_costs">How the money works</a><a href="#visit" data-i="f_visit">Visit the Liwa festival</a><a href="#story" data-i="f_story">History of the festival</a><a href="#bridge" data-i="f_bridge">Bridge: talk in any language</a><!-- Demo-day table card link hidden until demo day: <a href="#card" data-i="f_card">Demo-day table card</a> --><a href="#" id="bigF">Larger text</a></div>
   </div>
 </footer>
 
@@ -1138,7 +1181,7 @@ function shell(){
   document.querySelectorAll("footer [data-i]").forEach(a=>a.textContent=t(a.dataset.i));if($("skipL"))$("skipL").textContent=t("skip");
   winUI();
 }
-function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card"].includes(h)?h:"home",kind:h}}
+function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};const mb=h.match(/^bridge(?:-([a-z0-9]+))?$/);if(mb)return{base:"bridge",kind:"bridge",id:mb[1]||"honey"};if(h==="visit"||h==="story")return{base:h,kind:h};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card"].includes(h)?h:"home",kind:h}}
 
 /* ================= views ================= */
 const pcard=x=>{const p=prodBy(x.p),q=S.box[x.id];return `<article class="card pc c-${x.cat}" data-open="${x.id}" tabindex="0" role="link" aria-label="${esc(L(x.n))}"><div class="ph"><img src="${esc(x.img)}" alt="${esc(L(x.n))}" loading="lazy">${(tg=>tg?`<span class="tag ${tg==="new"?"new":tg==="few"?"few":tg==="out"?"out":""}">${tg==="new"?(S.lang==="ar"?"جديد":"New"):tg==="few"?t("st_few"):tg==="out"?t("st_out"):(S.lang==="ar"?"الأكثر مبيعًا":"Bestseller")}</span>`:"")(stockTag(x))}</div><div class="bd"><div class="by"><img src="${p.img}" alt=""><span class="byt"><span>${esc(L(p.shop))}</span><span class="byp">${ico.pin}${esc(L(p.place||{en:"Liwa, Al Dhafra",ar:"ليوا، الظفرة"}))}</span></span></div><span class="ctag">${t(x.cat)}</span><h3>${esc(L(x.n))}</h3><span class="mut" style="font-size:14px">${esc(L(x.sz))}</span><div class="ft"><span class="price">${money(x.pr)}</span>${stk(x)<=0?`<button class="add soldout" disabled aria-label="${t("st_out")}: ${esc(L(x.n))}">${t("st_out")}</button>`:`<button class="add ${q?"in":""}" data-add="${x.id}" aria-label="${t("add_box")}: ${esc(L(x.n))}">${q?ico.check+num(q):ico.plus+t("add")}</button>`}</div></div></article>`};
@@ -1160,7 +1203,7 @@ function vProducers(){
 function vProducer(id){
   const p=P.find(x=>x.id===id);if(!p)return vProducers();
   const its=items().filter(x=>x.p===id);
-  return `<div class="cover"><img src="${p.cover}" alt=""></div><div class="wrap"><div class="phead"><img class="av" src="${p.img}" alt="${esc(L(p.name))}"><div><h1>${esc(L(p.shop))}</h1><p class="meta">${esc(L(p.craft))} · ${esc(L(p.place))}</p><div class="badges"><span class="badge g">${ico.check}${t("bd_95")}</span><span class="badge b">${t("bd_fam")}</span></div></div><div class="row"><button class="btn ${S.follow[id]?"":"ghost"}" data-follow="${id}" aria-pressed="${!!S.follow[id]}">${S.follow[id]?ico.check+t("following"):"+ "+t("follow")}</button><button class="btn saf" data-chat="${id}">${ico.chat} ${f(t("chat_w"),{n:L(p.name)})}</button>${S.wa[id]?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${S.wa[id]}?text=${enc(f(t("wa_msg"),{n:L(p.name)}))}">${ico.wa} ${f(t("wa_b"),{n:L(p.name)})}</a>`:""}<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(f(t("wa_sh"),{s:L(p.shop),u:APP_URL+"#producer-"+id}))}">${ico.wa} ${t("wa_share")}</a></div></div>
+  return `<div class="cover"><img src="${p.cover}" alt=""></div><div class="wrap"><div class="phead"><img class="av" src="${p.img}" alt="${esc(L(p.name))}"><div><h1>${esc(L(p.shop))}</h1><p class="meta">${esc(L(p.craft))} · ${esc(L(p.place))}</p><div class="badges"><span class="badge g">${ico.check}${t("bd_95")}</span><span class="badge b">${t("bd_fam")}</span></div></div><div class="row"><button class="btn ${S.follow[id]?"":"ghost"}" data-follow="${id}" aria-pressed="${!!S.follow[id]}">${S.follow[id]?ico.check+t("following"):"+ "+t("follow")}</button><button class="btn saf" data-chat="${id}">${ico.chat} ${f(t("chat_w"),{n:L(p.name)})}</button><a class="btn saf" href="#bridge-${id}">${ico.chat} ${S.lang==="ar"?"راسل "+L(p.name)+" بلغتك":"Message "+L(p.name)+" in your language"}</a>${S.wa[id]?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${S.wa[id]}?text=${enc(f(t("wa_msg"),{n:L(p.name)}))}">${ico.wa} ${f(t("wa_b"),{n:L(p.name)})}</a>`:""}<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(f(t("wa_sh"),{s:L(p.shop),u:APP_URL+"#producer-"+id}))}">${ico.wa} ${t("wa_share")}</a></div></div>
   <div class="pgrid"><aside class="side c-${p.c}"><button class="voice" style="background:var(--c)" data-voice="${id}" aria-label="${f(t("listen"),{n:L(p.name)})}"><span class="pl">${ico.play}</span><span style="flex:1;display:grid;gap:2px"><b style="font-size:14.5px">${f(t("listen"),{n:L(p.name)})}</b><span class="wv">${bars(id.length)}</span></span></button><p class="note" style="margin-top:6px">${t("voice_ai")}</p>
   <div class="box" style="background:var(--c2);border-color:transparent"><h3>${t("story")}</h3><p>${esc(L(p.story))}</p></div><div class="box"><h3>${t("from_nb")}</h3><p class="quote" style="border-color:var(--c)">“${esc(L(p.quote))}”</p></div>
   <div class="box"><div class="facts"><div><span class="mut">${S.lang==="ar"?"منذ":"Since"}</span><b>${p.facts.since}</b></div><div><span class="mut">${t("origin")}</span><b>${esc(L(p.facts.town))}</b></div><div><span class="mut">${t("products")}</span><b>${num(its.length)}</b></div></div></div>
@@ -1223,7 +1266,7 @@ function vStudio(){
   if(!S.session||!P.some(p=>p.id===S.session))return vLogin();
   S.me=S.session;
   const me=P.find(p=>p.id===S.me);
-  const tabs=[["over","t_over"],["voice","t_voice"],["poster","t_poster"],["items","t_items"],["orders","t_orders"]];
+  const tabs=[["over","t_over"],["msgs","t_msgs"],["voice","t_voice"],["poster","t_poster"],["items","t_items"],["orders","t_orders"]];
   const aiBadge=`<span class="aiok ${AI.sample?"":"off"}">${ico.spark} ${AI.sample?(S.lang==="ar"?"الذكاء الاصطناعي متصل":"AI connected"):(S.lang==="ar"?"الذكاء الاصطناعي غير متاح هنا":"AI not available in this view")}</span>`;
   let h=`<div class="wrap ph2"><div class="row" style="justify-content:space-between"><div><h1>${t("st_h")}</h1><p>${t("st_p")}</p></div><div class="row box" style="padding:10px 14px;gap:12px"><img src="${me.img}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><span><span class="mut" style="font-size:13px;display:block">${f(t("li_hi"),{n:esc(L(me.name))})}</span><b>${esc(L(me.shop))}</b></span><button class="btn ghost sm" data-act="signout">${t("li_out")}</button></div></div>
   <div class="stabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-stab="${k}" aria-selected="${STAB===k}">${t(l)}</button>`).join("")}</div></div><div class="wrap" style="padding-bottom:72px">`;
@@ -1260,6 +1303,7 @@ function vStudio(){
   if(STAB==="items"){
     h+=`<div class="box" style="overflow-x:auto"><table class="tbl"><thead><tr><th>${t("it_name")}</th><th>${t("it_price")}</th><th>${t("it_stock")}</th><th></th></tr></thead><tbody>${mine.map(x=>`<tr><td><div class="row" style="flex-wrap:nowrap"><img src="${esc(x.img)}" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><span><b>${esc(L(x.n))}</b><span class="mut" style="display:block;font-size:13.5px">${esc(L(x.sz))}</span></span></div></td><td><input type="number" min="1" data-ep="${x.id}" value="${x.pr}"></td><td><input type="number" min="0" data-es="${x.id}" value="${x.stock}"></td><td><div class="row" style="gap:10px;flex-wrap:nowrap">${stk(x)<=0?`<span class="tag out sm">${t("st_out")}</span>`:stk(x)<10?`<span class="tag few sm">${t("st_few")}</span>`:""}<a class="link" href="#product-${x.id}">${S.lang==="ar"?"عرض":"View"}</a><button class="rmp" data-rmp="${x.id}">${t("rm_b")}</button></div></td></tr>`).join("")}</tbody></table>${(S.hidden||[]).some(id=>(item(id)||{}).p===S.me)?`<p class="note" style="margin-top:12px">${t("rm_hid")} <button class="link" data-act="unhide">${t("rm_restore")}</button></p>`:""}<button class="btn" style="margin-top:16px" data-act="saveitems">${t("it_save")}</button></div>`;
   }
+  if(STAB==="msgs"){h+=bridgeInbox();}
   if(STAB==="orders"){
     h+=myOrders.length?`<div style="display:grid;gap:14px">${myOrders.slice().reverse().map(o=>{const ls=o.lines.filter(l=>(item(l.id)||{}).p===S.me);const i=stIdx(o);return `<div class="box"><div class="row" style="justify-content:space-between"><div><b>${t("ord")} ${esc(o.id)}</b> · <span class="mut">${esc(o.name||"")} · ${L(CITIES.find(c=>c.id===o.city).n)}</span></div><span class="status">${t("st")[i]}</span></div><div style="margin:10px 0">${ls.map(l=>`<div>${num(l.q)} × ${esc(L((item(l.id)||{}).n))}</div>`).join("")}${o.note?`<div class="mut" style="margin-top:6px">“${esc(o.note)}”</div>`:""}</div>${i<3?`<button class="btn sm" data-adv="${esc(o.id)}">${f(t("mark"),{s:t("st")[i+1]})}</button>`:""}</div>`}).join("")}</div>`:`<div class="empty">${t("so_none")}</div>`;
   }
@@ -1360,7 +1404,7 @@ function vHome(){
   
   return `<section class="hero hero2"><img src="img/hd/hero.jpg" alt="Liwa dunes and date palms at golden hour"><div class="wrap"><div class="hgrid"><div><span class="kicker">${ico.leaf} ${t("h2_k")}</span><h1>${t("h2_h")}</h1><p class="lead">${t("h2_p")}</p><div class="row"><a class="btn saf" href="#shop">${t("h2_b1")}</a><a class="btn glass" href="#palm">${t("h2_b2")}</a></div></div>
   <a class="ticket" href="#box"><span class="tk1">${f(t("h2_t"),{c:L(c.n)})}</span><b>${f(t("h2_t2"),{d:fd(co.d,{weekday:"long",day:"numeric",month:"long"})})}</b><span class="tk2"><img src="img/hd/box.jpg" alt="">${t("h2_t3")}<em>${money(BOX.fee)}</em></span><span class="tk3">${P.map(p=>`<img src="${p.img}" alt="">`).join("")}<span>${f(t("cut2"),{n:num(co.days)})}</span></span></a></div></div></section>
-  ${routeMap()}
+  ${routeMap()}${homeStrip()}
   <section class="sec"><div class="wrap"><div class="sh"><div><h2>${t("only_h")}</h2><p>${t("only_p")}</p></div></div>
    <div class="only"><article class="feat fbox"><h3>${t("o1_h")}</h3><p>${t("o1_p")}</p>
     <div class="vs"><div class="alone"><span>${t("o1_a")}</span><b>${money(BOX.alone)}</b><small>${t("o1_a2")}</small></div><div class="tog"><span>${t("o1_t")}</span><b>${money(BOX.fee)}</b><small>${t("o1_t2")}</small></div></div>
@@ -1542,7 +1586,7 @@ function route(){
   let html="";
   if(r.kind==="producer")html=vProducer(r.id);
   else if(r.kind==="product"){html=vShop();setTimeout(()=>openProduct(r.id),0)}
-  else html=({home:vHome,shop:vShop,producers:vProducers,palm:vPalm,studio:vStudio,box:vBox,orders:vOrders,about:vAbout,checkout:vCheckout,costs:vCosts,join:vJoin,card:vCard}[r.base]||vHome)();
+  else html=({home:vHome,shop:vShop,producers:vProducers,palm:vPalm,studio:vStudio,box:vBox,orders:vOrders,about:vAbout,bridge:()=>vBridge(curRoute().id),visit:()=>vVisit(),story:()=>vStory(),checkout:vCheckout,costs:vCosts,join:vJoin,card:vCard}[r.base]||vHome)();
   v.innerHTML=html;
   if(r.kind==="producer")drawQR("pqr",APP_URL+"#producer-"+r.id,132);
   if(r.base==="card"){drawQR("cqr",APP_URL,240);loadTally()}
@@ -1949,8 +1993,7 @@ const RCPT_CSS=`.rcpt{font-family:Inter,Tajawal,system-ui,sans-serif;color:#1118
 (function(){const st=document.createElement("style");st.textContent=RCPT_CSS;document.head.appendChild(st)})();
 function printReceipt(o){
   const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(fr);
-  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Liwa Box receipt ${esc(o.id)}</title><style>@page{size:A5;margin:12mm}body{margin:0}${RCPT_CSS}.rcpt{border:0;max-width:none}/* v18: receipt */
-</style></head><body>${receiptHTML(o,true)}</body></html>`);d.close();
+  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Liwa Box receipt ${esc(o.id)}</title><style>@page{size:A5;margin:12mm}body{margin:0}${RCPT_CSS}.rcpt{border:0;max-width:none}</style></head><body>${receiptHTML(o,true)}</body></html>`);d.close();
   const go=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(x){}setTimeout(()=>fr.remove(),1500)};
   const im=d.querySelector("img");if(im&&!im.complete){im.onload=im.onerror=go}else setTimeout(go,150);
 }
@@ -1961,6 +2004,145 @@ document.addEventListener("click",e=>{
   const ar=S.lang==="ar";
   modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad">${receiptHTML(o)}<div class="row" style="justify-content:center;margin-top:16px;gap:10px;flex-wrap:wrap"><button class="btn" data-rprint="${esc(o.id)}">${ar?"اطبع أو احفظ PDF":"Print or save as PDF"}</button><button class="btn ghost" data-act="close">${t("close")}</button></div></div>`,"narrow");
 },true);
+
+/* ================= v19: Bridge (live AI interpreter), Visit and Story pages ================= */
+Object.assign(T.en,{t_msgs:"Messages · Bridge",f_visit:"Visit the Liwa festival",f_story:"History of the festival",f_bridge:"Bridge: talk in any language"});
+Object.assign(T.ar,{t_msgs:"الرسائل · الجسر",f_visit:"زيارة مهرجان ليوا",f_story:"تاريخ المهرجان",f_bridge:"الجسر: تحدّث بأي لغة"});
+S.bridge=S.bridge||{};
+const BLANGS=[["auto","Auto-detect","تلقائي",""],["English","English","الإنجليزية","en-GB"],["Hindi","हिन्दी (Hindi)","الهندية","hi-IN"],["Urdu","اردو (Urdu)","الأردية","ur-PK"],["Malayalam","മലയാളം (Malayalam)","المالايالامية","ml-IN"],["Tagalog","Tagalog","التاغالوغية","fil-PH"],["Bengali","বাংলা (Bengali)","البنغالية","bn-BD"],["Russian","Русский (Russian)","الروسية","ru-RU"],["French","Français (French)","الفرنسية","fr-FR"],["Chinese","中文 (Chinese)","الصينية","zh-CN"],["Arabic","العربية (Arabic)","العربية","ar-AE"]];
+let BLANG="auto";
+const bAr=()=>S.lang==="ar";
+const bT=(e,a)=>bAr()?a:e;
+async function bTranslate(text,target){
+  const prompt=`You are a careful interpreter between festival visitors and family producers in Liwa, Al Dhafra, UAE. Detect the language of the message, then translate it into ${target}. Keep the meaning, tone, names, numbers and prices exactly. Do not add, remove or answer anything. Reply only as JSON: {"language":"<name of the source language in English>","translation":"<the message in ${target}>"}.\nMessage:\n"""${text.slice(0,800)}"""`;
+  const r=await askJSON(prompt,{modelTier:"default"});
+  const tr=r&&(r.translation||r.text);if(!tr)throw{code:"empty"};
+  return{language:String(r.language||"").slice(0,30),translation:String(tr).slice(0,1200)};
+}
+function bSay(text,code){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code||"ar-SA";u.rate=.95;speechSynthesis.speak(u)}catch(e){toast(bT("Read-aloud is not available in this browser.","القراءة بصوت غير متاحة في هذا المتصفح."))}}
+let BREC=null;
+function bMic(btn,target,code){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){toast(bT("Voice typing isn't available in this browser. Please type instead.","الإملاء الصوتي غير متاح في هذا المتصفح. اكتب بدلًا من ذلك."));return}
+  if(BREC){try{BREC.stop()}catch(e){}BREC=null;btn.classList.remove("on");return}
+  const r=new R();r.lang=code||"ar-AE";r.interimResults=true;r.continuous=false;const el=$(target),base=(el.value||"").trim();
+  r.onresult=e=>{let tx="";for(const x of e.results)tx+=x[0].transcript;el.value=(base?base+" ":"")+tx};
+  r.onend=()=>{BREC=null;btn.classList.remove("on")};r.onerror=()=>{BREC=null;btn.classList.remove("on")};
+  BREC=r;btn.classList.add("on");try{r.start()}catch(e){BREC=null;btn.classList.remove("on")}
+}
+function bThread(pid){return S.bridge[pid]=S.bridge[pid]||[]}
+function bVisitorLang(pid){const th=bThread(pid);for(let i=th.length-1;i>=0;i--){const m=th[i];if(m.from==="v"&&m.lang&&m.lang!=="Arabic")return m.lang}return "English"}
+function bMsgHTML(m,side,pid){
+  const mine=(side==="v"&&m.from==="v")||(side==="p"&&m.from==="p");
+  const tm=new Date(m.at).toLocaleTimeString(bAr()?"ar-AE":"en-GB",{hour:"2-digit",minute:"2-digit"});
+  let main,sub="",act="";
+  if(side==="v"){
+    if(m.from==="v"){main=esc(m.text);sub=m.pending?bT("Translating into Arabic…","جارٍ الترجمة إلى العربية…"):m.tr?`<span class="bl">${bT("Sent in Arabic","أُرسلت بالعربية")}</span><span dir="rtl" lang="ar">${esc(m.tr)}</span>`:m.err?bT("Translation unavailable here. The original was sent.","الترجمة غير متاحة هنا. أُرسل النص الأصلي."):""}
+    else{main=m.tr?esc(m.tr):esc(m.text);sub=`<span class="bl">${bT("Original in Arabic","الأصل بالعربية")}</span><span dir="rtl" lang="ar">${esc(m.text)}</span>`;act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}">🔊 ${bT("Listen in Arabic","استمع بالعربية")}</button>`;if(m.pending)sub=bT("Translating…","جارٍ الترجمة…")+"<br>"+sub;else if(m.err)sub=bT("Translation unavailable here. Showing the Arabic original.","الترجمة غير متاحة هنا. يظهر الأصل العربي.")+"<br>"+sub}
+  }else{
+    if(m.from==="v"){main=`<span dir="rtl" lang="ar">${esc(m.tr||m.text)}</span>`;sub=`<span class="bl">${m.lang?esc(bT("Written in "+m.lang,"كُتبت بـ"+m.lang)):bT("Original","الأصل")}</span>${esc(m.text)}`;act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}">🔊 ${bT("Read aloud in Arabic","اقرأها بصوت عربي")}</button>`;if(m.pending)sub=bT("Translating into Arabic…","جارٍ الترجمة إلى العربية…");else if(m.err&&!m.tr)sub=bT("Translation unavailable here. Showing the original.","الترجمة غير متاحة هنا. يظهر الأصل.")}
+    else{main=`<span dir="rtl" lang="ar">${esc(m.text)}</span>`;sub=m.pending?bT("Translating for the visitor…","جارٍ الترجمة للزائر…"):m.tr?`<span class="bl">${esc(bT("Sent in "+(m.to||"English"),"أُرسلت بـ"+(m.to||"الإنجليزية")))}</span>${esc(m.tr)}`:m.err?bT("Translation unavailable here. The Arabic original was sent.","الترجمة غير متاحة هنا. أُرسل الأصل العربي."):""}
+  }
+  return `<div class="bmsg ${mine?"me":""}"><div class="bb"><div class="bm">${main}</div>${sub?`<div class="bs">${sub}</div>`:""}${act}</div><span class="bt">${tm}</span></div>`;
+}
+function bList(pid,side){const th=bThread(pid);return th.length?th.map(m=>bMsgHTML(m,side,pid)).join(""):`<div class="bempty">${side==="v"?bT("Say hello, ask about a product, or add a gift note. Write in any language.","ألقِ التحية، أو اسأل عن منتج، أو أضف بطاقة هدية. اكتب بأي لغة."):bT("No messages yet. When a visitor writes, it appears here in Arabic.","لا رسائل بعد. عندما يكتب زائر تظهر رسالته هنا بالعربية.")}</div>`}
+function bRefresh(){const r=curRoute();if(r.base==="bridge"||(r.base==="studio"&&STAB==="msgs")){const el=$("blist");const pid=el&&el.dataset.pid;if(el&&pid){el.innerHTML=bList(pid,el.dataset.side);el.scrollTop=1e9}}}
+function vBridge(id){
+  const p=P.find(x=>x.id===id)||P[0];
+  const opts=BLANGS.map(([v,en,ar])=>`<option value="${v}" ${BLANG===v?"selected":""}>${bAr()?ar:en}</option>`).join("");
+  return `<div class="wrap ph2"><p class="rk">${bT("Bridge · live AI interpreter","الجسر · مترجم فوري بالذكاء الاصطناعي")}</p><h1>${bT("Talk to "+L(p.name)+" in your own language","تحدّث مع "+L(p.name)+" بلغتك")}</h1><p>${bT("You write in any language. "+L(p.name)+" reads it in Arabic, can listen to it aloud, and replies in Arabic by voice or text. You get the reply in your language, with the Arabic original kept beside it.","اكتب بأي لغة. يقرأ "+L(p.name)+" رسالتك بالعربية ويستطيع سماعها، ثم يرد بالعربية صوتًا أو كتابة. تصلك الإجابة بلغتك، مع الأصل العربي بجانبها.")}</p></div>
+  <div class="wrap bgrid"><section class="box bchat"><div class="bhead"><img src="${p.img}" alt=""><div><b>${esc(L(p.shop))}</b><span>${bT("Replies in Arabic · translated by AI","يرد بالعربية · ترجمة بالذكاء الاصطناعي")}</span></div><label class="blang">${bT("I write in","أكتب بـ")}<select id="blang">${opts}</select></label></div>
+   <div class="blist" id="blist" data-pid="${p.id}" data-side="v" aria-live="polite">${bList(p.id,"v")}</div>
+   <form class="bform" id="bform" data-pid="${p.id}"><textarea class="inp" id="btxt" rows="2" maxlength="800" placeholder="${bT("e.g. Is the Sidr honey good as a gift for my father?","مثلًا: هل عسل السدر مناسب هدية لوالدي؟")}"></textarea><button type="button" class="ib bmic" data-bmic="btxt" data-who="v" aria-label="${bT("Speak","تحدّث")}">🎤</button><button class="btn" type="submit">${bT("Send","إرسال")}</button></form></section>
+   <aside class="box bside"><h3>${bT("How Bridge works","كيف يعمل الجسر")}</h3><ol><li>${bT("You write or speak in your language.","تكتب أو تتحدث بلغتك.")}</li><li>${bT("AI translates it into Arabic. The producer can listen to it aloud.","يترجمها الذكاء الاصطناعي إلى العربية، ويستطيع المنتج سماعها.")}</li><li>${bT("The producer answers in Arabic, by voice or text.","يجيب المنتج بالعربية صوتًا أو كتابة.")}</li><li>${bT("You read the answer in your language, with the Arabic original.","تقرأ الإجابة بلغتك مع الأصل العربي.")}</li></ol>
+   <p class="small mut">${bT("Real people talk; AI only translates. The original is always kept, so nothing is lost.","يتحدث أشخاص حقيقيون، والذكاء الاصطناعي يترجم فقط. يبقى الأصل محفوظًا دائمًا.")}</p>
+   <div class="bdemo"><b>${bT("Try both sides","جرّب الطرفين")}</b><p class="small">${bT("Prototype: messages stay on this device. Send a message, then answer it as the producer.","نموذج تجريبي: تبقى الرسائل على هذا الجهاز. أرسل رسالة، ثم أجب عنها بصفة المنتج.")}</p><button class="btn ghost sm" data-bas="${p.id}">${bT("Answer as "+L(p.name)+" (demo)","أجب بصفة "+L(p.name)+" (تجريبي)")}</button></div>
+   <div class="bpick">${P.map(x=>`<a class="${x.id===p.id?"on":""}" href="#bridge-${x.id}"><img src="${x.img}" alt="">${esc(L(x.name))}</a>`).join("")}</div></aside></div>`;
+}
+function bridgeInbox(){
+  const pid=S.me;
+  return `<div class="box bchat" style="margin-top:8px"><div class="bhead"><div><b>${bT("Bridge inbox","صندوق رسائل الجسر")}</b><span>${bT("Visitors write in any language. You read and reply in Arabic.","يكتب الزوار بأي لغة، وتقرأ وتردّ بالعربية.")}</span></div></div>
+   <div class="blist" id="blist" data-pid="${pid}" data-side="p" aria-live="polite">${bList(pid,"p")}</div>
+   <form class="bform" id="bpform" data-pid="${pid}"><textarea class="inp" id="bptxt" rows="2" maxlength="800" dir="rtl" lang="ar" placeholder="اكتب ردك بالعربية أو اضغط الميكروفون وتحدّث"></textarea><button type="button" class="ib bmic" data-bmic="bptxt" data-who="p" aria-label="تحدّث">🎤</button><button class="btn" type="submit">${bT("Send reply","أرسل الرد")}</button></form>
+   <p class="small mut" style="margin-top:8px">${bT("Prototype: messages stay on this device. ","نموذج تجريبي: تبقى الرسائل على هذا الجهاز. ")}<a class="link" href="#bridge-${pid}">${bT("See the visitor's side","شاهد جهة الزائر")}</a></p></div>`;
+}
+async function bSend(pid,from,text){
+  const th=bThread(pid),id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  let m;
+  if(from==="v"){m={id,from,text,lang:BLANG==="auto"?"":BLANG,at:Date.now(),pending:BLANG!=="Arabic"};if(BLANG==="Arabic")m.tr=text}
+  else{const to=bVisitorLang(pid);m={id,from,text,to,at:Date.now(),pending:true}}
+  th.push(m);if(th.length>60)th.splice(0,th.length-60);save();bRefresh();
+  if(!m.pending)return;
+  try{
+    if(from==="v"){const r=await bTranslate(text,"Arabic (clear, polite Gulf Arabic)");m.tr=r.translation;if(!m.lang)m.lang=r.language||""}
+    else{const r=await bTranslate(text,m.to);m.tr=r.translation}
+  }catch(e){m.err=1}
+  m.pending=false;save();bRefresh();
+}
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="bform"&&e.target.id!=="bpform")return;e.preventDefault();e.stopPropagation();
+  const isV=e.target.id==="bform",ta=$(isV?"btxt":"bptxt"),tx=(ta.value||"").trim();if(!tx)return;ta.value="";
+  bSend(e.target.dataset.pid,isV?"v":"p",tx);
+},true);
+document.addEventListener("change",e=>{if(e.target.id==="blang")BLANG=e.target.value});
+document.addEventListener("click",e=>{
+  const sy=e.target.closest("[data-bsay]");if(sy){e.preventDefault();const m=bThread(sy.dataset.pid).find(x=>x.id===sy.dataset.bsay);if(m)bSay(m.from==="v"?(m.tr||m.text):m.text,"ar-SA");return}
+  const mc=e.target.closest("[data-bmic]");if(mc){e.preventDefault();const code=mc.dataset.who==="p"?"ar-AE":((BLANGS.find(x=>x[0]===BLANG)||[])[3]||navigator.language||"en-GB");bMic(mc,mc.dataset.bmic,code);return}
+  const as=e.target.closest("[data-bas]");if(as){e.preventDefault();S.session=as.dataset.bas;S.me=as.dataset.bas;S.guest=true;STAB="msgs";save();location.hash="#studio";scrollTo({top:0});toast(bT("Demo: you are now the producer. Read the message and reply in Arabic.","تجريبي: أنت الآن المنتج. اقرأ الرسالة وردّ بالعربية."));return}
+});
+
+function homeStrip(){
+  return `<section class="sec hstrip"><div class="wrap"><div class="hsg">
+   <a class="hcard hc1" href="#bridge-honey"><span class="hk">${bT("New · AI interpreter","جديد · مترجم بالذكاء الاصطناعي")}</span><h3>${bT("Talk to Liwa in your language","تحدّث مع ليوا بلغتك")}</h3><p>${bT("Write in English, Hindi, Urdu, Tagalog or more. Producers read and reply in Arabic.","اكتب بالإنجليزية أو الهندية أو الأردية أو التاغالوغية وغيرها، ويقرأ المنتجون ويردّون بالعربية.")}</p><span class="hgo">${bT("Open Bridge","افتح الجسر")} →</span></a>
+   <a class="hcard hc2" href="#visit"><span class="hk">${bT("11 Dec 2026 – 2 Jan 2027","١١ ديسمبر ٢٠٢٦ – ٢ يناير ٢٠٢٧")}</span><h3>${bT("Visit the Liwa festival","زُر مهرجان ليوا")}</h3><p>${bT("Directions to Tal Moreeb in Google Maps, dates and tips for the drive.","الاتجاهات إلى تل مرعب على خرائط Google، والمواعيد، ونصائح للطريق.")}</p><span class="hgo">${bT("Get directions","احصل على الاتجاهات")} →</span></a>
+   <a class="hcard hc3" href="#story"><span class="hk">${bT("Since 2001","منذ ٢٠٠١")}</span><h3>${bT("The story of Liwa","حكاية ليوا")}</h3><p>${bT("The oasis of the Bani Yas, the gazelle and the spring, and how a dune became a festival.","واحة بني ياس، وحكاية الغزال والماء، وكيف أصبح تلّ رملي مهرجانًا.")}</p><span class="hgo">${bT("Read the story","اقرأ الحكاية")} →</span></a>
+  </div></div></section>`;
+}
+
+const MAPQ=encodeURIComponent("Tal Moreeb, Liwa, Abu Dhabi");
+function vVisit(){
+  const ar=bAr(),dir=o=>`https://www.google.com/maps/dir/?api=1&destination=${MAPQ}${o?"&origin="+encodeURIComponent(o):""}&travelmode=driving`;
+  const facts=[[bT("Dates","المواعيد"),bT("11 December 2026 to 2 January 2027","من ١١ ديسمبر ٢٠٢٦ إلى ٢ يناير ٢٠٢٧")],[bT("Opening hours","ساعات العمل"),bT("4 pm to midnight (Visit Abu Dhabi)","من ٤ عصرًا حتى منتصف الليل (Visit Abu Dhabi)")],[bT("Where","المكان"),bT("Around Tal Moreeb, Liwa, Al Dhafra Region","حول تل مرعب، ليوا، منطقة الظفرة")],[bT("Big finale","الختام"),bT("Tal Moreeb Car Championship, 30 December to 2 January","بطولة تل مرعب للسيارات، من ٣٠ ديسمبر إلى ٢ يناير")]];
+  const tips=ar?["املأ خزان الوقود قبل الدخول إلى الطرق الصحراوية الطويلة.","تبرد ليالي الصحراء في ديسمبر، فاصطحب سترة.","راجع تطبيق المهرجان الرسمي أو موقعه لمواعيد السباقات والعروض قبل الانطلاق.","أثناء السباقات ابقَ في أماكن المتفرجين المحددة عند قاعدة التل.","زُر قرية ليوا والتقِ المنتجين، وامسح رمز QR الخاص بهم لتطلب منهم لاحقًا عبر صندوق ليوا."]:["Fill up with fuel before the long desert roads.","December nights in the desert get cold, so bring a jacket.","Check the official festival app or website for race and show times before you set off.","During races, stay in the marked spectator areas at the base of the dune.","Visit Liwa Village, meet the producers and scan their QR code to reorder later through Liwa Box."];
+  return `<div class="wrap ph2"><p class="rk">${bT("Plan your trip","خطّط لرحلتك")}</p><h1>${bT("Getting to the Liwa festival","الطريق إلى مهرجان ليوا")}</h1><p>${bT("The Liwa International Festival takes place around Tal Moreeb, the UAE's tallest dune at more than 300 metres, deep in Abu Dhabi's Al Dhafra Region.","يُقام مهرجان ليوا الدولي حول تل مرعب، أعلى كثيب رملي في الإمارات بارتفاع يزيد على ٣٠٠ متر، في عمق منطقة الظفرة بأبوظبي.")}</p></div>
+  <div class="wrap vgrid"><section class="box vmapc">
+    <div class="vmap" aria-hidden="true"><svg viewBox="0 0 400 220"><path d="M0 160 C 80 150, 150 120, 210 100 S 330 50, 400 30" fill="none" stroke="#9CC9E0" stroke-width="6" opacity=".6"/><path d="M70 190 Q 120 120 205 98" class="vroute"/><path d="M70 190 Q 200 170 300 52" class="vroute"/><path d="M70 190 Q 230 210 352 108" class="vroute"/><circle cx="205" cy="98" r="7" class="vc"/><circle cx="300" cy="52" r="7" class="vc"/><circle cx="352" cy="108" r="7" class="vc"/><text x="205" y="84" text-anchor="middle">${bT("Abu Dhabi","أبوظبي")}</text><text x="300" y="38" text-anchor="middle">${bT("Dubai","دبي")}</text><text x="352" y="94" text-anchor="middle">${bT("Al Ain","العين")}</text><path d="M44 200 L70 168 L96 200 Z" class="vdune"/><circle cx="70" cy="190" r="9" class="vpin"/><text x="70" y="214" text-anchor="middle" class="vpt">${bT("Tal Moreeb","تل مرعب")}</text></svg></div>
+    <a class="btn saf vbig" target="_blank" rel="noopener" href="${dir("")}">📍 ${bT("Get directions in Google Maps","احصل على الاتجاهات في خرائط Google")}</a>
+    <p class="small mut">${bT("Opens Google Maps with Tal Moreeb as your destination, starting from where you are.","يفتح خرائط Google ووجهتك تل مرعب، انطلاقًا من موقعك الحالي.")}</p>
+    <div class="vfrom"><span>${bT("Or start from:","أو انطلق من:")}</span><a class="btn ghost sm" target="_blank" rel="noopener" href="${dir("Abu Dhabi")}">${bT("Abu Dhabi","أبوظبي")}</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${dir("Dubai")}">${bT("Dubai","دبي")}</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${dir("Al Ain")}">${bT("Al Ain","العين")}</a></div>
+    <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${MAPQ}">${bT("See Tal Moreeb on the map","اعرض تل مرعب على الخريطة")} →</a>
+  </section>
+  <section><div class="box"><h3>${bT("Festival at a glance","المهرجان باختصار")}</h3><dl class="vfacts">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
+   <div class="box" style="margin-top:16px"><h3>${bT("The drive","الطريق")}</h3><p>${bT("Tal Moreeb is around two and a half hours south of Abu Dhabi city by a well-signed road, and a paved road runs to the base of the dune all year round. From Dubai or Al Ain, Google Maps shows the time from where you are.","يبعد تل مرعب نحو ساعتين ونصف جنوب مدينة أبوظبي عبر طريق واضح اللافتات، ويصل طريق معبّد إلى قاعدة التل طوال العام. من دبي أو العين تعرض خرائط Google الوقت من موقعك.")}</p></div>
+   <div class="box" style="margin-top:16px"><h3>${bT("Tips for the trip","نصائح للرحلة")}</h3><ul class="vtips">${tips.map(x=>`<li>${x}</li>`).join("")}</ul></div></section></div>
+  <div class="wrap" style="padding-bottom:64px"><div class="box vcta"><div><h3>${bT("Met a producer you loved?","أعجبك منتج قابلته؟")}</h3><p>${bT("Keep buying from them after you drive home, in one shared box to your city.","واصل الشراء منه بعد عودتك، في صندوق واحد مشترك إلى مدينتك.")}</p></div><a class="btn" href="#producers">${bT("Meet the producers","تعرّف على المنتجين")}</a></div>
+  <p class="small mut vsrc">${bT("Sources","المصادر")}: <a class="link" target="_blank" rel="noopener" href="https://visitabudhabi.ae/en/campaign/liwa-international-festival-2026">Visit Abu Dhabi: Liwa International Festival</a> · <a class="link" target="_blank" rel="noopener" href="https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/natural-wonders/tel-moreeb">Visit Abu Dhabi: Tel Moreeb</a> · <a class="link" target="_blank" rel="noopener" href="https://gulfnews.com/uae/abu-dhabi/liwa-festival-2027-dates-nitro-circus-and-top-attractions-in-abu-dhabi-1.500715332">Gulf News: Liwa 2027 dates</a>. ${bT("Check the official festival channels for the latest times.","راجع القنوات الرسمية للمهرجان لأحدث المواعيد.")}</p></div>`;
+}
+
+function vStory(){
+  const ar=bAr();
+  const T3=ar?[
+   ["قرون مضت","واحة بني ياس","ليوا قوس من الواحات يمتد أكثر من ١٠٠ كيلومتر على الحافة الشمالية للربع الخالي، بين كثبان يتجاوز كثير منها ١٥٠ مترًا. وهي الموطن الأصلي لقبيلة بني ياس، التي تنحدر منها الأسرتان الحاكمتان في أبوظبي ودبي."],
+   ["١٧٦١","حكاية الغزال والماء","تروي الحكاية أن رحلة صيد خرجت من ليوا وتبعت غزالًا حتى عين ماء على جزيرة أبوظبي. ومن هناك بدأت قصة مدينة أبوظبي."],
+   ["١٧٩٣","من الواحة إلى الساحل","نقلت أسرة آل نهيان مقر إقامتها من ليوا إلى أبوظبي، لكن ليوا بقيت الموطن الأصلي، وظلّ الناس يتنقلون مع المواسم بين الواحة والساحل."],
+   ["١٨١٦–١٩١٥","قلاع تحرس الماء","بُنيت قلاع وأبراج مراقبة لحماية الآبار والنخيل والمستوطنات، منها قلعة الميل التي يُعتقد أنها بُنيت بين ١٨١٦ و١٨١٨، وقلعة ظفير التي تذكر الرواية الشفهية أنها بُنيت عام ١٩١٥."],
+   ["٢٠٠١","تحدي تل مرعب","بدأ سائقون محليون يتحدّون تل مرعب، الذي يزيد ارتفاعه على ٣٠٠ متر بميل يقارب ٥٠ درجة. ومن هذا التحدي وُلد مهرجان ليوا."],
+   ["كل يوليو","مهرجان ليوا للرطب","يحتفي بموسم حصاد التمور ويكرّم المزارعين على أفضل الرطب منذ أكثر من عقدين. استقبلت نسخة ٢٠٢٥ نحو ٥٠ ألف زائر خلال خمسة أيام."],
+   ["اليوم","مهرجان ليوا الدولي","استقبلت النسخة الماضية أكثر من ٧٠٠ ألف زائر خلال ٢٣ يومًا، ونالت جائزة أفضل مهرجان في حفل جوائز فعاليات الشرق الأوسط ٢٠٢٦. وافتُتحت نسخة ٢٠٢٧ بعرض لأكثر من ١٠ آلاف طائرة مسيّرة فوق التل، مع قرية تراثية وفعاليات في قلاع الظفرة."]
+  ]:[
+   ["Centuries ago","The oasis of the Bani Yas","Liwa is an arc of oases stretching more than 100 km along the northern edge of the Rub' al Khali, between dunes many of which rise above 150 metres. It is the ancestral home of the Bani Yas, the tribe of the ruling families of Abu Dhabi and Dubai."],
+   ["1761","The gazelle and the spring","The story goes that a hunting party from Liwa followed a gazelle to a freshwater spring on Abu Dhabi island. That spring is where the story of Abu Dhabi city begins."],
+   ["1793","From the oasis to the coast","The Al Nahyan family moved their home from Liwa to Abu Dhabi, but Liwa stayed the ancestral heartland, and families kept moving with the seasons between the oasis and the coast."],
+   ["1816–1915","Forts that guarded the water","Forts and watchtowers were built to protect the wells, palms and settlements. Al Meel Fort is thought to date from 1816–1818, and oral history says Dhafeer Fort was built in 1915."],
+   ["2001","The challenge of Tal Moreeb","Local drivers began taking on Tal Moreeb, a dune of more than 300 metres with a slope of about 50 degrees. That challenge grew into the Liwa festival."],
+   ["Every July","Liwa Date Festival","For more than two decades, this festival has celebrated the date harvest and rewarded farmers for the best rutab. The 2025 edition welcomed about 50,000 visitors in five days."],
+   ["Today","Liwa International Festival","The last edition welcomed more than 700,000 visitors over 23 days and won Best Festival of the Year at the Middle East Events Awards 2026. The 2027 edition opened with more than 10,000 drones over the dune, a heritage village, and events at forts across Al Dhafra."]
+  ];
+  return `<div class="wrap ph2"><p class="rk">${bT("History and lore","التاريخ والحكايات")}</p><h1>${bT("The story of Liwa and its festival","حكاية ليوا ومهرجانها")}</h1><p>${bT("Long before the races and fireworks, Liwa was home: an oasis of palms, wells and forts on the edge of the Empty Quarter.","قبل السباقات والألعاب النارية بزمن طويل، كانت ليوا موطنًا: واحة نخيل وآبار وقلاع على حافة الربع الخالي.")}</p></div>
+  <div class="wrap" style="padding-bottom:24px"><ol class="stl">${T3.map(([y,h,p2],i)=>`<li class="${i===1?"lore":""}"><span class="sy">${y}</span><div class="sbx">${i===1?`<span class="slb">${bT("Lore","حكاية")}</span>`:""}<h3>${h}</h3><p>${p2}</p></div></li>`).join("")}</ol></div>
+  <div class="wrap" style="padding-bottom:64px"><div class="box vcta"><div><h3>${bT("Why this matters for Liwa Box","لماذا يهمّ هذا صندوق ليوا")}</h3><p>${bT("Liwa's families have always moved between the oasis and the cities. Liwa Box keeps that link alive all year: their dates, honey and bakhoor travel to your city every month.","تنقّلت عائلات ليوا دائمًا بين الواحة والمدن، وصندوق ليوا يُبقي هذه الصلة حيّة طوال العام: تمورهم وعسلهم وبخورهم تصل إلى مدينتك كل شهر.")}</p></div><a class="btn" href="#visit">${bT("Plan a visit","خطّط لزيارة")}</a></div>
+  <p class="small mut vsrc">${bT("Sources","المصادر")}: <a class="link" target="_blank" rel="noopener" href="https://abudhabiculture.ae/en/cultural-heritage/tangible/cultural-landscapes-and-oases/liwa-oasis">Abu Dhabi Culture: Liwa Oasis</a> · <a class="link" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Liwa_Oasis">Wikipedia: Liwa Oasis</a> · <a class="link" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Dhiyab_bin_Isa_Al_Nahyan">Wikipedia: Dhiyab bin Isa Al Nahyan</a> · <a class="link" target="_blank" rel="noopener" href="https://en.aletihad.ae/news/culture/4579511/javasxript:">Aletihad: forts of Liwa</a> · <a class="link" target="_blank" rel="noopener" href="https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/natural-wonders/tel-moreeb">Visit Abu Dhabi: Tel Moreeb</a> · <a class="link" target="_blank" rel="noopener" href="https://www.gulftoday.ae/news/2025/07/20/liwa-date-festival-attracts-more-than-50000-visitors">Gulf Today: Liwa Date Festival 2025</a> · <a class="link" target="_blank" rel="noopener" href="https://www.khaleejtimes.com/uae/liwa-festival-2027-opens-with-over-10000-drones-fireworks-show-tal-moreeb">Khaleej Times: Liwa 2027 opening</a>. ${bT("The gazelle story is a traditional account.","حكاية الغزال رواية متوارثة.")}</p></div>`;
+}
 
 
 route();
