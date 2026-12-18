@@ -21,16 +21,29 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 |---|---|
 | **Shared city box** | Orders for each city leave Liwa together once a month. Delivery is AED 15 per family instead of AED 37 plus VAT for a parcel sent alone. A live counter shows how full each city's box is. |
 | **Name your own date bunch** | Adopt one bunch on a real palm, get a photo at each stage (flowering to rutab), then pick it with the farmer on Harvest Day in July. Comes with a certificate and a calendar invitation. |
-| **Producer shops** | Each producer has a page with their story, a voice note, a QR code for their festival stall, a chat that answers in the producer's own voice, and WhatsApp buttons. |
-| **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. AI also designs posters for Instagram or the stall. |
+| **Bridge: talk in any language** | Visitors write or speak to a producer in any language (English, Hindi, Urdu, Malayalam, Tagalog, Spanish and more). The producer's AI assistant answers straight away in the visitor's language, written and read aloud. The producer reads the whole chat in Arabic in the Producer studio, can reply in person (translated back automatically), and can switch the AI off. Chats are saved online, so the visitor and the producer can be on different phones. AI replies are always labelled. |
+| **Producer shops** | Each producer has a page with their story, a voice note, a QR code for their festival stall, a "Message in your language" button that opens Bridge, and WhatsApp buttons. |
+| **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. An **Orders** tab shows what to pack, a **Messages** tab shows every visitor conversation with unread counts, and AI designs posters for Instagram or the stall. |
 | **Liwa Guide** | An AI assistant (bottom right) that answers any question, adds products to the box and opens pages. |
 | **Work with us** | Paid roles for young people of Al Dhafra: box packer, Harvest Day host, photo reporter. |
-| **Demo-day table card** | A printable card with a QR code and a live count of pre-orders and adoptions. |
+| **Visit the festival** | One tap opens Google Maps directions to the Liwa festival at Tal Moreeb, from where you are or from Abu Dhabi, Dubai or Al Ain, with an animated route map. |
+| **History of the festival** | A timeline of Liwa's story, from the Bani Yas oasis to today's festival, in English and Arabic, with sources. |
+| **Printable receipt** | Every order has a receipt to view or print. |
 | **Accounts** | Visitors can create an account so their box, orders and chats follow them to any device. |
 | **Arabic and English** | The whole app works in both languages, including right-to-left layout. |
 | **Easy testing** | A "Try it as: Producer / Visitor" bar on every page takes testers straight to the producer sign-in or the shop. |
-| **Online card payment** | Visitors pay by card when they order, through a licensed payment provider's secure page in the live service. Liwa Box never sees or stores card numbers. In this prototype the payment step is a demo and takes no real money or card details. |
+| **Card payment through Stripe** | Checkout is connected to Stripe, a licensed payment provider: the visitor pays on Stripe's secure page and Liwa Box never sees card numbers. The prototype runs in Stripe **test mode** (test card 4242 4242 4242 4242), so no real money moves. If Stripe is not switched on, a clearly labelled demo payment is used instead. |
 | **Accessibility** | A larger-text button, a skip-to-content link, keyboard focus outlines, and less motion for people who turn motion off. |
+
+## What already exists, and what is new
+
+| People use today | The gap | What Liwa Box adds |
+|---|---|---|
+| Big online marketplaces | Built for city sellers who manage English listings, photos and couriers. One parcel from Liwa costs about AED 37 plus VAT. | One shared monthly box per city: AED 15 delivery per family. |
+| Instagram and WhatsApp selling | The producer answers every message by hand, usually only in Arabic, and arranges every delivery. | Listing by voice in Arabic, and Bridge answers visitors in their own language. |
+| Buying at the festival stall | After the festival there is no easy way to buy from the same family again. | Follow a producer and reorder all year, plus festival directions and history. |
+| Translation apps | Copy and paste between apps; the seller still has to reply. | A real two-way conversation with the producer, written and spoken. |
+| Date gift boxes | A one-off purchase with no link to a farm. | Adopt a Palm: a date bunch on a Liwa farm, picked with the farmer in July. |
 
 ## Who in Al Dhafra benefits
 
@@ -86,12 +99,31 @@ Courier prices come from published UAE price lists (sources below). We will conf
 | Feb – Jun | Adopted bunches grow, with a photo from the farm at each stage. |
 | July | Harvest Day in Liwa: visitors return to pick their bunch, hosted by young locals. |
 
+## What users told us, and what we changed
+
+| Who tested | What they tried | What worked | What was confusing | What we changed |
+|---|---|---|---|---|
+| Tester 1, small-scale entrepreneur | Producer studio | Adding and removing products | Needed a dashboard to see and track orders | Added an **Orders** tab that lists every order to pack |
+| Tester 2, visitor | Visitor shop | Ordering products | The adoption and payment steps | Made adoption and payment shorter and clearer, and added a receipt |
+
+## Pilot plan
+
+| Step | What happens | How we measure it |
+|---|---|---|
+| Festival (Dec – Jan) | Sign up 3 producers at their stalls in the Liwa village; each stall shows its QR code | 3 producers listed, QR scans |
+| Month 1 | First Dubai box, one collection point | 10 families in the box (the break-even point) |
+| Months 2 – 3 | Add Abu Dhabi and Al Ain once each reaches 10 families | Families who reorder a second time |
+| July | Harvest Day for adopted bunches | Families who come back to Liwa |
+
+**Next steps after the hackathon:** a written courier quote, live card payments once Liwa Box has a trade licence, prices checked on the server, and a WhatsApp version of the Producer studio.
+
 ## Try it yourself
 
 Open https://zaynnotfound.github.io/liwabox/ and use the **"Testing Liwa Box? Try it as: Producer / Visitor"** bar at the top of every page. No sign-up is needed.
 
 - **Producer:** opens the producer sign-in. Sign in with username `ummsaeed.honey` and password `honey` (Umm Saeed, a sample beekeeper) to open **List by voice**. Say or type a product, size and price, for example "Samar honey, 500 gram jar, 140 dirhams". AI writes the listing in Arabic and English, and a **Producer payout** card shows the producer's 95% share, updating as the price changes. The microphone listens in the language the app is set to (English or Arabic) and works best in Chrome, Edge or Safari. The **AI poster maker** tab designs a poster.
 - **Visitor:** opens the shop. Switch between English and Arabic at the top, add products to your box, check out into your city's AED 15 shared box, or adopt and name a date bunch under **Adopt a palm**.
+- **Bridge on two devices:** on one phone, open a producer page and tap **Message in your language**, then write or speak in any language. On a second device, sign in as `ummsaeed.honey` / `honey` and open **Messages · Bridge** in the Producer studio. The visitor's message appears in Arabic within a few seconds, and a reply typed in Arabic reaches the phone in the visitor's language.
 
 
 ## Sample data
@@ -109,15 +141,15 @@ AI tools are encouraged in this hackathon. We used:
 ## How it is built
 
 - `index.html`: the whole app in one file (HTML, CSS and JavaScript, with images included). It runs in any browser, on a phone or a computer.
-- `worker/worker.js`: a Cloudflare Worker for AI chat, AI images, visitor accounts (passwords are salted and hashed with PBKDF2), the demo-day tally and the live count of families in each city box.
+- `worker/worker.js`: a Cloudflare Worker for AI chat, AI images, visitor accounts (passwords are salted and hashed with PBKDF2), shared Bridge chats, Stripe checkout (test keys only; live keys are refused), the demo-day tally and the live count of families in each city box.
 
-**Run it yourself:** download `index.html` and open it in a browser. To use your own AI helper, deploy `worker/worker.js` on Cloudflare with a Workers AI binding called `AI` and a KV namespace binding called `LIWA_KV`, then change `window.LIWA_AI_URL` near the top of `index.html`.
+**Run it yourself:** download `index.html` and open it in a browser. To use your own AI helper, deploy `worker/worker.js` on Cloudflare with a Workers AI binding called `AI` and a KV namespace binding called `LIWA_KV`, then change `window.LIWA_AI_URL` near the top of `index.html`. To switch on Stripe test payments, add a Stripe test secret key (it starts with `sk_test_`) to the Worker as a secret named `STRIPE_SECRET_KEY`.
 
 ## More screenshots
 
-| Join as a young worker | Demo-day table card | Arabic on a phone |
-|---|---|---|
-| ![Work with us](docs/join.jpg) | ![Table card](docs/card.jpg) | ![Arabic phone view](docs/phone-arabic.jpg) |
+| Join as a young worker | Arabic on a phone |
+|---|---|
+| ![Work with us](docs/join.jpg) | ![Arabic phone view](docs/phone-arabic.jpg) |
 
 ![Producer page](docs/producer-honey.jpg)
 
@@ -134,4 +166,9 @@ We used **Claude** to generate the code, design the app and troubleshoot problem
 | On phones, the top bar was wider than the screen | Rearranged the header so it fits |
 | Voice listing only understood Arabic | The microphone now listens in the language the app is set to |
 | Testers could get stuck on the sign-in screen | Added a "Try it as: Producer / Visitor" bar to every page |
-| The design looked too playful for judges | Moved to a formal palette (palm green, bronze and sand) with Inter and Tajawal fonts, line icons and clear badges.
+| The design looked too playful for judges | Moved to a formal look with Inter and Tajawal fonts, line icons and clear badges |
+| Our colours looked like an existing snack brand | Changed to UAE colours, with a Liwa Festival red header and Sadu patterns |
+| Some labels made the demo look like real sales | Labelled every demo count, payment and receipt honestly |
+| Visitors and producers did not share a language | Built Bridge, a two-way AI interpreter with read-aloud |
+| Chats only existed on one phone | Saved Bridge chats on our Cloudflare server so both sides see them |
+| Payment was only a demo | Connected checkout to Stripe in test mode |
