@@ -739,6 +739,22 @@ h2,.sh h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 @media(prefers-reduced-motion:reduce){.rt.on{animation:none}.rbox{display:none}}
 [dir=rtl] .fab{padding:0}
 @media(max-width:720px){.rsea{display:none}}
+/* ===== v16: cultural touches, kept quiet ===== */
+footer,.stat,.sec.palm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l16 16M56 0L40 16M0 56l16-16M56 56L40 40'/%3E%3C/g%3E%3C/svg%3E")}
+.rsec{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%2300732F' stroke-opacity='.06' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l16 16M56 0L40 16M0 56l16-16M56 56L40 40'/%3E%3C/g%3E%3C/svg%3E")}
+footer{position:relative;padding-top:10px}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14'%3E%3Crect width='80' height='14' fill='%23000000'/%3E%3Cpath d='M0 14 10 2 20 14z' fill='%23D21034'/%3E%3Cpath d='M20 14 30 2 40 14z' fill='%2300732F'/%3E%3Cpath d='M40 14 50 2 60 14z' fill='%23D21034'/%3E%3Cpath d='M60 14 70 2 80 14z' fill='%2300732F'/%3E%3Cpath d='M10 7l2.5 2.5-2.5 2.5-2.5-2.5zM30 7l2.5 2.5-2.5 2.5-2.5-2.5zM50 7l2.5 2.5-2.5 2.5-2.5-2.5zM70 7l2.5 2.5-2.5 2.5-2.5-2.5z' fill='%23fff'/%3E%3Cpath d='M0 1h80' stroke='%23FFFFFF' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3C/svg%3E") repeat-x}
+.arsub{display:flex;align-items:center;gap:8px;font-family:"Tajawal","Inter",system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--uae-red);margin-bottom:6px;letter-spacing:0}
+.arsub::before{content:"";width:14px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23D21034'%3E%3Crect x='6' y='6' width='12' height='12'/%3E%3Crect x='6' y='6' width='12' height='12' transform='rotate(45 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+.fbox .arsub,.hero .arsub{color:#fff}
+.pride{margin-top:14px;font-size:13.5px;opacity:.85;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pride i{display:inline-block;width:22px;height:14px;border-radius:2px;background:linear-gradient(90deg,#D21034 0 26%,transparent 26%),linear-gradient(180deg,#00732F 0 33.3%,#fff 33.3% 66.6%,#000 66.6%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+@media print{footer::before{display:none}}
+.fbox{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l16 16M56 0L40 16M0 56l16-16M56 56L40 40'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#00732F,#004D20)}
+.arsub{direction:ltr;justify-content:flex-start}
+h1 .arsub,h2 .arsub{line-height:1.3}
+.sec.palm .arsub,.fbox .arsub,.hero .arsub{color:rgba(255,255,255,.9)}
+.sec.palm .arsub::before,.hero .arsub::before{filter:brightness(0) invert(1)}
 </style>
 
 <footer>
@@ -1875,6 +1891,22 @@ function routeMap(){
     </svg><figcaption class="small mut">${ar?"رسم توضيحي، ليس خريطة بمقياس رسم.":"Illustration, not to scale."}</figcaption></figure>
   </div></section>`;
 }
+
+/* ================= v16: Arabic subtitles above English section titles ================= */
+const AR_SUB=(()=>{const m={};for(const k in T.en){const e=T.en[k],a=T.ar[k];if(typeof e==="string"&&typeof a==="string"&&/_h$|^only_h$|^h2_h$/.test(k))m[e.trim()]=a}m["From Liwa to your city, once a month"]="من ليوا إلى مدينتك، مرة كل شهر";return m})();
+function decorateAr(){
+  if(S.lang!=="en")return;
+  document.querySelectorAll("#view h1, #view h2").forEach(h=>{
+    if(h.dataset.ar)return;h.dataset.ar="1";
+    const tx=h.textContent.trim(),a=AR_SUB[tx];
+    if(!a||h.closest(".dlg,.chatp,.tcard"))return;
+    const sp=document.createElement("span");sp.className="arsub";sp.setAttribute("aria-hidden","true");
+    const tx2=document.createElement("span");tx2.lang="ar";tx2.dir="rtl";tx2.textContent=a;sp.appendChild(tx2);
+    h.prepend(sp);
+  });
+}
+new MutationObserver(()=>{clearTimeout(decorateAr.t);decorateAr.t=setTimeout(decorateAr,30)}).observe($("view"),{childList:true,subtree:true});
+(function(){const f=document.querySelector("footer .wrap>div");if(f&&!f.querySelector(".pride")){const p=document.createElement("p");p.className="pride";p.innerHTML='<i aria-hidden="true"></i><span>Made with pride in the UAE</span><span lang="ar" dir="rtl">صُنع بفخر في الإمارات</span>';f.appendChild(p)}})();
 
 
 route();
