@@ -859,6 +859,101 @@ a.hasdot::after{content:"";position:absolute;top:6px;inset-inline-end:2px;width:
 .demob:hover{border-color:var(--palm);box-shadow:0 6px 16px -8px rgba(0,115,47,.4);transform:translateY(-1px)}
 .demob img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 .demob span{display:grid;line-height:1.3}.demob b{font-size:14px}.demob code{font-size:12.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+/* ===== Liwa Box additions (same look as the rest of the site) ===== */
+:root{--red:#D21034;--white:#FFFFFF;--ivory:#F6F7F6;--tint:#FDECEE;--gold:#C98A2B;--green:#00732F;--err:#B42318;--ink-soft:var(--mut);--f-display:inherit;--f-display-ar:inherit;--t-tap:120ms;--t-ui:220ms;--t-page:360ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.4,.64,1)}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--uae-red);margin-bottom:6px}html[lang=ar] .kick{letter-spacing:0}
+.stag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--w);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.tlink{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+[dir=rtl] .tlink svg,[dir=rtl] .merow>svg:last-child,[dir=rtl] .mpc>svg:last-child,[dir=rtl] .occ>svg:last-child{transform:scaleX(-1)}
+.sec.tight{padding:24px 0}@media(min-width:768px){.sec.tight{padding:36px 0}}
+.lbsh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.merow{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 20px;color:var(--ink);text-decoration:none}.merow>span{flex:1;font-weight:600}.merow small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.grid2{display:grid;gap:12px}@media(min-width:768px){.grid2{grid-template-columns:1fr 1fr}}.grid2 .merow{background:var(--w);border:1px solid var(--line);border-radius:14px}
+.nstrip{display:grid;gap:12px}@media(min-width:700px){.nstrip{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.nstrip{grid-template-columns:repeat(4,1fr)}}
+.nsc{display:block;padding:18px 20px;text-decoration:none;color:var(--ink)}.nsc h3{font-size:19px;margin-bottom:4px}.nsc p{color:var(--mut);font-size:14.5px}
+.certthumb svg{width:100%;height:auto;display:block}
+.stphoto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}.stphoto.reveal{animation:lbReveal 900ms var(--ease-out) both}@keyframes lbReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pst{object-fit:cover;border-radius:12px}
+.ptsw .lvl svg{width:56px;height:56px;color:var(--palm)}
+/* ===== v2 stage 3: Adopt a Palm ===== */
+.palmwrap{display:grid;gap:40px;padding-bottom:96px}
+.palmwrap h2{margin-bottom:14px}
+.tiers{display:grid;gap:12px}@media(min-width:700px){.tiers{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.tiers{grid-template-columns:repeat(4,1fr)}}
+.tier{padding:20px;display:flex;flex-direction:column;gap:8px}.tier p{color:var(--ink-soft);font-size:.9375rem;flex:1}.tier .tprice{flex:0;color:var(--ink);font-weight:700}
+.mypalms{display:grid;gap:10px}.mpc{display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}.mpc .pst{width:48px;height:48px;flex:none}.mpc div{flex:1}.mpc b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.125rem}.mpc span{color:var(--ink-soft);font-size:.875rem}
+.lbsplit{display:grid;gap:16px}@media(min-width:900px){.lbsplit{grid-template-columns:1.1fr .9fr}}
+.lbpad{padding:20px}@media(min-width:768px){.lbpad{padding:24px}}
+.stack{display:grid;gap:16px;align-content:start}
+.linkc{text-decoration:none;color:var(--ink)}.linkc p{color:var(--ink-soft)}
+.joinf{display:flex;gap:8px;margin-top:10px}.joinf .inp{flex:1;min-width:0}
+.palmart{width:min(220px,60%);height:auto;display:block;margin:0 auto 8px}
+.palmart.draw .ln,.palmart.draw .fr path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 900ms var(--ease-out) forwards}
+.palmart.draw .fr path{animation-delay:300ms}
+.palmart.draw .bn{opacity:0;animation:pop var(--t-ui) var(--ease-spring) 900ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.palmart .bn{transform-origin:94px 116px}
+.gtrack{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative}
+.gtrack li{display:grid;gap:2px;justify-items:center;text-align:center;font-size:.8125rem;color:var(--ink-soft);position:relative}
+.gtrack i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--white);margin-bottom:4px}
+.gtrack li.done i{background:var(--ink)}.gtrack li.now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px var(--tint)}
+.gtrack b{color:var(--ink);font-size:.875rem}.gtrack em{font-style:normal;font-weight:700;color:var(--red);font-size:.75rem}
+.adsheet h2{font-size:1.75rem;margin:14px 0}
+.adsteps{list-style:none;display:flex;gap:6px;padding:0;margin:0;flex-wrap:wrap}.adsteps li{font-size:.8125rem;font-weight:600;color:var(--ink-soft);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}.adsteps li.now{background:var(--ink);color:var(--white);border-color:var(--ink)}.adsteps li.done{color:var(--ink)}
+.adopts{display:grid;gap:8px;margin-bottom:16px}
+.lbopt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--white);transition:border-color var(--t-ui)}
+.lbopt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lbopt input{width:20px;height:20px;accent-color:var(--red);flex:none}.lbopt span{flex:1;display:grid}.lbopt small{color:var(--ink-soft)}.lbopt em{font-style:normal;font-weight:700;white-space:nowrap}
+.fl{display:grid;gap:6px;font-weight:600;margin-bottom:14px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row2 .btn{flex:1}
+.lberr{color:var(--err);min-height:1px;font-size:.9375rem}
+.adsum{display:grid;gap:8px;margin-bottom:14px}.adsum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.adsum span{color:var(--ink-soft)}
+.profg{display:grid;gap:16px;padding-bottom:96px}@media(min-width:900px){.profg{grid-template-columns:1fr 1fr}}
+.profg>.card{position:relative;overflow:hidden}
+.okmsg{background:var(--tint);border-radius:14px;padding:12px 16px;font-weight:600}
+.certthumb{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.cflip.in{animation:flip var(--t-page) var(--ease-out) 900ms both;transform-origin:50% 0}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateX(-70deg)}to{opacity:1;transform:none}}
+.burst{position:absolute;left:50%;top:110px;pointer-events:none}
+.burst i{position:absolute;width:9px;height:13px;border-radius:50%;background:var(--red);opacity:0;animation:burst 700ms var(--ease-out) 1000ms forwards}
+.burst i:nth-child(1){--x:-60px;--y:-40px}.burst i:nth-child(2){--x:60px;--y:-44px;background:var(--gold)}.burst i:nth-child(3){--x:-80px;--y:10px;background:var(--ink)}.burst i:nth-child(4){--x:80px;--y:14px}.burst i:nth-child(5){--x:-30px;--y:-70px;background:var(--gold)}.burst i:nth-child(6){--x:34px;--y:-72px;background:var(--ink)}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+.feed{list-style:none;padding:0;display:grid;gap:10px;margin-top:8px}.feed li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.feed span{color:var(--ink-soft);font-size:.875rem}
+.code b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;letter-spacing:.04em}
+.giftw{display:grid;gap:16px;max-width:720px;padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){.palmart.draw .ln,.palmart.draw .fr path{stroke-dashoffset:0;animation:none}.palmart.draw .bn{opacity:1;animation:none}.burst{display:none}.cflip.in{animation:none}}
+.ph2 .kick,.ph2 p.kick{color:var(--red)}
+.toast{width:max-content;max-width:calc(100vw - 32px)}
+.profg>.card{align-self:start}
+/* ===== v2 stages 4-6 ===== */
+.occ{display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}.occ>div{flex:1}.occ p{color:var(--ink-soft);font-size:.9375rem}.occ h3{font-size:1.375rem}
+.occi{width:48px;height:48px;flex:none}
+.cal{list-style:none;padding:0;display:grid;gap:12px}@media(min-width:900px){.cal{grid-template-columns:repeat(3,1fr)}}
+.cal li{display:flex;gap:14px;padding:16px 18px;position:relative}.cal li.next{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red),var(--sh)}
+.cal h3{font-size:1.25rem}.cal p{color:var(--ink-soft);font-size:.9375rem;margin:4px 0}.cdate{font-size:.8125rem;font-weight:700;color:var(--red)}
+.nxt{position:absolute;top:12px;inset-inline-end:12px;font-style:normal;font-size:.75rem;font-weight:700;background:var(--red);color:var(--white);border-radius:999px;padding:2px 10px}
+.cal li.etihad{border-top:6px solid;border-image:linear-gradient(90deg,#D21034 0 25%,#00732F 25% 50%,#FFFFFF 50% 75%,#141414 75%) 1}
+.occ.etihad{border-inline-start:8px solid #D21034}
+.album{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media(min-width:768px){.album{grid-template-columns:repeat(6,1fr)}}
+.lbcard{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:14px;background:var(--white);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink);text-align:center;font-size:.875rem}
+.lbcard svg{width:44px;height:44px}.lbcard b{font-family:var(--f-display);font-weight:400;line-height:1.2}html[lang=ar] .lbcard b{font-family:var(--f-display-ar);font-weight:600}
+.lbcard.locked{background:transparent;border:1.5px dashed var(--line);box-shadow:none;color:var(--ink-soft);font-weight:700}
+.lbcard.unlock{animation:unlock 900ms var(--ease-out) both}
+@keyframes unlock{0%{transform:translateY(24px) rotateY(180deg);opacity:0}50%{transform:translateY(-10px) rotateY(90deg);opacity:1}100%{transform:none}}
+.hwrap{max-width:720px;display:grid;gap:16px;padding-bottom:96px}.hfull svg{width:72px;height:72px}.hfull h1{margin:8px 0 2px}.hsub{color:var(--ink-soft);margin-bottom:12px}
+.hword{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}.hword b{font-family:var(--f-display-ar);font-size:1.5rem;font-weight:600}
+.ptsw{display:grid;gap:16px;max-width:720px;padding-bottom:96px}
+.ptop{display:flex;align-items:center;gap:20px}.lvl svg{width:72px;height:72px;transform:scale(var(--s));transform-origin:center}
+.roll{display:block;font-family:var(--f-display);font-weight:400;font-size:3rem;line-height:1.1}.lvn{font-weight:700;color:var(--red)}
+.prog{height:10px;border-radius:99px;background:var(--ivory);border:1px solid var(--line);overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:var(--red);transform-origin:left;transition:transform var(--t-page) var(--ease-out)}[dir=rtl] .prog i{transform-origin:right}
+.rew,.hist{list-style:none;padding:0;display:grid;gap:10px;margin-top:10px}.rew li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rew span{display:block;color:var(--ink-soft);font-size:.875rem}
+.hist li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;font-size:.9375rem}.hist span{color:var(--ink-soft)}.hist em{font-style:normal;font-weight:700;color:var(--green)}.hist em.neg{color:var(--err)}
+.ptschip{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--ink);color:var(--white);font-weight:700;border-radius:999px;padding:6px 14px;z-index:130;animation:chip 1.3s var(--ease-out) both;pointer-events:none}
+@keyframes chip{0%{opacity:0;transform:translate(-50%,0)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px)}}
+.karam{display:grid;gap:8px;padding:16px;border-radius:14px}.karam legend{padding:0 6px}.lbchk{display:flex;gap:10px;align-items:center;font-weight:600}.lbchk input{width:20px;height:20px;accent-color:var(--red)}
+.btn[disabled]{background:var(--line)!important;color:var(--ink-soft)!important;box-shadow:none;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.lbcard.unlock,.ptschip{animation:none}}
+
+.fl .stag{justify-self:start}
 </style>
 
 <footer>
@@ -1242,7 +1337,7 @@ function shell(){
   document.querySelectorAll("footer [data-i]").forEach(a=>a.textContent=t(a.dataset.i));if($("skipL"))$("skipL").textContent=t("skip");
   winUI();
 }
-function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};const mb=h.match(/^bridge(?:-([a-z0-9]+))?$/);if(mb)return{base:"bridge",kind:"bridge",id:(mb[1]&&mb[1]!=="liwa")?mb[1]:"honey"};if(h==="visit"||h==="story")return{base:h,kind:h};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card"].includes(h)?h:"home",kind:h}}
+function curRoute(){const h=(location.hash||"#home").slice(1);const m=h.match(/^(producer|product)-([a-z0-9]+)$/);if(m)return{base:m[1]==="producer"?"producers":"shop",kind:m[1],id:m[2]};const mp=h.match(/^palmid-(LB-[0-9A-Za-z]+)$/);if(mp)return{base:"palmid",kind:"palmid",id:mp[1]};const mh=h.match(/^heritage-(\d+)$/);if(mh)return{base:"heritage",kind:"heritage",id:+mh[1]};const mb=h.match(/^bridge(?:-([a-z0-9]+))?$/);if(mb)return{base:"bridge",kind:"bridge",id:(mb[1]&&mb[1]!=="liwa")?mb[1]:"honey"};if(h==="visit"||h==="story")return{base:h,kind:h};return{base:["home","shop","producers","palm","studio","box","orders","about","checkout","costs","join","card","year","points","gift","giving","heritage"].includes(h)?h:"home",kind:h}}
 
 /* ================= views ================= */
 const pcard=x=>{const p=prodBy(x.p),q=S.box[x.id];return `<article class="card pc c-${x.cat}" data-open="${x.id}" tabindex="0" role="link" aria-label="${esc(L(x.n))}"><div class="ph"><img src="${esc(x.img)}" alt="${esc(L(x.n))}" loading="lazy">${(tg=>tg?`<span class="tag ${tg==="new"?"new":tg==="few"?"few":tg==="out"?"out":""}">${tg==="new"?(S.lang==="ar"?"جديد":"New"):tg==="few"?t("st_few"):tg==="out"?t("st_out"):(S.lang==="ar"?"الأكثر مبيعًا":"Bestseller")}</span>`:"")(stockTag(x))}</div><div class="bd"><div class="by"><img src="${p.img}" alt=""><span class="byt"><span>${esc(L(p.shop))}</span><span class="byp">${ico.pin}${esc(L(p.place||{en:"Liwa, Al Dhafra",ar:"ليوا، الظفرة"}))}</span></span></div><span class="ctag">${t(x.cat)}</span><h3>${esc(L(x.n))}</h3><span class="mut" style="font-size:14px">${esc(L(x.sz))}</span><div class="ft"><span class="price">${money(x.pr)}</span>${stk(x)<=0?`<button class="add soldout" disabled aria-label="${t("st_out")}: ${esc(L(x.n))}">${t("st_out")}</button>`:`<button class="add ${q?"in":""}" data-add="${x.id}" aria-label="${t("add_box")}: ${esc(L(x.n))}">${q?ico.check+num(q):ico.plus+t("add")}</button>`}</div></div></article>`};
@@ -1659,7 +1754,7 @@ function route(){
   let html="";
   if(r.kind==="producer")html=vProducer(r.id);
   else if(r.kind==="product"){html=vShop();setTimeout(()=>openProduct(r.id),0)}
-  else html=({home:vHome,shop:vShop,producers:vProducers,palm:vPalm,studio:vStudio,box:vBox,orders:vOrders,about:vAbout,bridge:()=>vBridge(curRoute().id),visit:()=>vVisit(),story:()=>vStory(),checkout:vCheckout,costs:vCosts,join:vJoin,card:vCard}[r.base]||vHome)();
+  else html=({home:vHome,shop:vShop,producers:vProducers,palm:vPalm,studio:vStudio,box:vBox,orders:vOrders,about:vAbout,bridge:()=>vBridge(curRoute().id),visit:()=>vVisit(),story:()=>vStory(),checkout:vCheckout,costs:vCosts,join:vJoin,card:vCard,year:()=>vYear(),points:()=>vPoints(),gift:()=>vGift(),giving:()=>vGiving(),palmid:()=>vPalmId(curRoute().id),heritage:()=>curRoute().id?vHeritage(curRoute().id):vYear()}[r.base]||vHome)();
   v.innerHTML=html;
   if(r.kind==="producer")drawQR("pqr",APP_URL+"#producer-"+r.id,132);
   if(r.base==="card"){drawQR("cqr",APP_URL,240);loadTally()}
@@ -2328,7 +2423,7 @@ async function payReturn(){
 /* ================= v22: page titles, new-message dot, gentle page entrance ================= */
 function pageTitle(){
   const r=curRoute(),ar=S.lang==="ar",B=ar?"صندوق ليوا":"Liwa Box";
-  const N={shop:["Shop","المتجر"],producers:["Producers","المنتجون"],palm:["Adopt a palm","تبنَّ نخلة"],studio:["Producer studio","استوديو المنتج"],box:["My box","صندوقي"],orders:["My orders","طلباتي"],about:["About","من نحن"],visit:["Visit the Liwa festival","زيارة مهرجان ليوا"],story:["History of the festival","تاريخ المهرجان"],checkout:["Checkout","إتمام الطلب"],costs:["How the money works","كيف تعمل الأموال"],join:["Work with us","اعمل معنا"],card:["Table card","بطاقة الطاولة"]};
+  const N={shop:["Shop","المتجر"],producers:["Producers","المنتجون"],palm:["Adopt a palm","تبنَّ نخلة"],studio:["Producer studio","استوديو المنتج"],box:["My box","صندوقي"],orders:["My orders","طلباتي"],about:["About","من نحن"],visit:["Visit the Liwa festival","زيارة مهرجان ليوا"],story:["History of the festival","تاريخ المهرجان"],checkout:["Checkout","إتمام الطلب"],costs:["How the money works","كيف تعمل الأموال"],join:["Work with us","اعمل معنا"],card:["Table card","بطاقة الطاولة"],year:["The Liwa Box Year","سنة صندوق ليوا"],points:["Date points","نقاط التمر"],gift:["Gift a palm","أهدِ نخلة"],giving:["Palm of Giving","نخلة العطاء"],heritage:["Story of the Palm","حكاية النخلة"],palmid:["Your palm","نخلتك"]};
   let t="";
   if(r.kind==="producer"){const p=P.find(x=>x.id===r.id);t=p?L(p.shop||p.name):""}
   else if(r.kind==="product"){const x=item(r.id);t=x?L(x.n):""}
@@ -2347,6 +2442,215 @@ document.addEventListener("click",e=>{if(e.target.closest("#langBtn,[data-act=la
 setTimeout(()=>{pageTitle();studioDot()},300);
 
 document.addEventListener("click",e=>{const d=e.target.closest("[data-demo]");if(!d)return;e.preventDefault();const [u,pw]=d.dataset.demo.split("|"),f=$("liForm");if(!f)return;f.querySelector("[name=u]").value=u;$("lipw").value=pw;f.requestSubmit()});
+
+/* ================= Liwa Box additions: shared helpers ================= */
+const AR=()=>S.lang==="ar",TT=(e,a)=>AR()?a:e;
+if(!ico.chev)ico.chev='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* One settings object the team can correct each year. Growth timings are approximate. */
+const LB={
+  grow:[{k:"poll",en:"Pollination",ar:"التلقيح",m:"Feb–Apr",mar:"فبراير–أبريل",from:1,to:3},{k:"set",en:"Fruit set",ar:"عقد الثمار",m:"Apr–May",mar:"أبريل–مايو",from:3,to:4},{k:"rutab",en:"Rutab",ar:"الرطب",m:"Jun–Jul",mar:"يونيو–يوليو",from:5,to:6},{k:"harvest",en:"Harvest",ar:"الحصاد",m:"Jul–Sep",mar:"يوليو–سبتمبر",from:6,to:8}],
+  growNote:{en:"Timings vary each year; confirmed by the farm.",ar:"تختلف المواعيد كل عام، وتؤكدها المزرعة."}
+};
+function stageNow(d=new Date()){const m=d.getMonth();return LB.grow.findIndex(g=>m>=g.from&&m<=g.to)}
+const SAMPLE=()=>`<span class="stag">${TT("Sample","نموذج")}</span>`;
+function meRow(href,icon,label,extra=""){return `<a class="merow" href="${href}">${icon}<span>${label}${extra?`<small>${extra}</small>`:""}</span>${ico.chev}</a>`}
+/* ================= v2 stage 3: Adopt a Palm ================= */
+LB.tiers=[
+ {k:"bunch",en:"Date bunch",ar:"عذق تمر",who:{en:"For one person",ar:"لشخص واحد"},share:{en:"One bunch of your palm's dates",ar:"عذق واحد من تمر نخلتك"},price:"farm"},
+ {k:"family",en:"Family palm",ar:"نخلة العائلة",who:{en:"One whole palm for a household, up to six names",ar:"نخلة كاملة للأسرة، حتى ستة أسماء"},share:{en:"The family's share of the whole palm's harvest",ar:"حصة الأسرة من حصاد النخلة كاملة"},price:null},
+ {k:"class",en:"Class palm",ar:"نخلة الصف",who:{en:"For a school class; pupils join with a code",ar:"لصف مدرسي؛ ينضم الطلاب برمز"},share:{en:"A harvest box for the class",ar:"صندوق حصاد للصف"},price:null},
+ {k:"grove",en:"Company grove",ar:"بستان الشركة",who:{en:"Ten palms as a community project",ar:"عشر نخلات كمشروع مجتمعي"},share:{en:"Harvest boxes from ten palms",ar:"صناديق حصاد من عشر نخلات"},price:null}];
+const tierOf=k=>LB.tiers.find(x=>x.k===k)||LB.tiers[0];
+const tierPrice=(tr,fm)=>tr.price==="farm"?money(fm.pr):TT("Price to be confirmed","السعر يُحدَّد لاحقًا");
+const BADW=["fuck","shit","bitch","ass","dick","sex","porn","kill","nazi","كلب","حمار","زق","لعن"];
+const cleanName=s=>{const words=String(s).toLowerCase().split(/[^a-z\u0600-\u06FF]+/).filter(Boolean);return words.some(w=>BADW.includes(w))};
+function pidFor(a){if(a.pid)return a.pid;let h=0;for(const c of String(a.id))h=(h*31+c.charCodeAt(0))%9000;return "LB-"+String(1000+h)}
+(function migrate(){let ch=false;(S.adopt||[]).forEach(a=>{if(!a.pid){a.pid=pidFor(a);ch=true}if(!a.tier){a.tier="bunch";ch=true}});if(ch)save()})();
+const SAMPLE_PALM={id:"sample",pid:"LB-0427",tier:"family",farm:"f1",name:"Nakhlat Al Salam",mode:"visit",at:new Date(new Date().getFullYear(),0,12).getTime(),names:["The Rahman family"],sample:true};
+const findPalm=pid=>(S.adopt||[]).find(a=>pidFor(a)===pid)||(pid===SAMPLE_PALM.pid?SAMPLE_PALM:null);
+function growTrack(k){return `<ol class="gtrack" aria-label="${TT("Growth stages","مراحل النمو")}">${LB.grow.map((g,i)=>`<li class="${i<k?"done":""} ${i===k?"now":""}"><i aria-hidden="true"></i><b>${L(g)}</b><span>${TT("around ","حوالي ")}${AR()?g.mar:g.m}</span>${i===k?`<em>${TT("Now","الآن")}</em>`:""}</li>`).join("")}</ol><p class="note">${L(LB.growNote)}</p>`}
+/* My Palm page: the original adoption page, plus the new ways to adopt */
+const _vPalmOld=vPalm;vPalm=function(){const mine=(S.adopt||[]).slice().reverse(),k=stageNow();
+  return _vPalmOld()+`<div class="wrap palmwrap">
+   ${mine.length?`<section><h2>${TT("My palms","نخيلي")}</h2><div class="mypalms">${mine.map(a=>{const fm=FARMS.find(x=>x.id===a.farm)||FARMS[0];return `<a class="card mpc" href="#palmid-${pidFor(a)}"><img class="pst" src="img/hd/stage-${Math.max(0,k)+1}.jpg" alt=""><div><b>${esc(a.name)}</b><span>${pidFor(a)} · ${L(tierOf(a.tier))} · ${esc(L(fm.n))}</span></div>${ico.chev}</a>`}).join("")}</div></section>`:""}
+   <section><h2>${TT("More ways to adopt","طرق أخرى للتبنّي")}</h2><p class="mut" style="margin-bottom:14px">${TT("Adopt together as a family or a school class, or as a company. 2026 is the UAE's Year of Family.","تبنَّوا معًا كأسرة أو صف مدرسي أو شركة. عام ٢٠٢٦ هو عام الأسرة في الإمارات.")}</p><div class="tiers">${LB.tiers.map(tr=>`<article class="card tier"><h3>${L(tr)}</h3><p>${L(tr.who)}</p><p class="tprice">${tr.price==="farm"?TT("From ","من ")+money(Math.min(...FARMS.map(x=>x.pr))):TT("Price to be confirmed","السعر يُحدَّد لاحقًا")}</p><button class="btn ${tr.k==="bunch"?"":"ghost"} full" data-adoptt="${tr.k}">${TT("Choose","اختر")} ${L(tr)}</button></article>`).join("")}</div>
+    <p class="note">${TT("Prices other than the date bunch will be set with the farms. Payment here is a demo.","تُحدَّد الأسعار غير العذق مع المزارع. الدفع هنا تجريبي.")}</p></section>
+   <section class="lbsplit"><div class="card lbpad"><h3>${TT("Follow your palm through the year","تابع نخلتك طوال العام")}</h3>${growTrack(k)}</div>
+    <div class="stack"><a class="card lbpad linkc" href="#gift"><h3>${TT("Gift a palm","أهدِ نخلة")}</h3><p>${TT("As Eidiya, a birthday present or for National Day, with a printable gift card.","عيديةً أو هدية عيد ميلاد أو لليوم الوطني، مع بطاقة هدية قابلة للطباعة.")}</p></a>
+     <a class="card lbpad linkc" href="#giving"><h3>${TT("Palm of Giving","نخلة العطاء")}</h3><p>${TT("Palms whose harvest goes to families in Ramadan, through a licensed charity. Planned.","نخيل يذهب حصادها إلى الأسر في رمضان عبر جمعية خيرية مرخّصة. مخطط.")}</p></a>
+     <div class="card lbpad"><h3>${TT("Join a class palm","انضم إلى نخلة الصف")}</h3><p class="small">${TT("Your teacher gives you a code.","يعطيك معلمك رمزًا.")}</p><form class="joinf" id="joinF"><input class="inp" id="joinC" maxlength="12" placeholder="LIWA-0000" aria-label="${TT("Class code","رمز الصف")}" autocapitalize="characters"><button class="btn sm">${TT("Join","انضم")}</button></form></div></div></section></div>`;
+};
+/* adoption sheet: tier -> name and farm -> confirm */
+let AD={step:1,tier:"bunch",farm:0,name:"",names:""};
+function adSheet(){const tr=tierOf(AD.tier),fm=FARMS[AD.farm];
+  const steps=`<ol class="adsteps" aria-label="${TT("Steps","الخطوات")}">${[TT("Choose","اختر"),TT("Name","سمِّ"),TT("Confirm","أكّد")].map((x,i)=>`<li class="${i+1<AD.step?"done":""} ${i+1===AD.step?"now":""}">${num(i+1)} · ${x}</li>`).join("")}</ol>`;
+  let body="";
+  if(AD.step===1)body=`<h2>${TT("Choose a tier","اختر الفئة")}</h2><div class="adopts">${LB.tiers.map(x=>`<label class="lbopt ${x.k===AD.tier?"on":""}"><input type="radio" name="adt" value="${x.k}" ${x.k===AD.tier?"checked":""}><span><b>${L(x)}</b><small>${L(x.who)}</small></span><em>${x.price==="farm"?TT("From ","من ")+money(Math.min(...FARMS.map(f=>f.pr))):TT("To be confirmed","يُحدَّد لاحقًا")}</em></label>`).join("")}</div><button class="btn full" data-adnext>${TT("Next","التالي")}</button>`;
+  if(AD.step===2)body=`<h2>${TT("Name your palm","سمِّ نخلتك")}</h2><label class="fl">${TT("Palm name (up to 20 characters)","اسم النخلة (حتى ٢٠ حرفًا)")}<input class="inp" id="adName" maxlength="20" value="${esc(AD.name)}" required></label>
+   ${AD.tier==="family"?`<label class="fl">${TT("Family names for the certificate (up to six, one per line)","أسماء أفراد الأسرة للشهادة (حتى ستة، اسم في كل سطر)")}<textarea class="inp" id="adNames" rows="3">${esc(AD.names)}</textarea></label>`:""}
+   <p class="fl">${TT("Pick a farm","اختر مزرعة")} ${SAMPLE()}</p><div class="adopts">${FARMS.map((x,i)=>`<label class="lbopt ${i===AD.farm?"on":""}"><input type="radio" name="adf" value="${i}" ${i===AD.farm?"checked":""}><span><b>${esc(L(x.n))}</b><small>${esc(L(x.v))} · ${esc(L(x.who))}</small></span>${AD.tier==="bunch"?`<em>${money(x.pr)}</em>`:""}</label>`).join("")}</div>
+   <p class="lberr" id="adErr" role="alert"></p><div class="row2"><button class="btn ghost" data-adback>${TT("Back","رجوع")}</button><button class="btn" data-adnext>${TT("Next","التالي")}</button></div>`;
+  if(AD.step===3)body=`<h2>${TT("Confirm","أكّد")}</h2><div class="adsum"><div><span>${TT("Tier","الفئة")}</span><b>${L(tr)}</b></div><div><span>${TT("Palm name","اسم النخلة")}</span><b>${esc(AD.name)}</b></div><div><span>${TT("Farm","المزرعة")}</span><b>${esc(L(fm.n))} · ${esc(L(fm.v))}</b></div><div><span>${TT("Price","السعر")}</span><b>${tierPrice(tr,fm)}</b></div></div>
+   <p class="pcdemo">${TT("Demo payment: no money is taken.","دفع تجريبي: لا يُخصم أي مبلغ.")}</p><div class="row2"><button class="btn ghost" data-adback>${TT("Back","رجوع")}</button><button class="btn" data-addone>${TT("Confirm adoption","أكّد التبنّي")}</button></div>`;
+  return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="lbpad adsheet">${steps}${body}</div>`}
+function openAdopt(k){AD={step:1,tier:k||"bunch",farm:0,name:"",names:""};modal(adSheet(),"narrow")}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};
+document.addEventListener("click",e=>{
+  const ta=e.target.closest("[data-adoptt]");if(ta){e.preventDefault();openAdopt(ta.dataset.adoptt);return}
+  if(e.target.closest("[data-adnext]")){e.preventDefault();
+    if(AD.step===1){const r=document.querySelector("[name=adt]:checked");if(r)AD.tier=r.value}
+    if(AD.step===2){const n=($("adName").value||"").trim();const rf=document.querySelector("[name=adf]:checked");if(rf)AD.farm=+rf.value;if($("adNames"))AD.names=$("adNames").value;
+      if(!n){$("adErr").textContent=TT("Please name your palm.","يُرجى تسمية نخلتك.");return}if(cleanName(n)){$("adErr").textContent=TT("Please choose a kinder name.","يُرجى اختيار اسم ألطف.");return}AD.name=n}
+    AD.step++;$("dlg").innerHTML=adSheet();return}
+  if(e.target.closest("[data-adback]")){e.preventDefault();if(AD.step===2){AD.name=($("adName").value||"").trim();if($("adNames"))AD.names=$("adNames").value}AD.step--;$("dlg").innerHTML=adSheet();return}
+  if(e.target.closest("[data-addone]")){e.preventDefault();const fm=FARMS[AD.farm];
+    const rec={id:"A"+Date.now().toString(36),farm:fm.id,name:AD.name,mode:"visit",at:Date.now(),tier:AD.tier};rec.pid=pidFor(rec);
+    if(AD.tier==="family")rec.names=AD.names.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,6);
+    if(AD.tier==="class")rec.code="LIWA-"+String(1000+Math.floor(Math.random()*9000));
+    S.adopt.push(rec);if(fm.left>0)fm.left--;save();tallyAdd("adopt");buzz();
+    closeModal(true);JUST=rec.pid;location.hash="#palmid-"+rec.pid;return}
+});
+document.addEventListener("change",e=>{if(e.target.name==="adt"||e.target.name==="adf"){document.querySelectorAll(`[name=${e.target.name}]`).forEach(r=>r.closest(".lbopt").classList.toggle("on",r.checked))}});
+document.addEventListener("submit",e=>{if(e.target.id!=="joinF")return;e.preventDefault();const c=($("joinC").value||"").trim().toUpperCase();
+  if(!/^LIWA-\d{4}$/.test(c)){toast(TT("Codes look like LIWA-1234.","الرمز يشبه LIWA-1234."));return}
+  const rec={id:"J"+Date.now().toString(36),farm:FARMS[0].id,name:TT("Class palm ","نخلة الصف ")+c.slice(5),mode:"visit",at:Date.now(),tier:"class",code:c,joined:true};rec.pid=pidFor(rec);S.adopt.push(rec);save();toast(TT("You joined the class palm (demo).","انضممت إلى نخلة الصف (تجريبي)."));location.hash="#palmid-"+rec.pid});
+let JUST=null;
+/* palm profile */
+function vPalmId(pid){const a=findPalm(pid);
+  if(!a)return `<div class="wrap ph2"><h1>${TT("Palm not found","لم نجد النخلة")}</h1><p>${TT("This palm isn't saved on this device. Try the sample palm.","هذه النخلة غير محفوظة على هذا الجهاز. جرّب النخلة النموذجية.")}</p><a class="btn" href="#palmid-LB-0427">${TT("Open sample palm LB-0427","افتح النخلة النموذجية LB-0427")}</a></div>`;
+  const fm=FARMS.find(x=>x.id===a.farm)||FARMS[0],tr=tierOf(a.tier),k=stageNow(),anim=JUST===pidFor(a);JUST=null;
+  const feed=[[TT("Pollinated by hand","لُقّحت يدويًا"),LB.grow[0]],[TT("First green fruit","أول ثمار خضراء"),LB.grow[1]],[TT("Turning to rutab","بدأت تتحول إلى رطب"),LB.grow[2]],[TT("Ready to harvest","جاهزة للحصاد"),LB.grow[3]]].filter((_,i)=>i<=Math.max(0,k)).reverse();
+  return `<div class="wrap ph2"><p class="kick">${a.sample?TT("Sample palm","نخلة نموذجية"):TT("Your palm","نخلتك")} · ${pidFor(a)}</p><h1>${esc(a.name)}</h1><p>${L(tr)} · ${esc(L(fm.n))} · ${esc(L(fm.v))} · ${TT("farmer ","المزارع ")}${esc(L(fm.who))} ${SAMPLE()}</p></div>
+  <div class="wrap profg"><div class="card lbpad"><img class="stphoto ${anim?"reveal":""}" src="img/hd/stage-${Math.max(0,k)+1}.jpg" alt="${TT("Your palm in Liwa","نخلتك في ليوا")}">${anim?`<div class="burst" aria-hidden="true">${"<i></i>".repeat(6)}</div>`:""}${growTrack(k)}</div>
+   <div class="stack">${anim?`<p class="okmsg" role="status">${TT("Adopted. Welcome to Liwa.","تمّ التبنّي. أهلًا بك في ليوا.")}</p>`:""}
+    <div class="card lbpad cflip ${anim?"in":""}"><h3>${TT("Certificate","الشهادة")}</h3><div class="certthumb">${certSVG(a)}</div><div class="row2">${a.sample?"":`<button class="btn" data-cert="${a.id}">${TT("Download certificate","حمّل الشهادة")}</button>`}<a class="btn ghost" href="#gift">${TT("Gift a palm","أهدِ نخلة")}</a></div></div>
+    <div class="card lbpad"><h3>${TT("Your harvest share","حصتك من الحصاد")}</h3><p>${L(tr.share)}</p>${a.code?`<p class="code">${TT("Class join code: ","رمز الانضمام للصف: ")}<b>${esc(a.code)}</b></p>`:""}${a.names&&a.names.length?`<p class="small">${TT("Family: ","الأسرة: ")}${a.names.map(esc).join(", ")}</p>`:""}</div>
+    <div class="card lbpad"><h3>${TT("Updates from the farm","أخبار من المزرعة")} ${SAMPLE()}</h3><ul class="feed">${feed.map(([m,g])=>`<li><b>${m}</b><span>${TT("around ","حوالي ")}${AR()?g.mar:g.m}</span></li>`).join("")||`<li>${TT("Resting season. The first update comes with pollination.","موسم الراحة. يصل أول خبر مع التلقيح.")}</li>`}</ul></div></div></div>`}
+/* gift a palm */
+function giftCardSVG(g){const W=1200,H=760;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${xe(TT("Gift card for ","بطاقة هدية لـ")+g.to)}"><defs><pattern id="wv2" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#141414"/><path d="M0 12 6 2 12 12z" fill="#D21034"/><path d="M12 12 18 2 24 12z" fill="#FFFFFF"/></pattern></defs><rect width="${W}" height="${H}" rx="28" fill="#FAF6F0"/><rect x="40" y="40" width="${W-80}" height="12" fill="url(#wv2)"/><rect x="40" y="${H-52}" width="${W-80}" height="12" fill="url(#wv2)"/>
+  <text x="120" y="190" font-family="Young Serif,Georgia,serif" font-size="40" fill="#D21034">${xe(OCC_NAMES[g.occ]?OCC_NAMES[g.occ].en:"A gift")} · Liwa Box</text>
+  <text x="120" y="290" font-family="Young Serif,Georgia,serif" font-size="72" fill="#141414">For ${xe(g.to)}</text>
+  <text x="120" y="360" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="30" fill="#5E5A55">A date palm in Liwa named “${xe(g.name)}”</text>
+  ${wrapTxt(g.msg,40).map((l,i)=>`<text x="120" y="${440+i*42}" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="30" fill="#141414">${xe(l)}</text>`).join("")}
+  ${g.from?`<text x="120" y="${H-110}" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="28" fill="#5E5A55">From ${xe(g.from)}</text>`:""}</svg>`}
+function wrapTxt(s,n){const w=String(s||"").split(/\s+/),o=[];let l="";for(const x of w){if((l+" "+x).trim().length>n){o.push(l.trim());l=x}else l+=" "+x}if(l.trim())o.push(l.trim());return o.slice(0,4)}
+const OCC_NAMES={eid:{en:"Eid Mubarak",ar:"عيد مبارك"},bday:{en:"Happy birthday",ar:"عيد ميلاد سعيد"},nday:{en:"Happy National Day",ar:"عيد اتحاد سعيد"},other:{en:"A gift",ar:"هدية"}};
+let GIFT=null;
+function vGift(){const q=new URLSearchParams(location.search).get("gift");let recv=null;if(q){try{recv=JSON.parse(decodeURIComponent(escape(atob(q))))}catch(e){}}
+  if(recv)return `<div class="wrap ph2"><p class="kick">${TT("You received a palm","وصلتك نخلة")}</p><h1>${TT("A gift from Liwa","هدية من ليوا")}</h1></div><div class="wrap giftw"><div class="card lbpad">${giftCardSVG(recv)}</div><a class="btn" href="#palm">${TT("See how Adopt a Palm works","تعرّف على تبنّي النخلة")}</a></div>`;
+  return `<div class="wrap ph2"><p class="kick">${TT("Gift a palm","أهدِ نخلة")}</p><h1>${TT("Give a palm in Liwa","أهدِ نخلة في ليوا")}</h1><p>${TT("They get a gift card to print or share, and a palm to follow all year.","يحصلون على بطاقة هدية للطباعة أو المشاركة، ونخلة يتابعونها طوال العام.")}</p></div>
+  <div class="wrap giftw">${GIFT?`<div class="card lbpad">${giftCardSVG(GIFT)}<div class="row2"><button class="btn" data-giftpng>${TT("Download gift card","حمّل بطاقة الهدية")}</button><button class="btn ghost" data-giftshare>${TT("Share link","شارك الرابط")}</button></div></div>`:`<form class="card lbpad gform" id="giftF">
+   <label class="fl">${TT("Their name","اسمه أو اسمها")}<input class="inp" name="to" maxlength="30" required></label>
+   <label class="fl">${TT("Occasion","المناسبة")}<select class="inp" name="occ">${Object.entries(OCC_NAMES).map(([k,v])=>`<option value="${k}">${L(v)}</option>`).join("")}</select></label>
+   <label class="fl">${TT("Palm name (up to 20 characters)","اسم النخلة (حتى ٢٠ حرفًا)")}<input class="inp" name="name" maxlength="20" required></label>
+   <label class="fl">${TT("Short message (up to 120 characters)","رسالة قصيرة (حتى ١٢٠ حرفًا)")}<textarea class="inp" name="msg" maxlength="120" rows="3"></textarea></label>
+   <label class="fl">${TT("From","من")}<input class="inp" name="from" maxlength="30" value="${esc((S.addr&&S.addr.name)||"")}"></label>
+   <p class="pcdemo">${TT("A date bunch on Al Wadi Farm. Demo payment: no money is taken.","عذق تمر في مزرعة الوادي. دفع تجريبي: لا يُخصم أي مبلغ.")}</p><p class="lberr" id="gErr" role="alert"></p><button class="btn full">${TT("Create gift card","أنشئ بطاقة الهدية")}</button></form>`}</div>`}
+document.addEventListener("submit",e=>{if(e.target.id!=="giftF")return;e.preventDefault();const u=Object.fromEntries(new FormData(e.target));
+  if(!u.to.trim()||!u.name.trim()){$("gErr").textContent=TT("Please add their name and a palm name.","يُرجى إضافة الاسم واسم النخلة.");return}if(cleanName(u.name)||cleanName(u.msg||"")){$("gErr").textContent=TT("Please choose kinder words.","يُرجى اختيار كلمات ألطف.");return}
+  GIFT={to:u.to.trim(),occ:u.occ,name:u.name.trim(),msg:(u.msg||"").trim(),from:(u.from||"").trim()};
+  const rec={id:"G"+Date.now().toString(36),farm:FARMS[0].id,name:GIFT.name,mode:"visit",at:Date.now(),tier:"bunch",gift:GIFT};rec.pid=pidFor(rec);S.adopt.push(rec);save();buzz();
+  route()});
+document.addEventListener("click",async e=>{
+  if(e.target.closest("[data-giftpng]")){e.preventDefault();try{const svg=giftCardSVG(GIFT).replace('width="100%"','width="1200" height="760"');const b=await svgToPng(svg,1200,760);await saveFile("Liwa-gift-card.png",b)}catch(x){toast(t("ai_err"))}return}
+  if(e.target.closest("[data-giftshare]")){e.preventDefault();const enc=btoa(unescape(encodeURIComponent(JSON.stringify(GIFT))));const url=location.origin+location.pathname+"?gift="+encodeURIComponent(enc)+"#/palm/gift";
+    try{if(navigator.share){await navigator.share({title:"Liwa Box",text:TT("A palm in Liwa for you","نخلة في ليوا لك"),url});return}}catch(x){return}
+    try{await navigator.clipboard.writeText(url);toast(TT("Link copied","تم نسخ الرابط"))}catch(x){prompt(TT("Copy this link","انسخ هذا الرابط"),url)}}
+});
+addEventListener("hashchange",()=>{if(curRoute().base!=="gift")GIFT=null});
+/* ================= v2 stages 4-6: date points, heritage cards, Karam, Palm of Giving, Liwa Box Year ================= */
+LB.pts={perAED:1,adopterPerAED:1.5,
+ rewards:[{k:"pack",cost:500,en:"An extra pack of dates in your next box",ar:"علبة تمر إضافية في صندوقك القادم"},{k:"off50",cost:1500,en:"AED 50 off an adoption",ar:"خصم ٥٠ درهمًا على التبنّي"},{k:"free",cost:3000,en:"Adopt a date bunch free",ar:"تبنَّ عذق تمر مجانًا"}],
+ levels:[[0,"Seed","بذرة"],[500,"Shoot","فسيلة"],[1500,"Young Palm","نخلة صغيرة"],[3000,"Palm","نخلة"],[6000,"Grove","بستان"]]};
+/* Hijri dates follow the moon: approximate, update each year here. */
+LB.occasions=[
+ {k:"festival",en:"Liwa International Festival",ar:"مهرجان ليوا الدولي",from:"2026-12-11",to:"2027-01-02",approx:false,what:{en:"Meet the families at their stalls, scan the QR code and adopt a palm on the spot.",ar:"قابل العائلات في أكشاكها، امسح رمز QR وتبنَّ نخلة في الحال."},href:"#palm",cta:{en:"Adopt a palm",ar:"تبنَّ نخلة"},ic:"tent"},
+ {k:"haq",en:"Haq Al Laila",ar:"حق الليلة",from:"2027-01-20",to:"2027-01-26",approx:true,what:{en:"Mid-Sha'ban night when children go door to door for sweets: a treat bag and a kids' palm card.",ar:"ليلة منتصف شعبان يطوف فيها الأطفال لجمع الحلوى: كيس حلوى وبطاقة نخلة للأطفال."},href:"#heritage",cta:{en:"Open the album",ar:"افتح الألبوم"},ic:"bag"},
+ {k:"ramadan",en:"Ramadan",ar:"رمضان",from:"2027-02-08",to:"2027-03-09",approx:true,what:{en:"The month of fasting: an Iftar box (planned) and the Palm of Giving.",ar:"شهر الصيام: صندوق إفطار (مخطط) ونخلة العطاء."},href:"#giving",cta:{en:"Palm of Giving",ar:"نخلة العطاء"},ic:"moon"},
+ {k:"fitr",en:"Eid Al Fitr",ar:"عيد الفطر",from:"2027-03-10",to:"2027-03-16",approx:true,what:{en:"Give a palm or a box as Eidiya.",ar:"أهدِ نخلة أو صندوقًا عيديةً."},href:"#gift",cta:{en:"Gift a palm",ar:"أهدِ نخلة"},ic:"gift"},
+ {k:"children",en:"Emirati Children's Day",ar:"يوم الطفل الإماراتي",from:"2027-03-15",to:"2027-03-21",approx:false,what:{en:"A class palm for a school class to follow together.",ar:"نخلة صف يتابعها الطلاب معًا."},href:"#palm",cta:{en:"Class palm",ar:"نخلة الصف"},ic:"school"},
+ {k:"adha",en:"Eid Al Adha",ar:"عيد الأضحى",from:"2027-05-16",to:"2027-05-22",approx:true,what:{en:"Give a palm or a box to family and friends.",ar:"أهدِ نخلة أو صندوقًا للأهل والأصدقاء."},href:"#gift",cta:{en:"Gift a palm",ar:"أهدِ نخلة"},ic:"gift"},
+ {k:"datefest",en:"Liwa Date Festival",ar:"مهرجان ليوا للرطب",from:"2027-07-12",to:"2027-07-25",approx:true,what:{en:"Harvest Day: visit your palm, pick your bunch and take home your harvest share.",ar:"يوم الحصاد: زر نخلتك واقطف عذقك وخذ حصتك من الحصاد."},href:"#palm",cta:{en:"My palm",ar:"نخلتي"},ic:"palm"},
+ {k:"women",en:"Emirati Women's Day",ar:"يوم المرأة الإماراتية",from:"2027-08-28",to:"2027-09-03",approx:false,what:{en:"A spotlight on the women producers of Liwa.",ar:"تسليط الضوء على منتجات ليوا من النساء."},href:"#producers",cta:{en:"Meet the producers",ar:"تعرّف على المنتجين"},ic:"star"},
+ {k:"etihad",en:"Eid Al Etihad (National Day)",ar:"عيد الاتحاد",from:"2027-12-02",to:"2027-12-08",approx:false,what:{en:"A Union Box of dates from several producers, and the greening card.",ar:"صندوق الاتحاد من تمور عدة منتجين، وبطاقة الخضرة."},href:"#shop",cta:{en:"Shop dates",ar:"تسوّق التمور"},ic:"flag"}];
+LB.giving={partner:"",url:""}; // filled only with a licensed UAE charity's permission
+const dOf=s=>new Date(s+"T00:00:00");
+function occNow(d=new Date()){return LB.occasions.find(o=>d>=dOf(o.from)&&d<=new Date(dOf(o.to).getTime()+864e5))}
+function occNext(d=new Date()){return occNow(d)||LB.occasions.filter(o=>dOf(o.from)>d).sort((a,b)=>dOf(a.from)-dOf(b.from))[0]||LB.occasions[0]}
+function occIcon(k){const P={tent:'<path d="M6 40 24 10l18 30zM24 10v30M18 40l6-12 6 12"/>',bag:'<path d="M12 18h24l-3 22H15zM18 18a6 6 0 0 1 12 0"/>',moon:'<path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z"/>',gift:'<path d="M8 18h32v8H8zM11 26h26v14H11zM24 18v22M24 18c-4-8-12-6-9-1 2 2 9 1 9 1zm0 0c4-8 12-6 9-1-2 2-9 1-9 1z"/>',school:'<path d="M6 18 24 9l18 9-18 9zM14 22v10c6 5 14 5 20 0V22"/>',palm:'<path d="M24 42V20M24 20c-4-6-11-7-16-4 6 1 11 2 16 4zm0 0c4-6 11-7 16-4-6 1-11 2-16 4zm0 0c-2-6 0-11 5-14-2 5-3 9-5 14z"/>',star:'<path d="M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>',flag:'<path d="M10 8v32"/><path d="M14 10h8v24h-8z" fill="#D21034" stroke="none"/><path d="M22 10h18v8H22z" fill="#00732F" stroke="none"/><path d="M22 18h18v8H22z" fill="#FFFFFF" stroke="none"/><path d="M22 26h18v8H22z" fill="#141414" stroke="none"/><path d="M14 10h26v24H14z"/>'};return `<svg class="occi" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.star}</g></svg>`}
+function occDate(o){const f=dOf(o.from),t2=dOf(o.to),fm=x=>x.toLocaleDateString(AR()?"ar-AE":"en-GB",{day:"numeric",month:"short"});return (f.getTime()===t2.getTime()?fm(f):fm(f)+" – "+fm(t2))+(o.approx?TT(" (approx.)"," (تقريبًا)"):"")}
+function occasionCard(){const o=occNext(),now=occNow()===o;return `<section class="sec tight"><div class="wrap"><a class="card occ ${o.k==="etihad"?"etihad":""}" href="${o.href}">${occIcon(o.ic)}<div><span class="kick">${now?TT("Happening now","يحدث الآن"):TT("Next on the Liwa Box Year","التالي في سنة صندوق ليوا")}</span><h3>${L(o)}</h3><p>${L(o.what)}</p><span class="small">${occDate(o)}</span></div>${ico.chev}</a></div></section>`}
+function yearCalendar(){const nx=occNext();return `<div class="wrap"><ol class="cal">${LB.occasions.map(o=>`<li class="card ${o===nx?"next":""} ${o.k==="etihad"?"etihad":""}">${occIcon(o.ic)}<div><span class="cdate">${occDate(o)}</span><h3>${L(o)}</h3><p>${L(o.what)}</p><a class="tlink" href="${o.href}">${L(o.cta)}${ico.chev}</a></div>${o===nx?`<em class="nxt">${occNow()===o?TT("Now","الآن"):TT("Next","التالي")}</em>`:""}</li>`).join("")}</ol><p class="note">${TT("Hijri dates follow the moon, so they are approximate.","تتبع التواريخ الهجرية القمر، لذا فهي تقريبية.")}</p></div>`}
+/* ---- date points ---- */
+S.pts=S.pts||{bal:0,hist:[],red:[]};
+const ptsBal=()=>Math.max(0,Math.round(S.pts.bal||0));
+const ptsLevel=b=>{let L0=LB.pts.levels[0];LB.pts.levels.forEach(l=>{if(b>=l[0])L0=l});return L0};
+function ptsEarn(n,why){n=Math.round(n);if(!n)return;S.pts.bal=Math.max(0,(S.pts.bal||0)+n);S.pts.hist.unshift({at:Date.now(),why,n});S.pts.hist=S.pts.hist.slice(0,60);save();ptsChip(n)}
+function ptsChip(n){const c=document.createElement("div");c.className="ptschip";c.textContent=(n>0?"+":"")+num(n)+TT(" date points"," نقطة تمر");document.body.appendChild(c);setTimeout(()=>c.remove(),1400)}
+const _co=createOrder;createOrder=function(u,pay,ref){const r=_co.apply(this,arguments);const o=S.orders[S.orders.length-1];
+  if(o){if(u&&u.karam==="on"){o.karam={to:u.kto||"",note:(u.knote||"").slice(0,120)};save()}
+   const ad=(S.adopt||[]).some(a=>!a.sample),rate=ad?LB.pts.adopterPerAED:LB.pts.perAED;ptsEarn(o.total*rate,TT("Box order ","طلب صندوق ")+o.id+(ad?TT(" (adopter bonus)"," (مكافأة المتبنّي)"):""))}
+  return r};
+function vPoints(){const b=ptsBal(),lv=ptsLevel(b),nx=LB.pts.rewards.find(r=>r.cost>b),prev=[...LB.pts.rewards].reverse().find(r=>r.cost<=b),from=prev?prev.cost:0,pct=nx?Math.round((b-from)/(nx.cost-from)*100):100,li=LB.pts.levels.indexOf(lv);
+  return `<div class="wrap ph2"><p class="kick">${TT("Demo points","نقاط تجريبية")}</p><h1>${TT("Date points","نقاط التمر")}</h1><p>${TT("Every box order earns points: 1 per AED, or 1.5 per AED once you have adopted a palm. Use them for extras in your next box or toward adopting a palm. Stored on this device only.","كل طلب صندوق يمنحك نقاطًا: نقطة لكل درهم، أو ١٫٥ بعد تبنّي نخلة. استخدمها لإضافات في صندوقك القادم أو للتبنّي. محفوظة على هذا الجهاز فقط.")}</p></div>
+  <div class="wrap ptsw"><div class="card lbpad ptop"><div class="lvl" style="--s:${.8+li*.1}">${ico.leaf}</div><div><span class="small">${TT("Balance","الرصيد")}</span><b class="roll" data-to="${b}">0</b><span class="lvn">${AR()?lv[2]:lv[1]}</span></div></div>
+   <div class="card lbpad"><div class="prog"><i style="transform:scaleX(${pct/100})"></i></div><p class="small">${nx?TT(`${num(nx.cost-b)} points to: `,`${num(nx.cost-b)} نقطة حتى: `)+L(nx):TT("Every reward is unlocked.","كل المكافآت متاحة.")}</p></div>
+   <div class="card lbpad"><h2>${TT("Rewards","المكافآت")}</h2><ul class="rew">${LB.pts.rewards.map(r=>`<li><div><b>${L(r)}</b><span>${num(r.cost)} ${TT("points","نقطة")}</span></div><button class="btn sm ${b>=r.cost?"":"ghost"}" data-redeem="${r.k}" ${b>=r.cost?"":"disabled"}>${TT("Redeem","استبدل")}</button></li>`).join("")}</ul></div>
+   <div class="card lbpad"><h2>${TT("Levels","المستويات")}</h2><p class="small">${LB.pts.levels.map(l=>`${AR()?l[2]:l[1]} ${num(l[0])}`).join(" · ")}</p></div>
+   <div class="card lbpad"><h2>${TT("History","السجل")}</h2>${S.pts.hist.length?`<ul class="hist">${S.pts.hist.map(h=>`<li><span>${new Date(h.at).toLocaleDateString(AR()?"ar-AE":"en-GB",{day:"numeric",month:"short"})}</span><b>${esc(h.why)}</b><em class="${h.n<0?"neg":""}">${h.n>0?"+":""}${num(h.n)}</em></li>`).join("")}</ul>`:`<p class="small">${TT("No points yet. Order a box to start.","لا نقاط بعد. اطلب صندوقًا للبدء.")}</p>`}</div></div>`}
+function rollNums(){document.querySelectorAll(".roll[data-to]").forEach(el=>{const to=+el.dataset.to;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=num(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(to*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-redeem]");if(r){e.preventDefault();const rw=LB.pts.rewards.find(x=>x.k===r.dataset.redeem);if(!rw||ptsBal()<rw.cost)return;
+  modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="lbpad"><h2>${TT("Redeem this reward?","استبدال هذه المكافأة؟")}</h2><p style="margin:10px 0">${L(rw)} · ${num(rw.cost)} ${TT("points","نقطة")}</p><div class="row2"><button class="btn ghost" data-act="close">${TT("Cancel","إلغاء")}</button><button class="btn" data-redeemok="${rw.k}">${TT("Redeem","استبدل")}</button></div></div>`,"narrow");return}
+  const ok=e.target.closest("[data-redeemok]");if(ok){e.preventDefault();const rw=LB.pts.rewards.find(x=>x.k===ok.dataset.redeemok);if(rw&&ptsBal()>=rw.cost){S.pts.red.push({k:rw.k,at:Date.now()});buzz();closeModal(true);ptsEarn(-rw.cost,TT("Redeemed: ","استبدال: ")+L(rw));toast(TT("Reward saved for your next box (demo).","حُفظت المكافأة لصندوقك القادم (تجريبي)."));route()}}});
+/* ---- Story of the Palm heritage cards (every fact marked CHECK for an Emirati adviser) ---- */
+LB.heritage=[
+ {ic:"date",en:{t:"Khalas",b:"Khalas is one of the most prized date varieties in the Gulf. The fruit is soft and golden-brown with a caramel sweetness, and it is often the date offered first to guests. Many farms in Liwa grow it, and families take pride in comparing the Khalas from their own palms."},ar:{t:"الخلاص",b:"الخلاص من أثمن أصناف التمر في الخليج. ثمرته طرية ذهبية بحلاوة تشبه الكراميل، وغالبًا ما يُقدَّم أولًا للضيوف. تزرعه مزارع كثيرة في ليوا، وتفخر العائلات بتمر نخيلها."},w:["خلاص","khalās","the name of the variety"]},
+ {ic:"date",en:{t:"Lulu dates",b:"Lulu dates are small, round and smooth, which is how they got their name: lulu means pearl. They are light and sweet, easy to eat in one bite, and popular in gift boxes. Like every variety, their taste depends on the farm, the water and the season."},ar:{t:"تمر اللولو",b:"تمر اللولو صغير ومستدير وأملس، ومن هنا جاء اسمه: اللولو يعني اللؤلؤ. حلو وخفيف يؤكل بلقمة واحدة، ويُحب في صناديق الهدايا."},w:["لولو","lūlū","pearl"]},
+ {ic:"date",en:{t:"Fard dates",b:"Fard dates are dark, firm and less sweet than many other varieties. Because they keep well, families have long stored them for the months between harvests and for long journeys. Today they are a favourite with Arabic coffee and in everyday cooking."},ar:{t:"تمر الفرض",b:"تمر الفرض داكن ومتماسك وأقل حلاوة من أصناف كثيرة. ولأنه يُحفظ طويلًا، خزّنته العائلات للأشهر بين المواسم وللأسفار. وهو اليوم مفضل مع القهوة العربية."},w:["فرض","farḍ","the name of the variety"]},
+ {ic:"date",en:{t:"Khenaizi dates",b:"Khenaizi dates are reddish when fresh and turn a deep brown as they ripen. They are rich and soft, and one of the familiar varieties at Emirati date markets. Farmers watch the colour change closely to know when a bunch is ready."},ar:{t:"تمر الخنيزي",b:"الخنيزي أحمر عندما يكون طازجًا ويتحول إلى بني داكن عند النضج. غني وطري ومن الأصناف المألوفة في أسواق التمر الإماراتية."},w:["خنيزي","khunayzī","the name of the variety"]},
+ {ic:"date",en:{t:"Rutab and tamr",b:"A date changes as it ripens. First it is firm and bright (khalal), then it softens into rutab, fresh and juicy, and finally it dries into tamr, the date most people know. Rutab season in summer is short, which is why the Liwa Date Festival is held then."},ar:{t:"الرطب والتمر",b:"تتغير التمرة وهي تنضج: تكون أولًا صلبة لامعة (خلال)، ثم تلين فتصبح رطبًا طازجًا، وأخيرًا تجف فتصبح تمرًا. موسم الرطب قصير في الصيف."},w:["رطب","ruṭab","fresh, soft dates"]},
+ {ic:"palm",en:{t:"Pollination by hand",b:"Date palms are either male or female, and only female palms bear fruit. In spring, farmers climb the female palms and place strands of male flowers among the female flowers by hand. It is careful, skilled work, and it decides how good the harvest will be."},ar:{t:"التلقيح باليد",b:"النخيل ذكور وإناث، والإناث وحدها تثمر. في الربيع يصعد المزارعون النخيل الإناث ويضعون شماريخ الطلع الذكري بين الأزهار يدويًا. عمل دقيق يحدد جودة الحصاد."},w:["تنبيت","tanbīt","pollinating the palm"]},
+ {ic:"house",en:{t:"Houses from fronds",b:"Before modern buildings, many summer homes were made from palm fronds. Walls of woven fronds let the breeze through and kept out the sun, so the house stayed cooler in the heat. These homes can still be seen at heritage villages."},ar:{t:"بيوت من السعف",b:"قبل المباني الحديثة، بُنيت بيوت صيفية كثيرة من سعف النخيل. جدران السعف تسمح بمرور النسيم وتحجب الشمس فيبقى البيت أبرد. ما زالت تُرى في القرى التراثية."},w:["عريش","ʿarīsh","a house made of palm fronds"]},
+ {ic:"basket",en:{t:"Weaving palm leaves",b:"Young palm leaves are dried, sometimes dyed, and woven into long strips that are sewn into baskets, mats, fans and food covers. The craft is passed from older women to younger ones, and many families still keep woven pieces at home."},ar:{t:"سفّ الخوص",b:"تُجفف أوراق النخيل الصغيرة وقد تُصبغ، ثم تُضفر شرائط طويلة تُخاط سلالًا وحُصرًا ومراوح وأغطية طعام. حرفة تنتقل من الكبيرات إلى الصغيرات."},w:["خوص","khūṣ","palm leaves used for weaving"]},
+ {ic:"rope",en:{t:"Rope from palm fibre",b:"The rough fibre around the palm trunk can be twisted into strong rope. People used it to climb palms, to draw water from wells and to tie loads. Nothing from the palm was wasted: trunk, fronds, leaves, fibre and fruit all had a use."},ar:{t:"حبال من الليف",b:"يُفتل ليف النخلة الخشن حبالًا قوية، استُخدمت لصعود النخيل وسحب الماء من الآبار وربط الأحمال. لم يُهدر شيء من النخلة."},w:["ليف","līf","palm fibre"]},
+ {ic:"cup",en:{t:"Dates and coffee, a welcome",b:"In Emirati homes, a guest is welcomed with Arabic coffee and dates. Serving them is a sign of karam: generosity and hospitality. The host pours a small amount and keeps refilling until the guest gently shakes the cup."},ar:{t:"التمر والقهوة ترحيبًا",b:"في البيوت الإماراتية يُستقبل الضيف بالقهوة العربية والتمر، علامةً على الكرم والضيافة. يصب المضيف قليلًا ويعيد حتى يهز الضيف الفنجان."},w:["كرم","karam","generosity and hospitality"]},
+ {ic:"palm",en:{t:"The greening of Liwa",b:"Over the past decades, farms and planted forests have spread across Al Dhafra, inspired by the vision of the late Sheikh Zayed to turn desert into green land. Date palms are at the heart of this story, and Liwa's oasis farms are part of it."},ar:{t:"اخضرار ليوا",b:"خلال العقود الماضية انتشرت المزارع والغابات المزروعة في الظفرة، استلهامًا من رؤية المغفور له الشيخ زايد لتحويل الصحراء إلى أرض خضراء. والنخلة في قلب هذه القصة."},w:["واحة","wāḥa","oasis"]},
+ {ic:"tent",en:{t:"The Liwa Date Festival",b:"Each summer, Liwa holds a festival for its dates. Farmers bring their best bunches to competitions, judges look at size, colour and quality, and families visit the heritage market. It is a celebration of the palm and the people who care for it."},ar:{t:"مهرجان ليوا للرطب",b:"تقيم ليوا كل صيف مهرجانًا لرطبها. يقدّم المزارعون أفضل عذوقهم للمسابقات، ويحكم المحكّمون بالحجم واللون والجودة، وتزور العائلات السوق التراثي."},w:["مزاينة","mazāyna","a competition for the finest"]}];
+function heritageCount(){return Math.min(12,1+(S.orders||[]).length+(S.adopt||[]).filter(a=>!a.sample).length+((S.cardSeen||[]).length))}
+function hIllu(ic){const P={date:'<ellipse cx="24" cy="26" rx="9" ry="14"/><path d="M24 12c0-4 3-6 6-6"/>',palm:'<path d="M24 42V20M24 20c-4-6-11-7-16-4 6 1 11 2 16 4zm0 0c4-6 11-7 16-4-6 1-11 2-16 4z"/>',house:'<path d="M8 22 24 10l16 12v18H8zM8 28h32M8 34h32M16 22v18M24 22v18M32 22v18"/>',basket:'<path d="M8 20h32l-4 20H12zM12 26h24M14 32h20M16 20c0-8 16-8 16 0"/>',rope:'<path d="M10 40c8-8 4-16 12-20s4-12 12-14M14 40c8-8 4-16 12-20s4-12 12-14"/>',cup:'<path d="M12 18h16v10a8 8 0 0 1-16 0zM28 20h4a4 4 0 0 1 0 8h-4M34 34c3-2 6 0 6 3s-3 5-6 3"/><ellipse cx="36" cy="37" rx="2" ry="3"/>',tent:'<path d="M6 40 24 10l18 30zM24 10v30"/>'};return `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${P[ic]||P.date}</g></svg>`}
+function heritageAlbum(){const n=heritageCount(),newN=n>(S.cardsShown||0)?n:0;const html=`<section class="sec tight"><div class="wrap"><div class="lbsh"><h2>${TT("Story of the Palm","حكاية النخلة")}</h2><span class="small">${num(n)} / 12 ${TT("cards","بطاقة")}</span></div><p class="small">${TT("One printed card comes in every box. Collect them here too: a card unlocks with each box order or adoption.","تأتي بطاقة مطبوعة في كل صندوق. اجمعها هنا أيضًا: تُفتح بطاقة مع كل طلب صندوق أو تبنٍّ.")}</p>
+  <ol class="album">${LB.heritage.map((h,i)=>i<n?`<li><a class="lbcard ${newN&&i===n-1&&(S.cardsShown||0)>0?"unlock":""}" href="#heritage-${i+1}">${hIllu(h.ic)}<b>${AR()?h.ar.t:h.en.t}</b></a></li>`:`<li><span class="lbcard locked" aria-label="${TT("Locked card","بطاقة مقفلة")}">${num(i+1)}</span></li>`).join("")}</ol></div></section>`;S.cardsShown=n;save();return html}
+function vHeritage(id){const i=Math.max(1,Math.min(12,id||1))-1,h=LB.heritage[i];if(i>=heritageCount())return `<div class="wrap ph2"><h1>${TT("Locked card","بطاقة مقفلة")}</h1><p>${TT("Order a box or adopt a palm to unlock more cards.","اطلب صندوقًا أو تبنَّ نخلة لفتح المزيد.")}</p><a class="btn" href="#year">${TT("Back to the album","العودة إلى الألبوم")}</a></div>`;
+  return `<div class="wrap ph2"><p class="kick">${TT("Story of the Palm","حكاية النخلة")} · ${num(i+1)}/12</p></div><div class="wrap hwrap"><article class="card lbpad hfull">${hIllu(h.ic)}<h1>${AR()?h.ar.t:h.en.t}</h1><p class="hsub" lang="${AR()?"en":"ar"}" dir="${AR()?"ltr":"rtl"}">${AR()?h.en.t:h.ar.t}</p><p>${AR()?h.ar.b:h.en.b}</p><div class="hword"><b lang="ar" dir="rtl">${h.w[0]}</b><span>${h.w[1]}</span><span>${TT("Meaning: ","المعنى: ")}${h.w[2]}</span></div><p class="note">${TT("Source: draft text, to be checked by an Emirati heritage adviser.","المصدر: نص مبدئي يراجعه مستشار تراث إماراتي.")}</p></article>
+   <div class="row2">${i>0?`<a class="btn ghost" href="#heritage-${i}">${TT("Previous","السابق")}</a>`:""}${i<heritageCount()-1?`<a class="btn" href="#heritage-${i+2}">${TT("Next card","البطاقة التالية")}</a>`:`<a class="btn" href="#year">${TT("Album","الألبوم")}</a>`}</div></div>`}
+/* ---- Palm of Giving (planned; collects no money) ---- */
+function vGiving(){const ready=!!LB.giving.url;
+  return `<div class="wrap ph2"><p class="kick">${TT("Planned","مخطط")}</p><h1>${TT("Palm of Giving","نخلة العطاء")}</h1><p>${TT("Some palms are marked Palm of Giving: the farmer donates their harvest as produce to a licensed charity, for families during Ramadan.","بعض النخيل يحمل اسم نخلة العطاء: يتبرع المزارع بحصادها لجمعية خيرية مرخّصة لصالح الأسر في رمضان.")}</p></div>
+  <div class="wrap giftw"><div class="card lbpad"><h3>${TT("Palms of Giving","نخيل العطاء")} ${SAMPLE()}</h3><ul class="feed"><li><b>Al Sidra Farm · Fard</b><span>${TT("Palm of Giving","نخلة العطاء")}</span></li><li><b>Nakhlat Al Khair · Lulu</b><span>${TT("Palm of Giving","نخلة العطاء")}</span></li></ul></div>
+   <div class="card lbpad"><h3>${TT("Iftar box","صندوق الإفطار")}</h3><p>${TT("Planned: awaiting a licensed partner.","مخطط: بانتظار شريك مرخّص.")}</p><button class="btn full" disabled>${TT("Not available yet","غير متاح بعد")}</button></div>
+   <div class="card lbpad"><h3>${TT("Give through our partner","تبرّع عبر شريكنا")}</h3><p>${ready?esc(LB.giving.partner):TT("A licensed UAE charity partner, to be confirmed.","شريك خيري إماراتي مرخّص، يُحدَّد لاحقًا.")}</p>${ready?`<a class="btn full" href="${esc(LB.giving.url)}" target="_blank" rel="noopener">${TT("Give on the partner's website","تبرّع على موقع الشريك")}</a>`:`<button class="btn full" disabled>${TT("Give (coming soon)","تبرّع (قريبًا)")}</button>`}
+    <p class="note">${TT("Donations go only through a licensed UAE charity. Liwa Box does not collect funds, as required by Federal Law No. 3 of 2021.","تذهب التبرعات فقط عبر جمعية خيرية إماراتية مرخّصة. لا يجمع صندوق ليوا أي أموال، وفقًا للقانون الاتحادي رقم ٣ لسنة ٢٠٢١.")}</p></div></div>`}
+/* ---- Karam: Share a pack at checkout ---- */
+const _vc=vCheckout;vCheckout=function(){let h=_vc();if(!h)return h;const blk=`<fieldset class="box karam"><legend><b>${TT("Karam: share a pack","الكرم: شارك علبة")}</b></legend><p class="small">${TT("Karam means generosity and hospitality. Add a small extra pack of dates to give to a neighbour, your building guard or a friend. A small way to mark 2026, the UAE's Year of Family.","الكرم يعني السخاء والضيافة. أضف علبة تمر صغيرة لتهديها لجار أو لحارس البناية أو لصديق. لفتة صغيرة في ٢٠٢٦، عام الأسرة في الإمارات.")}</p>
+   <label class="lbchk"><input type="checkbox" name="karam" id="karamC"> ${TT("Add a share pack (price to be confirmed; free in this demo)","أضف علبة مشاركة (السعر يُحدَّد لاحقًا؛ مجانًا في هذا العرض)")}</label>
+   <div class="kfields" hidden><label class="fl">${TT("For","لـ")}<select class="inp" name="kto"><option value="neighbour">${TT("A neighbour","جار")}</option><option value="guard">${TT("Our building guard","حارس البناية")}</option><option value="friend">${TT("A friend","صديق")}</option><option value="other">${TT("Someone else","شخص آخر")}</option></select></label>
+   <label class="fl">${TT("Note printed on a small card (up to 120 characters)","رسالة تُطبع على بطاقة صغيرة (حتى ١٢٠ حرفًا)")}<input class="inp" name="knote" maxlength="120"></label></div></fieldset>`;
+  return h.replace('<div class="box pick"',blk+'<div class="box pick"')};
+document.addEventListener("change",e=>{if(e.target.id==="karamC"){const k=document.querySelector(".kfields");if(k)k.hidden=!e.target.checked}});
+const _rH=route;route=function(){_rH.apply(this,arguments);try{rollNums();pageTitle();footLang()}catch(e){}};
+function vYear(){
+  return `<div class="wrap ph2"><h1>${TT("The Liwa Box Year","سنة صندوق ليوا")}</h1><p>${TT("A reason to come back to Liwa every season.","سبب للعودة إلى ليوا في كل موسم.")}</p></div>
+  ${yearCalendar()}
+  ${heritageAlbum()}
+  <section class="sec tight"><div class="wrap"><div class="grid2">${meRow("#visit",ico.pin.replace('width="12" height="12"','width="22" height="22"'),TT("Visit the Liwa festival","زيارة مهرجان ليوا"),TT("Directions in Google Maps","الاتجاهات في خرائط Google"))}${meRow("#story",ico.leaf,TT("History of the festival","تاريخ المهرجان"),TT("From the Bani Yas oasis to today","من واحة بني ياس إلى اليوم"))}</div></div></section>`;
+}
+/* Home: a short strip pointing to the new features (Adopt a Palm leads) */
+function newStrip(){const c=(href,k,h,p)=>`<a class="card nsc" href="${href}"><span class="kick">${k}</span><h3>${h}</h3><p>${p}</p></a>`;
+  return `<section class="sec tight"><div class="wrap"><div class="nstrip">${c("#palm",TT("Adopt a Palm","تبنَّ نخلة"),TT("Adopt, gift or share a palm","تبنَّ أو أهدِ أو شارك نخلة"),TT("For one person, a family, a school class or a company grove.","لشخص أو أسرة أو صف مدرسي أو بستان شركة."))}${c("#year",TT("The Liwa Box Year","سنة صندوق ليوا"),TT("A reason to come back","سبب للعودة"),TT("Festival, Eids, Ramadan, Harvest Day and more.","المهرجان والأعياد ورمضان ويوم الحصاد وغيرها."))}${c("#heritage",TT("Story of the Palm","حكاية النخلة"),TT("Collect the cards","اجمع البطاقات"),TT("One in every box: dates, palm crafts and an Arabic word.","واحدة في كل صندوق: التمور وحرف النخيل وكلمة عربية."))}${c("#points",TT("Date points","نقاط التمر"),TT("Every order earns","كل طلب يكسبك نقاطًا"),TT("Use them for extras or toward a palm.","استخدمها لإضافات أو للتبنّي."))}</div></div></section>`}
+const _vHomeOld=vHome;vHome=function(){const h=_vHomeOld();const i=h.indexOf("</section>");return i<0?h:h.slice(0,i+10)+occasionCard()+newStrip()+h.slice(i+10)};
+(function footLinks(){const f=document.querySelector("footer");if(!f)return;const pa=f.querySelector('a[href="#palm"]');if(!pa)return;const host=pa.parentElement.tagName==="LI"?pa.parentElement:pa;
+ [["#year","The Liwa Box Year","سنة صندوق ليوا"],["#heritage","Story of the Palm","حكاية النخلة"],["#points","Date points","نقاط التمر"],["#gift","Gift a palm","أهدِ نخلة"]].reverse().forEach(([h,e,a])=>{if(f.querySelector(`a[href="${h}"]`))return;const n=host.cloneNode(true);const an=n.tagName==="A"?n:n.querySelector("a");an.href=h;an.removeAttribute("data-i");an.dataset.fl=e+"|"+a;an.textContent=e;host.after(n)})})();
+function footLang(){document.querySelectorAll("[data-fl]").forEach(a=>{const [e,r]=a.dataset.fl.split("|");a.textContent=AR()?r:e})}
 
 
 route();
