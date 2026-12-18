@@ -852,6 +852,13 @@ a.hasdot::after{content:"";position:absolute;top:6px;inset-inline-end:2px;width:
 .top a.hasdot::after{background:#fff;box-shadow:0 0 0 2px #D21034}
 @keyframes lbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.btn,.card,.card img,.ib{transition:none}.btn:hover,.ib:hover,.card:hover,.card:hover img{transform:none}a.hasdot::after{animation:none}}
+.demoacc{border:1.5px dashed #9FC9AE;background:#F3FAF5;border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.demoacc>b{font-size:14px;color:var(--palm)}.demoacc>span{font-size:13px;color:var(--mut)}
+.demorow{display:grid;gap:8px}
+.demob{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:start;transition:transform .18s,box-shadow .18s,border-color .18s}
+.demob:hover{border-color:var(--palm);box-shadow:0 6px 16px -8px rgba(0,115,47,.4);transform:translateY(-1px)}
+.demob img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.demob span{display:grid;line-height:1.3}.demob b{font-size:14px}.demob code{font-size:12.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
 </style>
 
 <footer>
@@ -1314,6 +1321,8 @@ function vLogin(){
   <label>${t("li_u")}<input class="inp" name="u" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required></label>
   <label>${t("li_pw")}<span style="position:relative;display:block"><input class="inp" id="lipw" name="pw" type="password" autocomplete="current-password" dir="ltr" required style="padding-inline-end:76px"><button type="button" data-act="pwshow" style="position:absolute;inset-inline-end:8px;top:8px;height:32px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--palm)">${t("li_show")}</button></span></label>
   <p id="liErr" role="alert" style="color:var(--terra);font-size:14.5px;min-height:1px"></p><button class="btn full">${t("li_go")}</button>
+  <div class="demoacc"><b>${S.lang==="ar"?"حسابات تجريبية للحكّام والمختبرين":"Demo accounts for judges and testers"}</b><span>${S.lang==="ar"?"اضغط على منتج لتسجيل الدخول باسمه:":"Tap a producer to sign in as them:"}</span>
+   <div class="demorow">${[["ummsaeed.honey","honey","honey"],["abuhamad.farm","dates","dates"],["mariam.bakhoor","bakhoor","bakhoor"]].map(([u,pw,pid])=>{const pp=P.find(x=>x.id===pid);return `<button type="button" class="demob" data-demo="${u}|${pw}"><img src="${pp?pp.img:""}" alt=""><span><b>${esc(pp?L(pp.name):u)}</b><code>${u} · ${pw}</code></span></button>`}).join("")}</div></div>
   <p class="note" style="margin:0">${t("li_new")}</p></form></div></div>`;
 }
 function vStudio(){
@@ -2336,6 +2345,8 @@ setInterval(studioDot,3000);
 addEventListener("hashchange",()=>{pageTitle();setTimeout(studioDot,50);const v=$("view");if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter")}});
 document.addEventListener("click",e=>{if(e.target.closest("#langBtn,[data-act=lang],[data-lang]"))setTimeout(pageTitle,60)});
 setTimeout(()=>{pageTitle();studioDot()},300);
+
+document.addEventListener("click",e=>{const d=e.target.closest("[data-demo]");if(!d)return;e.preventDefault();const [u,pw]=d.dataset.demo.split("|"),f=$("liForm");if(!f)return;f.querySelector("[name=u]").value=u;$("lipw").value=pw;f.requestSubmit()});
 
 
 route();
