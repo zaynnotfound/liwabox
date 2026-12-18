@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liwa Box</title>
+<title>Liwa Box · One shared box from Liwa to your city</title>
+<meta name="description" content="One shared box from Liwa to your city. Reorder honey, dates and bakhoor from Liwa's families for AED 15 delivery, talk to them in any language, and adopt a date palm.">
+<meta name="theme-color" content="#D21034">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liwa Box · صندوق ليوا">
+<meta property="og:title" content="Liwa Box · One shared box from Liwa to your city">
+<meta property="og:description" content="One shared box from Liwa to your city. Reorder honey, dates and bakhoor from Liwa's families for AED 15 delivery, talk to them in any language, and adopt a date palm.">
+<meta property="og:url" content="https://zaynnotfound.github.io/liwabox/">
+<meta property="og:image" content="https://zaynnotfound.github.io/liwabox/docs/home.jpg">
+<meta property="og:image:alt" content="The Liwa Box home page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liwa Box · One shared box from Liwa to your city">
+<meta name="twitter:description" content="One shared box from Liwa to your city. Reorder honey, dates and bakhoor from Liwa's families for AED 15 delivery, talk to them in any language, and adopt a date palm.">
+<meta name="twitter:image" content="https://zaynnotfound.github.io/liwabox/docs/home.jpg">
 <meta name="claude:search" content="Liwa Box is a bilingual English and Arabic marketplace web app, built as a student hackathon prototype, where festival visitors reorder honey, dates and bakhoor from Liwa producers and share one delivery box per city. It has a shop, producer profiles with AI chat in each producer's voice, an AI shopping assistant in the corner, a shared city box checkout with order tracking, an adopt-a-date-palm programme, and a producer studio with voice listing and an AI poster maker. It looks like a polished, colourful e-commerce site with desert photography, colour-coded categories in amber, date brown, rose and teal, deep palm green, saffron and Sadu weaving details.">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -808,6 +821,37 @@ h1 .arsub,h2 .arsub{line-height:1.3}
 .bconvs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}.bconvs:empty{display:none}
 .bconv{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;position:relative;text-align:start}
 .bconv span{color:var(--mut);font-size:12px}.bconv.on{border-color:var(--uae-green);background:#EAF5EE}.bconv .bun{position:absolute;top:-6px;inset-inline-end:-6px;font-style:normal}
+/* v22: calm, polished finish */
+.wrap.ph2{padding-left:24px;padding-right:24px}
+:root{--sh:0 1px 2px rgba(31,41,55,.04),0 10px 28px -12px rgba(31,41,55,.16);--ease:cubic-bezier(.2,.7,.2,1)}
+::selection{background:#CDE8D6;color:#0B2E18}
+.btn{box-shadow:0 1px 2px rgba(0,60,25,.12),0 6px 16px -6px rgba(0,115,47,.45);background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));transition:background-color .2s,transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(0,60,25,.12),0 10px 22px -8px rgba(0,115,47,.55)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:0 1px 2px rgba(0,60,25,.14),0 3px 8px -4px rgba(0,115,47,.4)}
+.btn.saf{box-shadow:0 1px 2px rgba(120,10,30,.14),0 6px 16px -6px rgba(210,16,52,.45)}
+.btn.saf:hover{box-shadow:0 2px 4px rgba(120,10,30,.14),0 10px 22px -8px rgba(210,16,52,.55)}
+.btn.ghost{background-image:none;box-shadow:0 1px 2px rgba(31,41,55,.05),0 4px 12px -6px rgba(31,41,55,.18)}
+.btn.ghost:hover{box-shadow:0 2px 4px rgba(31,41,55,.06),0 8px 18px -8px rgba(31,41,55,.25)}
+.btn.glass{background-image:none;box-shadow:0 4px 16px -6px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn.wa{box-shadow:0 1px 2px rgba(10,70,40,.14),0 6px 16px -6px rgba(31,143,85,.45)}
+.btn:disabled,.btn[disabled]{box-shadow:none;transform:none;opacity:.6}
+.btn:focus-visible,.ib:focus-visible,a:focus-visible{outline:3px solid rgba(0,115,47,.35);outline-offset:2px}
+.top .btn:focus-visible,.top a:focus-visible{outline-color:rgba(255,255,255,.7)}
+.ib{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.ib:hover{transform:translateY(-1px)}
+.inp{transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--palm);box-shadow:0 0 0 4px rgba(0,115,47,.12);outline:none}
+.box{transition:box-shadow .25s var(--ease)}
+.card{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.card img{transition:transform .5s var(--ease)}
+.card:hover img{transform:scale(1.035)}
+#view.enter{animation:lbIn .38s var(--ease) both}
+@keyframes lbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+a.hasdot{position:relative}
+a.hasdot::after{content:"";position:absolute;top:6px;inset-inline-end:2px;width:9px;height:9px;border-radius:50%;background:#D21034;box-shadow:0 0 0 2px #fff;animation:lbPulse 2.4s ease-in-out infinite}
+.top a.hasdot::after{background:#fff;box-shadow:0 0 0 2px #D21034}
+@keyframes lbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.btn,.card,.card img,.ib{transition:none}.btn:hover,.ib:hover,.card:hover,.card:hover img{transform:none}a.hasdot::after{animation:none}}
 </style>
 
 <footer>
@@ -1572,11 +1616,11 @@ function createOrder(u,pay,ref){
     S.orders.push({id,at:Date.now(),city:S.city,name:u.name.trim(),note:(((u.gfor||"").trim()?(S.lang==="ar"?"هدية إلى ":"Gift for ")+u.gfor.trim()+((u.note||"").trim()?": ":""):"")+(u.note||"").trim()),lines:its.map(x=>({id:x.id,q:S.box[x.id],pr:x.pr})),total:sub+15,st:0,pay,ref:ref||undefined});
     S.addr={name:u.name.trim(),phone:u.phone.trim(),area:u.area.trim()};S.box={};save();tallyAdd("orders");
     location.hash="#orders";
-    setTimeout(()=>modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center"><img src="img/hd/box.jpg" alt="" style="width:140px;height:140px;border-radius:24px;object-fit:cover;margin:0 auto 16px"><h2 style="font-size:30px">${t("ord_h")}</h2><p class="mut" style="margin:10px 0 22px">${esc(f(t("ord_p"),{id}))}</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn saf" data-rcpt="${id}">${S.lang==="ar"?"عرض الإيصال":"View receipt"}</button><button class="btn" data-act="close">${t("track")}</button><a class="btn ghost" href="#shop">${t("cont")}</a></div></div>`,"narrow"),60);
+    setTimeout(()=>modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center"><img src="img/hd/box.jpg" alt="" style="width:140px;height:140px;border-radius:24px;object-fit:cover;margin:0 auto 16px"><h2 style="font-size:30px">${t("ord_h")}</h2><p class="mut" style="margin:10px 0 22px">${pay==="stripe"?esc(S.lang==="ar"?`دُفع الطلب ${id} عبر Stripe في وضع الاختبار، ولم تُنقل أموال حقيقية. في الخدمة الفعلية يُبلَّغ المنتجون فورًا ويجهّز شاب من ليوا منتجاتك للصندوق المشترك القادم.`:`Order ${id} paid through Stripe test mode, so no real money moved. In the live service, the producers are told straight away and a young packer in Liwa prepares your items for the next shared box.`):esc(f(t("ord_p"),{id}))}</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn saf" data-rcpt="${id}">${S.lang==="ar"?"عرض الإيصال":"View receipt"}</button><button class="btn" data-act="close">${t("track")}</button><a class="btn ghost" href="#shop">${t("cont")}</a></div></div>`,"narrow"),60);
   return id;
 }
 
-function payHTML(tot){return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad payst"><span class="pcico big" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h2 style="font-size:26px">${t("pc_h")}</h2><div class="pctot"><span>${t("pc_total")}</span><b>${money(tot)}</b></div><p class="mut">${t("pc_p")}</p>${BCFG.stripe?`<p class="pcdemo">${S.lang==="ar"?"وضع الاختبار في Stripe: استخدم البطاقة 4242 4242 4242 4242 وأي تاريخ مستقبلي وأي رمز CVC. لا تُنقل أموال حقيقية.":"Stripe test mode: use card 4242 4242 4242 4242, any future date and any CVC. No real money moves."}</p><div class="row" style="justify-content:center;margin-top:6px;flex-wrap:wrap"><button class="btn" data-act="paystripe">${S.lang==="ar"?"ادفع عبر Stripe":"Pay with Stripe"} · ${money(tot)}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div><p class="small" style="margin-top:10px"><button class="link" data-act="paygo">${S.lang==="ar"?"أو استخدم الدفع التجريبي":"Or use a demo payment instead"}</button></p>`:`<p class="pcdemo">${t("pc_demo")}</p><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-act="paygo">${t("pc_go")}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div>`}</div>`}
+function payHTML(tot){return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad payst"><span class="pcico big" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h2 style="font-size:26px">${t("pc_h")}</h2><div class="pctot"><span>${t("pc_total")}</span><b>${money(tot)}</b></div><p class="mut">${BCFG.stripe?(S.lang==="ar"?"ستدفع في صفحة Stripe الآمنة، وهي شركة دفع مرخّصة. لا يرى صندوق ليوا رقم بطاقتك ولا يحفظه.":"You'll pay on Stripe's secure page, a licensed payment provider. Liwa Box never sees or stores your card number."):t("pc_p")}</p>${BCFG.stripe?`<p class="pcdemo">${S.lang==="ar"?"وضع الاختبار في Stripe: استخدم البطاقة 4242 4242 4242 4242 وأي تاريخ مستقبلي وأي رمز CVC. لا تُنقل أموال حقيقية.":"Stripe test mode: use card 4242 4242 4242 4242, any future date and any CVC. No real money moves."}</p><div class="row" style="justify-content:center;margin-top:6px;flex-wrap:wrap"><button class="btn" data-act="paystripe">${S.lang==="ar"?"ادفع عبر Stripe":"Pay with Stripe"} · ${money(tot)}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div><p class="small" style="margin-top:10px"><button class="link" data-act="paygo">${S.lang==="ar"?"أو استخدم الدفع التجريبي":"Or use a demo payment instead"}</button></p>`:`<p class="pcdemo">${t("pc_demo")}</p><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-act="paygo">${t("pc_go")}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div>`}</div>`}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=paygo]");if(!el)return;e.preventDefault();e.stopPropagation();PAYOK=true;closeModal(true);if(PAYFORM&&document.body.contains(PAYFORM))PAYFORM.requestSubmit();else PAYOK=false},true);
 
 /* ================= v11: live payout preview from typed or spoken price ================= */
@@ -2270,6 +2314,28 @@ async function payReturn(){
     else toast(S.lang==="ar"?"لم يكتمل الدفع.":"The payment was not completed.");
   }catch(x){toast(S.lang==="ar"?"تعذّر التحقق من الدفع.":"Couldn't check the payment.")}
 }
+
+
+/* ================= v22: page titles, new-message dot, gentle page entrance ================= */
+function pageTitle(){
+  const r=curRoute(),ar=S.lang==="ar",B=ar?"صندوق ليوا":"Liwa Box";
+  const N={shop:["Shop","المتجر"],producers:["Producers","المنتجون"],palm:["Adopt a palm","تبنَّ نخلة"],studio:["Producer studio","استوديو المنتج"],box:["My box","صندوقي"],orders:["My orders","طلباتي"],about:["About","من نحن"],visit:["Visit the Liwa festival","زيارة مهرجان ليوا"],story:["History of the festival","تاريخ المهرجان"],checkout:["Checkout","إتمام الطلب"],costs:["How the money works","كيف تعمل الأموال"],join:["Work with us","اعمل معنا"],card:["Table card","بطاقة الطاولة"]};
+  let t="";
+  if(r.kind==="producer"){const p=P.find(x=>x.id===r.id);t=p?L(p.shop||p.name):""}
+  else if(r.kind==="product"){const x=item(r.id);t=x?L(x.n):""}
+  else if(r.base==="bridge"){const p=P.find(x=>x.id===r.id);t=p?(ar?"تحدّث مع "+L(p.name):"Talk to "+L(p.name)):""}
+  else if(N[r.base])t=N[r.base][ar?1:0];
+  document.title=t?t+" · "+B:(ar?"صندوق ليوا · صندوق واحد مشترك من ليوا إلى مدينتك":"Liwa Box · One shared box from Liwa to your city");
+}
+function studioDot(){
+  let n=0;try{if(S.me)n=bConvs(S.me).reduce((a,c)=>a+c.msgs.filter(m=>m.from==="v"&&m.at>(S.bseen[S.me]||0)).length,0)}catch(e){}
+  const onMsgs=curRoute().base==="studio"&&STAB==="msgs";
+  document.querySelectorAll('a[href="#studio"]').forEach(a=>{a.classList.toggle("hasdot",n>0&&!onMsgs);if(n>0&&!onMsgs)a.setAttribute("aria-label",(a.textContent||"").trim()+(S.lang==="ar"?" · رسائل جديدة":" · new messages"));else a.removeAttribute("aria-label")});
+}
+setInterval(studioDot,3000);
+addEventListener("hashchange",()=>{pageTitle();setTimeout(studioDot,50);const v=$("view");if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter")}});
+document.addEventListener("click",e=>{if(e.target.closest("#langBtn,[data-act=lang],[data-lang]"))setTimeout(pageTitle,60)});
+setTimeout(()=>{pageTitle();studioDot()},300);
 
 
 route();
