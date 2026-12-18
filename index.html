@@ -805,6 +805,9 @@ h1 .arsub,h2 .arsub{line-height:1.3}
 .bauto{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-inline-start:auto;cursor:pointer}.bauto input{width:18px;height:18px;accent-color:var(--uae-green)}
 .bhead{flex-wrap:wrap}
 .stabs button{flex:none}.stabs{scrollbar-width:thin}
+.bconvs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}.bconvs:empty{display:none}
+.bconv{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;position:relative;text-align:start}
+.bconv span{color:var(--mut);font-size:12px}.bconv.on{border-color:var(--uae-green);background:#EAF5EE}.bconv .bun{position:absolute;top:-6px;inset-inline-end:-6px;font-style:normal}
 </style>
 
 <footer>
@@ -1241,7 +1244,7 @@ function vCheckout(){
 }
 const stIdx=o=>Math.min(3,o.st||0);
 function vOrders(){
-  return `<div class="wrap ph2"><h1>${t("orders_h")}</h1></div><div class="wrap" style="padding:24px 24px 72px;display:grid;gap:16px">${S.orders.length?S.orders.slice().reverse().map(o=>`<div class="box"><div class="row" style="justify-content:space-between"><div><b>${t("ord")} ${esc(o.id)}</b><div class="mut" style="font-size:14px">${new Date(o.at).toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short",year:"numeric"})} · ${L(CITIES.find(c=>c.id===o.city).n)} · ${num(o.lines.reduce((a,l)=>a+l.q,0))} ${t("items")}</div></div><div class="row"><span class="badge g">${ico.check}${t("pc_paid")}</span><span class="status">${t("st")[stIdx(o)]}</span><b>${money(o.total)}</b><button class="btn ghost sm" data-rcpt="${esc(o.id)}">${S.lang==="ar"?"الإيصال":"Receipt"}</button></div></div><div class="row" style="margin-top:12px;gap:8px">${o.lines.map(l=>{const x=item(l.id);return x?`<img src="${esc(x.img)}" alt="${esc(L(x.n))}" title="${esc(L(x.n))}" style="width:52px;height:52px;border-radius:10px;object-fit:cover">`:""}).join("")}</div><div class="track">${t("st").map((s,i)=>`<div class="${i<=stIdx(o)?"ok":""}">${s}</div>`).join("")}</div></div>`).join(""):`<div class="empty">${t("orders_none")} <a class="link" href="#shop">${t("shop_now")}</a></div>`}</div>`;
+  return `<div class="wrap ph2"><h1>${t("orders_h")}</h1></div><div class="wrap" style="padding:24px 24px 72px;display:grid;gap:16px">${S.orders.length?S.orders.slice().reverse().map(o=>`<div class="box"><div class="row" style="justify-content:space-between"><div><b>${t("ord")} ${esc(o.id)}</b><div class="mut" style="font-size:14px">${new Date(o.at).toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short",year:"numeric"})} · ${L(CITIES.find(c=>c.id===o.city).n)} · ${num(o.lines.reduce((a,l)=>a+l.q,0))} ${t("items")}</div></div><div class="row"><span class="badge g">${ico.check}${o.pay==="stripe"?(S.lang==="ar"?"دُفع عبر Stripe (وضع الاختبار)":"Paid via Stripe (test mode)"):t("pc_paid")}</span><span class="status">${t("st")[stIdx(o)]}</span><b>${money(o.total)}</b><button class="btn ghost sm" data-rcpt="${esc(o.id)}">${S.lang==="ar"?"الإيصال":"Receipt"}</button></div></div><div class="row" style="margin-top:12px;gap:8px">${o.lines.map(l=>{const x=item(l.id);return x?`<img src="${esc(x.img)}" alt="${esc(L(x.n))}" title="${esc(L(x.n))}" style="width:52px;height:52px;border-radius:10px;object-fit:cover">`:""}).join("")}</div><div class="track">${t("st").map((s,i)=>`<div class="${i<=stIdx(o)?"ok":""}">${s}</div>`).join("")}</div></div>`).join(""):`<div class="empty">${t("orders_none")} <a class="link" href="#shop">${t("shop_now")}</a></div>`}</div>`;
 }
 
 let PALM={farm:0,stage:2,name:"",mode:"visit"};
@@ -1563,7 +1566,17 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act=as-pr
 Object.assign(T.en,{cod:"Online card payment",pc_sub:"Visa, Mastercard and other debit or credit cards. You pay when you order.",pc_btn:"Pay {m} by card",pc_h:"Secure card payment",pc_p:"In the live service you will enter your card on a licensed payment provider's secure page, and Liwa Box never sees or stores your card number.",pc_demo:"This is a prototype, so no real payment is taken and no card details are asked for.",pc_go:"Confirm demo payment",pc_back:"Back to details",pc_total:"Amount to pay",pc_paid:"Demo payment, no money taken"});
 Object.assign(T.ar,{cod:"الدفع الإلكتروني بالبطاقة",pc_sub:"فيزا وماستركارد وبطاقات الخصم والائتمان الأخرى. تدفع عند الطلب.",pc_btn:"ادفع {m} بالبطاقة",pc_h:"دفع آمن بالبطاقة",pc_p:"في الخدمة الفعلية تُدخل بيانات بطاقتك في صفحة آمنة لدى مزوّد دفع مرخّص، ولا يرى صندوق ليوا رقم بطاقتك ولا يحفظه.",pc_demo:"هذا نموذج تجريبي، لذلك لا يُخصم أي مبلغ حقيقي ولا نطلب بيانات البطاقة.",pc_go:"تأكيد الدفع التجريبي",pc_back:"العودة إلى التفاصيل",pc_total:"المبلغ المطلوب",pc_paid:"دفع تجريبي، لم يُخصم أي مبلغ"});
 let PAYOK=false,PAYFORM=null;
-function payHTML(tot){return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad payst"><span class="pcico big" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h2 style="font-size:26px">${t("pc_h")}</h2><div class="pctot"><span>${t("pc_total")}</span><b>${money(tot)}</b></div><p class="mut">${t("pc_p")}</p><p class="pcdemo">${t("pc_demo")}</p><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-act="paygo">${t("pc_go")}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div></div>`}
+function createOrder(u,pay,ref){
+    const its=items().filter(x=>S.box[x.id]),sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
+    const id="LB-"+(Date.now()%1e6).toString().padStart(6,"0");
+    S.orders.push({id,at:Date.now(),city:S.city,name:u.name.trim(),note:(((u.gfor||"").trim()?(S.lang==="ar"?"هدية إلى ":"Gift for ")+u.gfor.trim()+((u.note||"").trim()?": ":""):"")+(u.note||"").trim()),lines:its.map(x=>({id:x.id,q:S.box[x.id],pr:x.pr})),total:sub+15,st:0,pay,ref:ref||undefined});
+    S.addr={name:u.name.trim(),phone:u.phone.trim(),area:u.area.trim()};S.box={};save();tallyAdd("orders");
+    location.hash="#orders";
+    setTimeout(()=>modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center"><img src="img/hd/box.jpg" alt="" style="width:140px;height:140px;border-radius:24px;object-fit:cover;margin:0 auto 16px"><h2 style="font-size:30px">${t("ord_h")}</h2><p class="mut" style="margin:10px 0 22px">${esc(f(t("ord_p"),{id}))}</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn saf" data-rcpt="${id}">${S.lang==="ar"?"عرض الإيصال":"View receipt"}</button><button class="btn" data-act="close">${t("track")}</button><a class="btn ghost" href="#shop">${t("cont")}</a></div></div>`,"narrow"),60);
+  return id;
+}
+
+function payHTML(tot){return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad payst"><span class="pcico big" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h2 style="font-size:26px">${t("pc_h")}</h2><div class="pctot"><span>${t("pc_total")}</span><b>${money(tot)}</b></div><p class="mut">${t("pc_p")}</p>${BCFG.stripe?`<p class="pcdemo">${S.lang==="ar"?"وضع الاختبار في Stripe: استخدم البطاقة 4242 4242 4242 4242 وأي تاريخ مستقبلي وأي رمز CVC. لا تُنقل أموال حقيقية.":"Stripe test mode: use card 4242 4242 4242 4242, any future date and any CVC. No real money moves."}</p><div class="row" style="justify-content:center;margin-top:6px;flex-wrap:wrap"><button class="btn" data-act="paystripe">${S.lang==="ar"?"ادفع عبر Stripe":"Pay with Stripe"} · ${money(tot)}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div><p class="small" style="margin-top:10px"><button class="link" data-act="paygo">${S.lang==="ar"?"أو استخدم الدفع التجريبي":"Or use a demo payment instead"}</button></p>`:`<p class="pcdemo">${t("pc_demo")}</p><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-act="paygo">${t("pc_go")}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div>`}</div>`}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=paygo]");if(!el)return;e.preventDefault();e.stopPropagation();PAYOK=true;closeModal(true);if(PAYFORM&&document.body.contains(PAYFORM))PAYFORM.requestSubmit();else PAYOK=false},true);
 
 /* ================= v11: live payout preview from typed or spoken price ================= */
@@ -1894,16 +1907,11 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="liForm"){e.preventDefault();const fd3=new FormData(e.target),u=String(fd3.get("u")||"").trim().toLowerCase(),pw=String(fd3.get("pw")||"").trim().toLowerCase();
     const acc=ACCOUNTS[u];(async()=>{let ok=false;try{ok=!!acc&&(await sha("liwabox:"+pw))===acc.h}catch(x){}
       if(!ok){$("liErr").textContent=t("li_bad");$("lipw").value="";$("lipw").focus();return}
-      S.session=acc.p;S.me=acc.p;STAB="voice";LISTING=null;POSTER.spec=null;POSTER.url=null;POSTER.prod="";save();route();scrollTo({top:0});toast(f(t("li_hi"),{n:L(P.find(p=>p.id===acc.p).name)}))})();return}
+      S.session=acc.p;S.me=acc.p;try{S.bpk=await sha("liwabox-bridge:"+acc.p+":"+pw)}catch(x){}STAB="voice";setTimeout(()=>bPoll(true),400);LISTING=null;POSTER.spec=null;POSTER.url=null;POSTER.prod="";save();route();scrollTo({top:0});toast(f(t("li_hi"),{n:L(P.find(p=>p.id===acc.p).name)}))})();return}
   if(e.target.id==="coForm"){e.preventDefault();const fd2=new FormData(e.target),u=Object.fromEntries(fd2);
     if(!PAYOK){if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}const bad=items().filter(x=>S.box[x.id]&&S.box[x.id]>stk(x));if(bad.length){$("coErr").textContent=f(t("st_co"),{p:bad.map(x=>L(x.n)).join(", ")});return}$("coErr").textContent="";PAYFORM=e.target;const tot=items().filter(x=>S.box[x.id]).reduce((a,x)=>a+x.pr*S.box[x.id],0)+15;modal(payHTML(tot),"narrow");return}PAYOK=false;
     if(!u.name.trim()||!u.phone.trim()||!u.area.trim()){$("coErr").textContent=t("req");return}
-    const its=items().filter(x=>S.box[x.id]),sub=its.reduce((a,x)=>a+x.pr*S.box[x.id],0);
-    const id="LB-"+(Date.now()%1e6).toString().padStart(6,"0");
-    S.orders.push({id,at:Date.now(),city:S.city,name:u.name.trim(),note:(((u.gfor||"").trim()?(S.lang==="ar"?"هدية إلى ":"Gift for ")+u.gfor.trim()+((u.note||"").trim()?": ":""):"")+(u.note||"").trim()),lines:its.map(x=>({id:x.id,q:S.box[x.id],pr:x.pr})),total:sub+15,st:0,pay:"card"});
-    S.addr={name:u.name.trim(),phone:u.phone.trim(),area:u.area.trim()};S.box={};save();tallyAdd("orders");
-    location.hash="#orders";
-    setTimeout(()=>modal(`<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad" style="text-align:center"><img src="img/hd/box.jpg" alt="" style="width:140px;height:140px;border-radius:24px;object-fit:cover;margin:0 auto 16px"><h2 style="font-size:30px">${t("ord_h")}</h2><p class="mut" style="margin:10px 0 22px">${esc(f(t("ord_p"),{id}))}</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn saf" data-rcpt="${id}">${S.lang==="ar"?"عرض الإيصال":"View receipt"}</button><button class="btn" data-act="close">${t("track")}</button><a class="btn ghost" href="#shop">${t("cont")}</a></div></div>`,"narrow"),60);
+    createOrder(u,"card");
   }
 });
 document.addEventListener("change",async e=>{
@@ -1972,11 +1980,11 @@ function receiptHTML(o,forPrint){
   return `<div class="rcpt" dir="${ar?"rtl":"ltr"}" lang="${ar?"ar":"en"}">
    <div class="rsadu"></div>
    <div class="rhead"><img src="${logo}" alt=""><div><b>Liwa Box · صندوق ليوا</b><span>${T2("One shared box from Liwa to your city","صندوق واحد مشترك من ليوا إلى مدينتك")}</span></div><div class="rtag">${T2("Receipt","إيصال")}</div></div>
-   <div class="rdemo">${T2("DEMO RECEIPT · NO PAYMENT TAKEN","إيصال تجريبي · لم يُخصم أي مبلغ")}</div>
+   <div class="rdemo">${o.pay==="stripe"?T2("STRIPE TEST MODE · NO REAL MONEY MOVED","وضع اختبار Stripe · لم تُنقل أموال حقيقية"):T2("DEMO RECEIPT · NO PAYMENT TAKEN","إيصال تجريبي · لم يُخصم أي مبلغ")}</div>
    <div class="rmeta"><div><span>${T2("Order","الطلب")}</span><b>${esc(o.id)}</b></div><div><span>${T2("Date","التاريخ")}</span><b>${dt(new Date(o.at))} · ${tm}</b></div><div><span>${T2("Name","الاسم")}</span><b>${esc(o.name||"")}</b></div><div><span>${T2("City box","صندوق المدينة")}</span><b>${esc(L(c.n))}</b></div></div>
    <table class="rtab"><thead><tr><th>${T2("Item","المنتج")}</th><th class="q">${T2("Qty","الكمية")}</th><th class="m">${T2("Price","السعر")}</th><th class="m">${T2("Amount","المبلغ")}</th></tr></thead><tbody>${rows}</tbody>
    <tfoot><tr><td colspan="3">${T2("Products","المنتجات")}</td><td class="m">${money(sub)}</td></tr><tr><td colspan="3">${T2("Shared delivery (one city box)","التوصيل المشترك (صندوق المدينة)")}</td><td class="m">${money(del)}</td></tr><tr class="rtot"><td colspan="3">${T2("Total","المجموع")}</td><td class="m">${money(o.total)}</td></tr></tfoot></table>
-   <div class="rgrid"><div><span>${T2("Payment","الدفع")}</span><b>${T2("Demo card payment, no money taken","دفع تجريبي بالبطاقة، لم يُخصم أي مبلغ")}</b></div><div><span>${T2("Leaves Liwa","يغادر ليوا")}</span><b>${dt(bd.d)}</b></div><div><span>${T2("Collect from","الاستلام من")}</span><b>${T2("Liwa Box point in ","نقطة صندوق ليوا في ")}${esc(L(c.n))}</b></div><div><span>${T2("Ready to collect","جاهز للاستلام")}</span><b>${dt(bd.a)}</b></div></div>
+   <div class="rgrid"><div><span>${T2("Payment","الدفع")}</span><b>${o.pay==="stripe"?T2("Card via Stripe (test mode)","بطاقة عبر Stripe (وضع الاختبار)")+(o.ref?` · <small>${esc(o.ref.slice(0,16))}…</small>`:""):T2("Demo card payment, no money taken","دفع تجريبي بالبطاقة، لم يُخصم أي مبلغ")}</b></div><div><span>${T2("Leaves Liwa","يغادر ليوا")}</span><b>${dt(bd.d)}</b></div><div><span>${T2("Collect from","الاستلام من")}</span><b>${T2("Liwa Box point in ","نقطة صندوق ليوا في ")}${esc(L(c.n))}</b></div><div><span>${T2("Ready to collect","جاهز للاستلام")}</span><b>${dt(bd.a)}</b></div></div>
    ${o.note?`<div class="rnote"><span>${T2("Gift note","بطاقة الهدية")}</span><p>${esc(o.note)}</p></div>`:""}
    <p class="rshare">${T2("Producers keep 95% of the product price. Delivery money pays the courier, packing and a young packer from Liwa.","يحصل المنتجون على ٩٥٪ من سعر المنتج. رسوم التوصيل تغطي الشحن والتغليف وأجر شاب من ليوا.")}</p>
    <p class="rfoot">${T2("Student prototype for the Tatweer Hackathon 2026. Not a tax invoice. Producers shown are samples.","نموذج طلابي لهاكاثون تطوير ٢٠٢٦. ليس فاتورة ضريبية. المنتجون المعروضون نماذج.")}<br>zaynnotfound.github.io/liwabox</p>
@@ -2050,12 +2058,16 @@ function bMic(btn,target,code){
   BREC=r;btn.classList.add("on");try{r.start()}catch(e){BREC=null;btn.classList.remove("on")}
 }
 function bThread(pid){return S.bridge[pid]=S.bridge[pid]||[]}
+if(!S.bvid){S.bvid=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const BREM={},BSEL={};
+function bThreadOf(pid,vid){if(!vid||vid===S.bvid)return bThread(pid);const l=BREM[pid]=BREM[pid]||[];let t=l.find(x=>x.vid===vid);if(!t){t={vid,msgs:[]};l.push(t)}return t.msgs}
+function bConvs(pid){const own=bThread(pid),l=(BREM[pid]||[]).filter(x=>x.vid!==S.bvid&&x.msgs.length);const c=l.map(x=>({vid:x.vid,msgs:x.msgs}));if(own.length)c.push({vid:S.bvid,msgs:own,me:1});return c.sort((a,b)=>(b.msgs[b.msgs.length-1]||{at:0}).at-(a.msgs[a.msgs.length-1]||{at:0}).at)}
 S.bauto=S.bauto||{};S.bseen=S.bseen||{};
 const bAutoOn=pid=>S.bauto[pid]!==false;
 const BP=()=>P.filter(x=>x.id!=="liwa");
 let BPRE=null;
-function bUnread(){if(!S.me)return "";const n=bThread(S.me).filter(m=>m.from==="v"&&m.at>(S.bseen[S.me]||0)).length;return n?` <span class="bun">${num(n)}</span>`:""}
-function bVisitorLang(pid){const th=bThread(pid);for(let i=th.length-1;i>=0;i--){const m=th[i];if(m.from==="v"&&m.lang)return m.lang}return "English"}
+function bUnread(){if(!S.me)return "";const n=bConvs(S.me).reduce((a,c)=>a+c.msgs.filter(m=>m.from==="v"&&m.at>(S.bseen[S.me]||0)).length,0);return n?` <span class="bun">${num(n)}</span>`:""}
+function bVisitorLang(pid,vid){const th=bThreadOf(pid,vid);for(let i=th.length-1;i>=0;i--){const m=th[i];if(m.from==="v"&&m.lang)return m.lang}return "English"}
 function bVisitorCode(pid){const th=bThread(pid);for(let i=th.length-1;i>=0;i--){const m=th[i];if(m.from==="v"&&m.lang)return bCode(m.lang,m.code)}return "en-GB"}
 async function bAutoReply(pid,vm){
   const p=P.find(x=>x.id===pid);if(!p)return;
@@ -2079,12 +2091,12 @@ Reply in the visitor's language: ${lang}. Reply only as JSON: {"reply":"<your an
     rm.tr=reply.slice(0,1200);rm.text=String(r.arabic||reply).trim().slice(0,1200);rm.code=bCode(lang,r.bcp47);
   }catch(e){
     const i=th.indexOf(rm);if(i>=0)th.splice(i,1);
-    th.push({id:id+"s",from:"s",at:Date.now(),text:bT(L(p.name)+"'s assistant couldn't reply just now. "+L(p.name)+" will see your message in Arabic in the Producer studio.","تعذّر على مساعد "+L(p.name)+" الرد الآن. سيرى "+L(p.name)+" رسالتك بالعربية في استوديو المنتج.")});
+    th.push({id:id+"s",from:"s",local:1,at:Date.now(),text:bT(L(p.name)+"'s assistant couldn't reply just now. "+L(p.name)+" will see your message in Arabic in the Producer studio.","تعذّر على مساعد "+L(p.name)+" الرد الآن. سيرى "+L(p.name)+" رسالتك بالعربية في استوديو المنتج.")});
     save();bRefresh();return;
   }
-  rm.pending=false;rm.typing=false;rm.at=Date.now();save();bRefresh();
+  rm.pending=false;rm.typing=false;rm.at=Date.now();save();bRefresh();bPost(pid,S.bvid,rm);
 }
-function bMsgHTML(m,side,pid){
+function bMsgHTML(m,side,pid,vid){
   const p=P.find(x=>x.id===pid)||{name:{en:"",ar:""}};
   if(m.from==="s")return `<div class="bsys">${esc(m.text)}</div>`;
   if(m.typing)return `<div class="bmsg ${side==="p"?"me":""}"><div class="bb"><span class="dots" style="padding:4px 0"><i></i><i></i><i></i></span><div class="bs">${side==="v"?esc(bT(L(p.name)+" is replying…",L(p.name)+" يكتب الرد…")):bT("Your AI assistant is replying…","مساعدك الذكي يكتب الرد…")}</div></div></div>`;
@@ -2099,16 +2111,16 @@ function bMsgHTML(m,side,pid){
       if(m.ai)tag=`<span class="btag">${bT("AI assistant for "+L(p.name),"المساعد الذكي لـ"+L(p.name))}</span>`;
       if(m.pending)sub=bT("Translating…","جارٍ الترجمة…");else if(m.err)sub=bT("Translation unavailable here. Showing the Arabic original.","الترجمة غير متاحة هنا. يظهر الأصل العربي.");
       else if(m.tr&&m.to!=="Arabic")sub=`<details><summary>${bT("Arabic original","الأصل العربي")}</summary><span dir="rtl" lang="ar">${esc(m.text)}</span></details>`;
-      act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-side="v">🔊 ${bT("Listen","استمع")}</button>`;
+      act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-vid="${vid||""}" data-side="v">🔊 ${bT("Listen","استمع")}</button>`;
     }
   }else{
-    if(m.from==="v"){main=`<span dir="rtl" lang="ar">${esc(m.tr||m.text)}</span>`;sub=`<span class="bl">${m.lang?esc(bT("Written in "+m.lang,"كُتبت بـ"+m.lang)):bT("Original","الأصل")}</span>${esc(m.text)}`;act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-side="p">🔊 ${bT("Read aloud in Arabic","اقرأها بصوت عربي")}</button>`;if(m.pending)sub=bT("Translating into Arabic…","جارٍ الترجمة إلى العربية…");else if(m.err&&!m.tr)sub=bT("Translation unavailable here. Showing the original.","الترجمة غير متاحة هنا. يظهر الأصل.")}
-    else{main=`<span dir="rtl" lang="ar">${esc(m.text)}</span>`;if(m.ai)tag=`<span class="btag">${bT("Auto-reply by your AI assistant","رد تلقائي من مساعدك الذكي")}</span>`;sub=m.pending?bT("Translating for the visitor…","جارٍ الترجمة للزائر…"):m.tr&&m.to!=="Arabic"?`<span class="bl">${esc(bT("Sent in "+(m.to||"English"),"أُرسلت بـ"+(m.to||"الإنجليزية")))}</span>${esc(m.tr)}`:m.err?bT("Translation unavailable here. The Arabic original was sent.","الترجمة غير متاحة هنا. أُرسل الأصل العربي."):"";act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-side="p">🔊 ${bT("Listen","استمع")}</button>`}
+    if(m.from==="v"){main=`<span dir="rtl" lang="ar">${esc(m.tr||m.text)}</span>`;sub=`<span class="bl">${m.lang?esc(bT("Written in "+m.lang,"كُتبت بـ"+m.lang)):bT("Original","الأصل")}</span>${esc(m.text)}`;act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-vid="${vid||""}" data-side="p">🔊 ${bT("Read aloud in Arabic","اقرأها بصوت عربي")}</button>`;if(m.pending)sub=bT("Translating into Arabic…","جارٍ الترجمة إلى العربية…");else if(m.err&&!m.tr)sub=bT("Translation unavailable here. Showing the original.","الترجمة غير متاحة هنا. يظهر الأصل.")}
+    else{main=`<span dir="rtl" lang="ar">${esc(m.text)}</span>`;if(m.ai)tag=`<span class="btag">${bT("Auto-reply by your AI assistant","رد تلقائي من مساعدك الذكي")}</span>`;sub=m.pending?bT("Translating for the visitor…","جارٍ الترجمة للزائر…"):m.tr&&m.to!=="Arabic"?`<span class="bl">${esc(bT("Sent in "+(m.to||"English"),"أُرسلت بـ"+(m.to||"الإنجليزية")))}</span>${esc(m.tr)}`:m.err?bT("Translation unavailable here. The Arabic original was sent.","الترجمة غير متاحة هنا. أُرسل الأصل العربي."):"";act=`<button class="bplay" data-bsay="${esc(m.id)}" data-pid="${pid}" data-vid="${vid||""}" data-side="p">🔊 ${bT("Listen","استمع")}</button>`}
   }
   return `<div class="bmsg ${mine?"me":""}"><div class="bb">${tag}<div class="bm">${main}</div>${sub?`<div class="bs">${sub}</div>`:""}${act}</div><span class="bt">${tm}</span></div>`;
 }
-function bList(pid,side){const th=bThread(pid);return th.length?th.map(m=>bMsgHTML(m,side,pid)).join(""):`<div class="bempty">${side==="v"?bT("Say hello, ask about a product, or add a gift note. Write or speak in any language.","ألقِ التحية، أو اسأل عن منتج، أو أضف بطاقة هدية. اكتب أو تحدّث بأي لغة."):bT("No messages yet. When a visitor writes, it appears here in Arabic.","لا رسائل بعد. عندما يكتب زائر تظهر رسالته هنا بالعربية.")}</div>`}
-function bRefresh(){const r=curRoute();if(r.base==="bridge"||(r.base==="studio"&&STAB==="msgs")){const el=$("blist");const pid=el&&el.dataset.pid;if(el&&pid){el.innerHTML=bList(pid,el.dataset.side);el.scrollTop=1e9;if(el.dataset.side==="p"&&pid===S.me){S.bseen[pid]=Date.now();save();document.querySelectorAll('[data-stab="msgs"] .bun').forEach(x=>x.remove())}}}}
+function bList(pid,side,vid){const th=bThreadOf(pid,vid);return th.length?th.map(m=>bMsgHTML(m,side,pid,vid)).join(""):`<div class="bempty">${side==="v"?bT("Say hello, ask about a product, or add a gift note. Write or speak in any language.","ألقِ التحية، أو اسأل عن منتج، أو أضف بطاقة هدية. اكتب أو تحدّث بأي لغة."):bT("No messages yet. When a visitor writes, it appears here in Arabic.","لا رسائل بعد. عندما يكتب زائر تظهر رسالته هنا بالعربية.")}</div>`}
+function bRefresh(){const r=curRoute();if(r.base==="bridge"||(r.base==="studio"&&STAB==="msgs")){const el=$("blist");const pid=el&&el.dataset.pid;if(el&&pid){if(el.dataset.side==="p")el.dataset.vid=bSelVid(pid);el.innerHTML=bList(pid,el.dataset.side,el.dataset.vid);const cl=$("bconvs");if(cl&&el.dataset.side==="p")cl.innerHTML=bConvList(pid);el.scrollTop=1e9;if(el.dataset.side==="p"&&pid===S.me){S.bseen[pid]=Date.now();save();document.querySelectorAll('[data-stab="msgs"] .bun').forEach(x=>x.remove())}}}}
 function vBridge(id){
   const p=BP().find(x=>x.id===id)||BP()[0];
   const opts=BLANGS.map(([v,en,ar])=>`<option value="${v}" ${BLANG===v?"selected":""}>${bAr()?ar:en}</option>`).join("");
@@ -2118,29 +2130,29 @@ function vBridge(id){
    <div class="blist" id="blist" data-pid="${p.id}" data-side="v" aria-live="polite">${bList(p.id,"v")}</div>
    <form class="bform" id="bform" data-pid="${p.id}"><textarea class="inp" id="btxt" rows="2" maxlength="800" placeholder="${bT("e.g. Is the Sidr honey good as a gift for my father?","مثلًا: هل عسل السدر مناسب هدية لوالدي؟")}">${esc(pre)}</textarea><button type="button" class="ib bmic" data-bmic="btxt" data-who="v" aria-label="${bT("Speak","تحدّث")}">🎤</button><button class="btn" type="submit">${bT("Send","إرسال")}</button></form></section>
    <aside class="box bside"><h3>${bT("How Bridge works","كيف يعمل الجسر")}</h3><ol><li>${bT("You write or speak in your language.","تكتب أو تتحدث بلغتك.")}</li><li>${bT("AI translates it into Arabic for "+L(p.name)+".","يترجمها الذكاء الاصطناعي إلى العربية لـ"+L(p.name)+".")}</li><li>${bT(L(p.name)+"'s AI assistant answers at once in your language, using only the shop's details.","يرد المساعد الذكي لـ"+L(p.name)+" فورًا بلغتك، معتمدًا على بيانات المتجر فقط.")}</li><li>${bT("Tap Listen to hear the answer. "+L(p.name)+" sees the whole chat in Arabic in the Producer studio and can add a personal reply.","اضغط استمع لسماع الإجابة. ويرى "+L(p.name)+" المحادثة كاملة بالعربية في الاستوديو ويمكنه إضافة رده.")}</li></ol>
-   <p class="small mut">${bT("AI replies are labelled. The original is always kept, so nothing is lost. Prototype: chats are stored on this device.","ردود الذكاء الاصطناعي موسومة، والأصل محفوظ دائمًا. نموذج تجريبي: تُحفظ المحادثات على هذا الجهاز.")}</p>
+   <p class="small mut">${bT("AI replies are labelled and the original is always kept. Chats are saved online, so "+L(p.name)+" reads them on any phone or laptop.","ردود الذكاء الاصطناعي موسومة والأصل محفوظ دائمًا. تُحفظ المحادثات على الإنترنت ليقرأها "+L(p.name)+" على أي هاتف أو حاسوب.")}</p>
    <div class="bpick">${BP().map(x=>`<a class="${x.id===p.id?"on":""}" href="#bridge-${x.id}"><img src="${x.img}" alt="">${esc(L(x.name))}</a>`).join("")}</div></aside></div>`;
 }
 function bridgeInbox(){
-  const pid=S.me;
+  const pid=S.me;bPullP(pid);
   S.bseen[pid]=Date.now();save();setTimeout(()=>document.querySelectorAll('[data-stab="msgs"] .bun').forEach(x=>x.remove()),0);
   return `<div class="box bchat" style="margin-top:8px"><div class="bhead"><div><b>${bT("Bridge inbox","صندوق رسائل الجسر")}</b><span>${bT("Visitors write in any language. You read and reply in Arabic.","يكتب الزوار بأي لغة، وتقرأ وتردّ بالعربية.")}</span></div><label class="bauto"><input type="checkbox" data-bauto="${pid}" ${bAutoOn(pid)?"checked":""}> ${bT("AI assistant replies for me","يرد المساعد الذكي نيابةً عني")}</label></div>
-   <div class="blist" id="blist" data-pid="${pid}" data-side="p" aria-live="polite">${bList(pid,"p")}</div>
+   <div class="bconvs" id="bconvs">${bConvList(pid)}</div><div class="blist" id="blist" data-pid="${pid}" data-side="p" data-vid="${bSelVid(pid)}" aria-live="polite">${bList(pid,"p",bSelVid(pid))}</div>
    <form class="bform" id="bpform" data-pid="${pid}"><textarea class="inp" id="bptxt" rows="2" maxlength="800" dir="rtl" lang="ar" placeholder="اكتب ردك بالعربية أو اضغط الميكروفون وتحدّث"></textarea><button type="button" class="ib bmic" data-bmic="bptxt" data-who="p" aria-label="تحدّث">🎤</button><button class="btn" type="submit">${bT("Send reply","أرسل الرد")}</button></form>
-   <p class="small mut" style="margin-top:8px">${bT("When the switch is on, your AI assistant answers visitors at once in their language, using only your shop details. Turn it off to answer everything yourself. Prototype: chats are stored on this device.","عند التشغيل يرد مساعدك الذكي على الزوار فورًا بلغتهم معتمدًا على بيانات متجرك فقط. أوقفه لتردّ بنفسك على كل شيء. نموذج تجريبي: تُحفظ المحادثات على هذا الجهاز.")}</p></div>`;
+   <p class="small mut" style="margin-top:8px">${bT("When the switch is on, your AI assistant answers visitors at once in their language, using only your shop details. Turn it off to answer everything yourself. New messages arrive here from any visitor's phone within a few seconds.","عند التشغيل يرد مساعدك الذكي على الزوار فورًا بلغتهم معتمدًا على بيانات متجرك فقط. أوقفه لتردّ بنفسك على كل شيء. تصل الرسائل الجديدة من هاتف أي زائر خلال ثوانٍ.")}</p></div>`;
 }
 async function bSend(pid,from,text){
-  const th=bThread(pid),id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const vid=from==="p"?bSelVid(pid):S.bvid,th=bThreadOf(pid,vid),id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   let m;
   if(from==="v"){m={id,from,text,lang:BLANG==="auto"?"":BLANG,at:Date.now(),pending:BLANG!=="Arabic"};if(BLANG==="Arabic")m.tr=text;if(BPRE&&BPRE.pid===pid){m.about=BPRE.it;BPRE=null}}
-  else{const to=bVisitorLang(pid);m={id,from,text,to,at:Date.now(),pending:true}}
+  else{const to=bVisitorLang(pid,vid);m={id,from,text,to,at:Date.now(),pending:true}}
   th.push(m);if(th.length>60)th.splice(0,th.length-60);save();bRefresh();
-  if(!m.pending){if(from==="v"&&bAutoOn(pid))bAutoReply(pid,m);return}
+  if(!m.pending){bPost(pid,vid,m);if(from==="v"&&bAutoOn(pid))bAutoReply(pid,m);return}
   try{
     if(from==="v"){const r=await bTranslate(text,"Arabic (clear, polite Gulf Arabic)");m.tr=r.translation;if(!m.lang)m.lang=r.language||""}
     else{const r=await bTranslate(text,m.to);m.tr=r.translation}
   }catch(e){m.err=1}
-  m.pending=false;save();bRefresh();
+  m.pending=false;save();bRefresh();bPost(pid,vid,m);
   if(from==="v"&&bAutoOn(pid)){if(!m.lang)m.lang="English";bAutoReply(pid,m)}
 }
 document.addEventListener("submit",e=>{
@@ -2150,7 +2162,7 @@ document.addEventListener("submit",e=>{
 },true);
 document.addEventListener("change",e=>{if(e.target.id==="blang")BLANG=e.target.value;if(e.target.dataset&&e.target.dataset.bauto){S.bauto[e.target.dataset.bauto]=e.target.checked;save();toast(e.target.checked?bT("Your AI assistant will reply to visitors.","سيرد مساعدك الذكي على الزوار."):bT("AI replies are off. You answer visitors yourself.","أُوقفت ردود الذكاء الاصطناعي. ستردّ على الزوار بنفسك."))}});
 document.addEventListener("click",e=>{
-  const sy=e.target.closest("[data-bsay]");if(sy){e.preventDefault();const m=bThread(sy.dataset.pid).find(x=>x.id===sy.dataset.bsay);if(!m)return;
+  const sy=e.target.closest("[data-bsay]");if(sy){e.preventDefault();const m=bThreadOf(sy.dataset.pid,sy.dataset.vid).find(x=>x.id===sy.dataset.bsay);if(!m)return;
     if(sy.dataset.side==="v"&&m.from==="p"){if(m.tr)bSay(m.tr,m.code||bCode(m.to));else bSay(m.text,"ar-SA")}
     else bSay(m.from==="v"?(m.tr||m.text):m.text,"ar-SA");return}
   const bp=e.target.closest("[data-bpre]");if(bp){e.preventDefault();BPRE={pid:bp.dataset.bpid,it:bp.dataset.bpre};closeModal(true);location.hash="#bridge-"+bp.dataset.bpid;scrollTo({top:0});setTimeout(()=>{const ta=$("btxt");if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}},120);return}
@@ -2208,6 +2220,55 @@ function vStory(){
   <div class="wrap" style="padding-bottom:24px"><ol class="stl">${T3.map(([y,h,p2],i)=>`<li class="${i===1?"lore":""}"><span class="sy">${y}</span><div class="sbx">${i===1?`<span class="slb">${bT("Lore","حكاية")}</span>`:""}<h3>${h}</h3><p>${p2}</p></div></li>`).join("")}</ol></div>
   <div class="wrap" style="padding-bottom:64px"><div class="box vcta"><div><h3>${bT("Why this matters for Liwa Box","لماذا يهمّ هذا صندوق ليوا")}</h3><p>${bT("Liwa's families have always moved between the oasis and the cities. Liwa Box keeps that link alive all year: their dates, honey and bakhoor travel to your city every month.","تنقّلت عائلات ليوا دائمًا بين الواحة والمدن، وصندوق ليوا يُبقي هذه الصلة حيّة طوال العام: تمورهم وعسلهم وبخورهم تصل إلى مدينتك كل شهر.")}</p></div><a class="btn" href="#visit">${bT("Plan a visit","خطّط لزيارة")}</a></div>
   <p class="small mut vsrc">${bT("Sources","المصادر")}: <a class="link" target="_blank" rel="noopener" href="https://abudhabiculture.ae/en/cultural-heritage/tangible/cultural-landscapes-and-oases/liwa-oasis">Abu Dhabi Culture: Liwa Oasis</a> · <a class="link" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Liwa_Oasis">Wikipedia: Liwa Oasis</a> · <a class="link" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Dhiyab_bin_Isa_Al_Nahyan">Wikipedia: Dhiyab bin Isa Al Nahyan</a> · <a class="link" target="_blank" rel="noopener" href="https://en.aletihad.ae/news/culture/4579511/javasxript:">Aletihad: forts of Liwa</a> · <a class="link" target="_blank" rel="noopener" href="https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/natural-wonders/tel-moreeb">Visit Abu Dhabi: Tel Moreeb</a> · <a class="link" target="_blank" rel="noopener" href="https://www.gulftoday.ae/news/2025/07/20/liwa-date-festival-attracts-more-than-50000-visitors">Gulf Today: Liwa Date Festival 2025</a> · <a class="link" target="_blank" rel="noopener" href="https://www.khaleejtimes.com/uae/liwa-festival-2027-opens-with-over-10000-drones-fireworks-show-tal-moreeb">Khaleej Times: Liwa 2027 opening</a>. ${bT("The gazelle story is a traditional account.","حكاية الغزال رواية متوارثة.")}</p></div>`;
+}
+
+
+/* ================= v21: shared Bridge chats and Stripe test checkout ================= */
+let BCFG={bridge:false,stripe:false};
+if(AI_URL){fetch(AI_URL+"/",{cache:"no-store"}).then(r=>r.json()).then(d=>{BCFG={bridge:!!d.bridge,stripe:!!d.stripe};bPoll(true);payReturn()}).catch(()=>payReturn())}else payReturn();
+async function bApi(path,body){const r=await fetch(AI_URL+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw d;return d}
+function bClean(m){const o={};for(const k of ["id","from","text","tr","lang","to","code","about","ai","err","at"])if(m[k]!==undefined&&m[k]!=="")o[k]=m[k];return o}
+function bPost(pid,vid,m){if(!BCFG.bridge||!m||m.pending||m.local)return;bApi("/bridge/post",{pid,vid,msg:bClean(m),pk:S.me===pid?S.bpk:undefined}).catch(()=>{})}
+function bMerge(th,msgs){let ch=false;for(const sm of msgs||[]){const i=th.findIndex(x=>x.id===sm.id);if(i<0){th.push(sm);ch=true}else{const lm=th[i];if(!lm.pending&&(lm.text!==sm.text||lm.tr!==sm.tr)){th[i]={...lm,...sm};ch=true}}}if(ch)th.sort((a,b)=>a.at-b.at);return ch}
+async function bPullV(pid){if(!BCFG.bridge)return;try{const d=await bApi("/bridge/thread",{pid,vid:S.bvid});if(bMerge(bThread(pid),d.msgs)){save();bRefresh()}}catch(e){}}
+let BPK_WARN=false;
+async function bPullP(pid){if(!BCFG.bridge||!pid)return;if(!S.bpk){if(!BPK_WARN){BPK_WARN=true}return}
+  try{const d=await bApi("/bridge/inbox",{pid,pk:S.bpk});let ch=false;
+    for(const t of d.threads||[]){if(t.vid===S.bvid){if(bMerge(bThread(pid),t.msgs))ch=true}else{const th=bThreadOf(pid,t.vid);if(bMerge(th,t.msgs))ch=true}}
+    if(ch){save();const r=curRoute();if(r.base==="studio"&&STAB==="msgs")bRefresh();else{const b=document.querySelector('[data-stab="msgs"]');if(b){b.querySelectorAll(".bun").forEach(x=>x.remove());b.insertAdjacentHTML("beforeend",bUnread())}}}
+  }catch(e){}}
+function bSelVid(pid){const c=bConvs(pid);if(!BSEL[pid]||!c.some(x=>x.vid===BSEL[pid]))BSEL[pid]=c.length?c[0].vid:S.bvid;return BSEL[pid]}
+function bConvList(pid){const c=bConvs(pid);if(c.length<2&&!(c[0]&&!c[0].me))return S.bpk||!BCFG.bridge?"":`<p class="small mut">${bT("Sign out and sign in again to see messages from visitors on other phones.","سجّل الخروج ثم الدخول مجددًا لترى رسائل الزوار من الهواتف الأخرى.")}</p>`;
+  const sel=bSelVid(pid);let n=0;
+  return c.map(x=>{n++;const last=x.msgs[x.msgs.length-1]||{},lang=(x.msgs.find(m=>m.from==="v"&&m.lang)||{}).lang||"",un=x.msgs.filter(m=>m.from==="v"&&m.at>(S.bseen[pid]||0)).length;
+    const tm=last.at?new Date(last.at).toLocaleTimeString(bAr()?"ar-AE":"en-GB",{hour:"2-digit",minute:"2-digit"}):"";
+    return `<button class="bconv ${x.vid===sel?"on":""}" data-bconv="${x.vid}"><b>${bT("Visitor","زائر")} ${num(n)}${x.me?` · ${bT("this device","هذا الجهاز")}`:""}</b><span>${esc(lang||"")}${lang&&tm?" · ":""}${tm}</span>${un?`<i class="bun">${num(un)}</i>`:""}</button>`}).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bconv]");if(!b)return;e.preventDefault();BSEL[S.me]=b.dataset.bconv;const el=$("blist");if(el)el.dataset.vid=b.dataset.bconv;bRefresh()});
+let BPT=null,BPN=0;
+function bPoll(now){clearTimeout(BPT);BPT=setTimeout(bPoll,5000);if(!BCFG.bridge||document.hidden)return;const r=curRoute();BPN++;
+  if(r.base==="bridge")bPullV(r.id&&r.id!=="liwa"?r.id:"honey");
+  else if(r.base==="studio"&&S.me&&(STAB==="msgs"||BPN%3===0||now))bPullP(S.me);}
+addEventListener("hashchange",()=>setTimeout(()=>bPoll(true),300));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)bPoll(true)});
+
+/* Stripe checkout (test mode) */
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-act=paystripe]");if(!el)return;e.preventDefault();e.stopPropagation();
+  if(!PAYFORM)return;const u=Object.fromEntries(new FormData(PAYFORM));const its=items().filter(x=>S.box[x.id]);if(!its.length)return;
+  el.disabled=true;el.textContent=S.lang==="ar"?"جارٍ فتح صفحة الدفع…":"Opening secure payment…";
+  const lines=its.map(x=>({name:x.n.en+" ("+x.sz.en+")",aed:x.pr,q:S.box[x.id]})).concat([{name:"Shared city box delivery",aed:15,q:1}]);
+  try{const d=await bApi("/pay/session",{lines,returnUrl:location.href.split("#")[0].split("?")[0],order:"LB-pending"});
+    S.payPending={u,box:{...S.box},city:S.city,at:Date.now(),id:d.id};save();location.href=d.url;
+  }catch(x){el.disabled=false;el.textContent=S.lang==="ar"?"ادفع عبر Stripe":"Pay with Stripe";toast(S.lang==="ar"?"تعذّر فتح صفحة الدفع. جرّب الدفع التجريبي.":"Couldn't open the payment page. Try the demo payment instead.")}
+},true);
+async function payReturn(){
+  const q=new URLSearchParams(location.search);const sid=q.get("paid"),cancel=q.get("paycancel");if(!sid&&!cancel)return;
+  history.replaceState(null,"",location.pathname+location.hash);
+  if(cancel){toast(S.lang==="ar"?"أُلغي الدفع. سلّتك كما هي.":"Payment cancelled. Your box is unchanged.");return}
+  const pp=S.payPending;if(!pp||pp.id!==sid){return}
+  try{const d=await bApi("/pay/check",{id:sid});
+    if(d.paid){S.box=pp.box;S.city=pp.city;S.payPending=null;save();createOrder(pp.u,"stripe",sid)}
+    else toast(S.lang==="ar"?"لم يكتمل الدفع.":"The payment was not completed.");
+  }catch(x){toast(S.lang==="ar"?"تعذّر التحقق من الدفع.":"Couldn't check the payment.")}
 }
 
 
