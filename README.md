@@ -1,6 +1,6 @@
 # Liwa Box · صندوق ليوا
 
-**One shared box from Liwa to your city.** Festival visitors reorder honey, dates and bakhoor from the families of Al Dhafra all year round. Every order for a city travels together in one monthly box, so even one jar costs AED 15 to send instead of AED 37 plus VAT. Visitors can also adopt a date bunch on a real Liwa palm and come back in July to pick it.
+**Adopt a palm in Liwa, and get its families' dates and honey in one shared box to your city.** Adopt a Palm is our main idea: visitors adopt a palm on a Liwa farm (alone, as a family, a school class or a company grove), follow it from pollination to harvest, gift it, and come back in July to pick it. Every order for a city travels together in one monthly box, so delivery is AED 15 per family.
 
 **Tatweer Hackathon Edition 2 · Track 2: Community ("From visitors to opportunity")**
 Team: Zayn and Arush (Year 7)
@@ -15,12 +15,12 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 
 ## What Liwa Box does
 
-![The shared city box and Name your own date bunch](docs/only.jpg)
+![The shared city box and Name your own palm](docs/only.jpg)
 
 | Feature | What it does |
 |---|---|
 | **Shared city box** | Orders for each city leave Liwa together once a month. Delivery is AED 15 per family instead of AED 37 plus VAT for a parcel sent alone. A live counter shows how full each city's box is. |
-| **Name your own date bunch** | Adopt one bunch on a real palm, get a photo at each stage (flowering to rutab), then pick it with the farmer on Harvest Day in July. Comes with a certificate and a calendar invitation. |
+| **Name your own palm** | Adopt one bunch on a real palm, get a photo at each stage (flowering to rutab), then pick it with the farmer on Harvest Day in July. Comes with a certificate and a calendar invitation. |
 | **Bridge: talk in any language** | Visitors write or speak to a producer in any language (English, Hindi, Urdu, Malayalam, Tagalog, Spanish and more). The producer's AI assistant answers straight away in the visitor's language, written and read aloud. The producer reads the whole chat in Arabic in the Producer studio, can reply in person (translated back automatically), and can switch the AI off. Chats are saved online, so the visitor and the producer can be on different phones. AI replies are always labelled. |
 | **Producer shops** | Each producer has a page with their story, a voice note, a QR code for their festival stall, a "Message in your language" button that opens Bridge, and WhatsApp buttons. |
 | **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. An **Orders** tab shows what to pack, a **Messages** tab shows every visitor conversation with unread counts, and AI designs posters for Instagram or the stall. |
@@ -35,6 +35,24 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | **Card payment through Stripe** | Checkout is connected to Stripe, a licensed payment provider: the visitor pays on Stripe's secure page and Liwa Box never sees card numbers. The prototype runs in Stripe **test mode** (test card 4242 4242 4242 4242), so no real money moves. If Stripe is not switched on, a clearly labelled demo payment is used instead. |
 | **Accessibility** | A larger-text button, a skip-to-content link, keyboard focus outlines, and less motion for people who turn motion off. |
 
+## What's new: Adopt a Palm and a year-round reason to come back
+
+![Adopt a Palm: more ways to adopt](docs/palm-ways.jpg)
+
+| Feature | What it does |
+|---|---|
+| **Adopt a Palm (main hook)** | Adopt a palm alone, as a **family** (up to six names), a **school class** (pupils join with a code) or a **company grove** (ten palms). Each palm gets its own page with a growth track (pollination, fruit set, rutab, harvest) and a certificate. |
+| **Gift a palm** | As Eidiya, a birthday present or for National Day, with a printable gift card and a share link. |
+| **Date points** | Every box order earns 1 point per AED, or 1.5 once you have adopted a palm. Points add extras to the next box or go toward adopting a palm. No multiplied points, no "we miss you" box and no donating points. Stored on the device (demo). |
+| **Story of the Palm cards** | One card in every box and on the site: date varieties, how every part of the palm was used, and one Arabic word each time. Customers collect all 12 over the year. Text is a draft to be checked by an Emirati heritage adviser. |
+| **Karam: Share a pack** | At checkout, add a small extra pack for a neighbour, a building guard or a friend, with a printed note. Tied to 2026, the UAE's Year of Family. |
+| **Palm of Giving (planned)** | The harvest of some palms goes to a licensed food charity in Ramadan, with Iftar boxes through a charity partner. Liwa Box never collects or holds money (Federal Law No. 3 of 2021). Shown as planned; the buttons are off until a licensed partner joins. |
+| **The Liwa Box Year** | One page with a card for each occasion: Liwa International Festival, Eid Al Etihad, Haq Al Laila, Ramadan, Eid Al Fitr, Eid Al Adha, Emirati Children's Day, Liwa Date Festival (Harvest Day) and Emirati Women's Day. Hijri dates are approximate. |
+
+| A palm's own page | The Liwa Box Year | Story of the Palm cards |
+|---|---|---|
+| ![Palm profile](docs/palm-profile.jpg) | ![Liwa Box Year](docs/year.jpg) | ![Heritage cards](docs/cards.jpg) |
+
 ## What already exists, and what is new
 
 | People use today | The gap | What Liwa Box adds |
@@ -43,7 +61,7 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | Instagram and WhatsApp selling | The producer answers every message by hand, usually only in Arabic, and arranges every delivery. | Listing by voice in Arabic, and Bridge answers visitors in their own language. |
 | Buying at the festival stall | After the festival there is no easy way to buy from the same family again. | Follow a producer and reorder all year, plus festival directions and history. |
 | Translation apps | Copy and paste between apps; the seller still has to reply. | A real two-way conversation with the producer, written and spoken. |
-| Date gift boxes | A one-off purchase with no link to a farm. | Adopt a Palm: a date bunch on a Liwa farm, picked with the farmer in July. |
+| Date gift boxes | A one-off purchase with no link to a farm. | Adopt a Palm: a palm on a Liwa farm, picked with the farmer in July. |
 
 ## Who in Al Dhafra benefits
 
@@ -51,11 +69,40 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 
 | Who | What they gain |
 |---|---|
-| **Producers** | Keep selling all year, not only at the festival. Keep 95% of every sale. Paid for date bunches months before harvest. |
+| **Producers** | Keep selling all year, not only at the festival. Keep 95% of every sale. Paid for palmes months before harvest. |
 | **Young people of Al Dhafra** | Paid local jobs: AED 4 for every order packed, AED 20 for every family hosted on Harvest Day, AED 10 per bunch for farm photos. |
 | **Visitors** | The taste of Liwa at home, delivery for AED 15, and a reason to come back to Liwa in July. |
 
 ## How the money works
+
+### Proof: why one parcel from Liwa is so expensive
+
+We checked Aramex's online price calculator (18 December 2026) for the same small parcel (1.45 kg, 25 × 20 × 15 cm):
+
+| Route | Aramex result |
+|---|---|
+| Abu Dhabi → Dubai | **AED 52.80** including tax (standard overnight) |
+| Liwa Region → Dubai | **No rates available**: Liwa is a remote area, so a single parcel can't even be booked online |
+
+| Abu Dhabi to Dubai: AED 52.80 | Liwa to Dubai: no rates |
+|---|---|
+| ![Aramex quote Abu Dhabi to Dubai](docs/aramex-abudhabi-dubai.png) | ![Aramex no rates from Liwa](docs/aramex-liwa-no-rates.png) |
+
+### How Liwa Box can charge AED 15
+
+Instead of one parcel per family, a city's orders are packed together in Liwa once a month and collected in one courier pickup.
+
+| Monthly Dubai box, 12 families | AED |
+|---|---|
+| Families pay 12 × 15 | 180 |
+| Courier: two 10 kg cartons, 2 × (34 + 8 remote-area fee) + fuel | − 90 |
+| Packing materials, 12 × 2 | − 24 |
+| Young packer's pay, 12 × 4 | − 48 |
+| **Left over** | **18** |
+
+- Courier cost per family: 90 ÷ 12 = **AED 7.50**, compared with AED 52.80 for one parcel on the easier Abu Dhabi route.
+- Break-even: at **10 families**, 10 × 15 = 150 covers courier 90 + packing 20 + packer 40 = 150.
+- Courier prices for the cartons are estimates from published price lists; a written quote is our next step.
 
 ![How the money works](docs/costs.jpg)
 
@@ -122,7 +169,7 @@ Courier prices come from published UAE price lists (sources below). We will conf
 Open https://zaynnotfound.github.io/liwabox/ and use the **"Testing Liwa Box? Try it as: Producer / Visitor"** bar at the top of every page. No sign-up is needed.
 
 - **Producer:** opens the producer sign-in. Sign in with username `ummsaeed.honey` and password `honey` (Umm Saeed, a sample beekeeper) to open **List by voice**. Say or type a product, size and price, for example "Samar honey, 500 gram jar, 140 dirhams". AI writes the listing in Arabic and English, and a **Producer payout** card shows the producer's 95% share, updating as the price changes. The microphone listens in the language the app is set to (English or Arabic) and works best in Chrome, Edge or Safari. The **AI poster maker** tab designs a poster.
-- **Visitor:** opens the shop. Switch between English and Arabic at the top, add products to your box, check out into your city's AED 15 shared box, or adopt and name a date bunch under **Adopt a palm**.
+- **Visitor:** opens the shop. Switch between English and Arabic at the top, add products to your box, check out into your city's AED 15 shared box, or adopt and name a palm under **Adopt a palm**.
 - **Bridge on two devices:** on one phone, open a producer page and tap **Message in your language**, then write or speak in any language. On a second device, sign in as `ummsaeed.honey` / `honey` and open **Messages · Bridge** in the Producer studio. The visitor's message appears in Arabic within a few seconds, and a reply typed in Arabic reaches the phone in the visitor's language.
 
 
