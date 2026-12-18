@@ -440,7 +440,7 @@ footer p{opacity:.8;font-size:15px;max-width:44ch}
 /* ===== v6 ===== */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--saf);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
-html.big body{zoom:1.18}
+html.big body{zoom:1.12}
 .fillc{display:grid;gap:10px;padding:18px 20px;border-radius:20px;background:var(--palm3)}
 .fillc.dark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
 .fillc .btn{justify-self:start}
@@ -681,6 +681,64 @@ footer h4::after{content:"";display:block;width:28px;height:3px;margin-top:8px;b
 .top .nav a:hover{background:rgba(255,255,255,.14)}
 .cartb b{background:var(--uae-green)!important;color:#fff!important}
 .brand img{box-shadow:0 0 0 2px #fff;background:#fff}
+/* ===== v14: calmer, neater type that fits every box, also in Larger text ===== */
+body{font-size:15px;line-height:1.55}
+h1,h2,h3,h4,p,li,b,span,a,button,label,td,th{overflow-wrap:break-word}
+.hero h1{font-size:clamp(32px,4.2vw,50px);max-width:15ch;line-height:1.08}
+.hero p{font-size:16px;max-width:52ch}
+h2,.sh h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.sh p,.sh>div>p{font-size:15px}
+.box h3,.card h3,.wcard h3,.role h3{font-size:18px}
+.cat h3{font-size:20px}.cat p{font-size:13.5px}.cat .tx{padding:18px 18px 0}
+.top .nav a{padding:8px 11px;font-size:14.5px}
+.top .bar{gap:12px}
+.btn{font-size:15px}
+.small,.note,.mut{font-size:14px}
+@media(max-width:720px){
+  body{font-size:15px}
+  .hero h1{font-size:30px}
+  h2,.sh h2{font-size:23px}
+  .cat h3{font-size:17px}.cat p{font-size:12.5px}.cat .tx{padding:14px 14px 0}
+  .ticket h3,.box h3{font-size:17px}
+  html.big body{zoom:1.06}
+  html.big .brand span{font-size:15px}
+  html.big .top .bar{gap:6px}
+  html.big .wrap{padding-inline:16px}
+}
+@media(min-width:721px) and (max-width:1400px){html.big .top .nav a{padding:7px 8px;font-size:13.5px}html.big .top .pill{padding-inline:10px}}
+/* v14b: amounts never break, compact assistant button */
+.vs b,.tk2 b,.paya,.cmp b,.pctot b,.kpi b,.tally b{white-space:nowrap}
+@media(max-width:720px){.vs b{font-size:26px}.vs small,.vs span{font-size:12.5px}.ticket .tk2 b{font-size:20px}}
+.fab{height:56px;width:56px;padding:0;justify-content:center;bottom:20px}
+.fab i{width:44px;height:44px}
+.fab span{position:absolute;inset-inline-end:64px;white-space:nowrap;background:var(--ink);color:#fff;padding:8px 12px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .15s}
+.fab:hover span,.fab:focus-visible span{opacity:1}
+@media(max-width:720px){.fab{bottom:84px;width:52px;height:52px}.fab i{width:40px;height:40px}}
+.tk2 em{white-space:nowrap}
+/* v15: route map */
+.rsec{background:#fff;border-block:1px solid var(--line)}
+.rgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;padding-block:8px}
+.rk{color:var(--uae-red);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.rgrid h2{margin-bottom:10px}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.rstats div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;background:#fff}
+.rstats b{font-size:22px;color:var(--uae-green);white-space:nowrap}.rstats span{font-size:13px;color:var(--mut)}
+.rmap{margin:0;background:linear-gradient(180deg,#F2F7F4,#FBF3EC);border:1px solid var(--line);border-radius:22px;padding:10px}
+.rmap svg{width:100%;height:auto;display:block}
+.rcoast{fill:none;stroke:#9CC9E0;stroke-width:6;stroke-linecap:round;opacity:.6}
+.rsea{fill:#5D93AE;font-size:13px;font-style:italic}
+.rt{fill:none;stroke:#C9CFCB;stroke-width:3;stroke-dasharray:6 7}
+.rt.on{stroke:var(--uae-red);stroke-width:3.5;animation:rdash 1.2s linear infinite}
+@keyframes rdash{to{stroke-dashoffset:-26}}
+.rbox rect{fill:#C08A4B;stroke:#7A4E2A;stroke-width:1.5}.rbox path{stroke:#7A4E2A;stroke-width:1.5;fill:none}
+.rcity circle{fill:#fff;stroke:var(--uae-green);stroke-width:4}.rcity.on circle{fill:var(--uae-green)}
+.rcity text,.rliwa text{font-size:15px;font-weight:700;fill:#1F2937}.rcity .km{font-size:12px;font-weight:500;fill:#6B7280}
+.rliwa circle{fill:var(--uae-red)}.rliwa .rl{fill:#fff;font-size:16px}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr;gap:20px;padding-block:0}}
+@media(max-width:720px){.rcity text,.rliwa text{font-size:24px}.rcity .km{font-size:19px}.rsea{font-size:19px}.rmap{padding:4px}.rstats b{font-size:18px}.rstats span{font-size:12px}.rstats div{padding:10px}}
+@media(prefers-reduced-motion:reduce){.rt.on{animation:none}.rbox{display:none}}
+[dir=rtl] .fab{padding:0}
+@media(max-width:720px){.rsea{display:none}}
 </style>
 
 <footer>
@@ -718,12 +776,12 @@ prod_h:"Our producers",prod_p:"Three families, three crafts, one shared box.",vi
 box_h:"My city box",box_p:"Everything you add from different producers is packed together in Liwa and travels in one trip to your city.",where:"Deliver to",leave:"Leaves Liwa",arrive:"Arrives",empty_box:"Your box is empty",empty_p:"Add something you loved at the festival.",remove:"Remove",
 save_h:"What the shared box saves you",sep:"Sent alone: {n} parcels",shared:"Your share of one city box",you_save:"You save {m} on delivery",assump:"A parcel sent alone from Liwa costs AED 37 plus VAT (Quiqup remote-area price). In the shared box: AED 15 per family, collected from your city's Liwa Box point.",
 sub:"Products",deliv:"Shared delivery",total:"Total",checkout:"Continue to checkout",
-co_h:"Delivery details",name:"Full name",phone:"Mobile number",area:"Area and building",gift:"Add a gift note (optional)",pay:"Payment",cod:"Online card payment",place:"Place order",back_box:"Back to box",req:"Please add your name, mobile and area.",
-ord_h:"Your order is placed",ord_p:"Order {id}. We have told the producers, and a young packer in Liwa will prepare your items for the next shared box.",track:"Track order",cont:"Continue shopping",
+co_h:"Delivery details",name:"Full name",phone:"Mobile number",area:"Your area (to find your nearest pickup point)",gift:"Add a gift note (optional)",pay:"Payment",cod:"Online card payment",place:"Place order",back_box:"Back to box",req:"Please add your name, mobile and area.",
+ord_h:"Your order is placed",ord_p:"Demo order {id}. No money was taken. In the live service, the producers are told straight away and a young packer in Liwa prepares your items for the next shared box.",track:"Track order",cont:"Continue shopping",
 st:["Placed","Packed in Liwa","On the way","Delivered"],
 orders_h:"My orders",orders_none:"No orders yet.",ord:"Order",items:"items",
 adopt_h:"Adopt a date bunch",adopt_p:"Farmers already water and care for the palms. You adopt one bunch, follow it as it ripens and share the July harvest.",stages:[["Flowering","Feb"],["Pollination","Mar"],["Kimri","Apr–May"],["Khalal","Jun"],["Rutab","Jul"]],stage_say:["The palm opens its flowers. Your bunch begins here.","Each bunch is pollinated by hand from the top of the palm.","Small, green and hard. Patience!","Yellow and crunchy. Some families love them like this.","Soft, sweet rutab. Harvest day: come and pick it with us."],
-pick:"Choose a farm",left:"{n} of {t} bunches left",nameit:"Name your bunch",name_ph:"e.g. Noor",enjoy:"How will you enjoy it?",visit_h:"Harvest Day in Liwa",box_d:"Delivered in my July box",adopt_b:"Adopt for {m}",cert_h:"{b} is yours",cert_p:"Adopted at {f}. Your first photo arrives in February when the palm flowers.",dl_cert:"Download certificate",illus:"Photos are illustrations of each stage.",your_bunch:"Your bunch",adopted:"Your adoptions",
+pick:"Choose a farm",left:"{n} of {t} bunches left",nameit:"Name your bunch",name_ph:"e.g. Noor",enjoy:"How will you enjoy it?",visit_h:"Harvest Day in Liwa",box_d:"Delivered in my July box",adopt_b:"Try demo adoption · {m}",cert_h:"{b} is yours",cert_p:"Demo adoption at {f}: no palm is reserved and no money is taken. In the live service, your first photo arrives in February when the palm flowers.",dl_cert:"Download certificate",illus:"Photos are illustrations of each stage.",your_bunch:"Your bunch",adopted:"Your adoptions",
 st_h:"Producer studio",st_p:"Everything a producer needs to keep selling after the festival, in Arabic, by voice.",as:"Signed in as",t_over:"Overview",t_voice:"List by voice",t_poster:"AI poster maker",t_items:"My products",t_orders:"Orders",
 k1:"Orders this month",k2:"Repeat customers",k3:"Earnings",k4:"Delivery saved",chart_h:"Orders per week",chart_n:"Orders kept coming after the festival because visitors could reorder from home.",wk:["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6"],fest:"Festival",
 v_h:"Describe it. AI writes the listing.",v_p:"Tap the microphone and say the product, size and price, or type them, or add a photo. AI writes the listing in Arabic and English, and you can edit every word.",v_tap:"Tap to speak",v_stop:"Listening… tap to stop",v_type:"Or type it here",v_ph:"عسل سدر، خمسمية غرام، بمية وثمانين درهم",v_photo:"Add a product photo",v_go:"Write my listing",v_ready:"Your listing",v_pub:"Publish to my shop",v_pubd:"Published to your shop",ai_off:"AI isn't available in this view. A sample listing is shown.",
@@ -731,7 +789,7 @@ po_h:"Make a poster in seconds",po_p:"Describe what you want. AI designs the pos
 items_h:"My products",it_name:"Product",it_price:"Price (AED)",it_stock:"Stock",it_save:"Save changes",it_saved:"Saved",
 so_none:"No orders for this shop yet. Place one from the shop to see it here.",mark:"Mark as {s}",
 g_name:"Liwa Guide",g_sub:"AI assistant · answers anything",g_hi:"Marhaba! I'm Liwa Guide. Ask me anything: what to buy, how the shared box works, recipes with dates, or what's happening in Liwa. I can also add things to your box.",g_ph:"Ask anything…",g_sugs:["What makes Sidr honey special?","Build me a gift box under AED 250","When does my Dubai box leave?","A quick recipe with Khalas dates"],g_note:"AI can make mistakes, so please check important details.",
-p_sub:"AI replies in the producer's own voice",p_note:"Replies from {n} are written by AI.",p_sugs:["When was this made?","Can you add a gift note?","How should I store it?","Tell me about your family"],
+p_sub:"AI demo of a sample producer",p_note:"Replies from {n} are written by AI.",p_sugs:["When was this made?","Can you add a gift note?","How should I store it?","Tell me about your family"],
 ai_err:"I couldn't reach the AI just now. Please try again in a moment.",ai_none:"AI chat isn't available in this view. Open the app in Claude to talk to {n}.",speak:"Read aloud",
 about_h:"Why Liwa Box exists",about_p:"Visitors come to Al Dhafra for the festivals, but much of the value leaves when they do. Liwa Box keeps it flowing back to Liwa all year.",team:"The team",z:"Year 7 · Product and demo lead",a:"Year 7 · Research and evidence lead",facts:[["700,000+","visitors at the last Liwa International Festival"],["465+","farmers at the 2026 Liwa Dates Festival"],["220 km","from Liwa to Abu Dhabi, further to Dubai"]],src:"Figures: Gulf News, Aug and Oct 2026. Shop, order and farm figures in this app are demo data.",
 aed:"AED",close:"Close",li_h:"Producer sign in",li_p:"Sign in to manage your shop, list products by voice, design posters and pack orders.",li_u:"Username",li_pw:"Password",li_show:"Show",li_hide:"Hide",li_go:"Sign in",li_bad:"That username or password doesn't match. Check and try again.",li_demo:"Demo sign-in for this prototype. In a real launch each producer would sign in with their mobile number and a one-time code.",li_out:"Sign out",li_hi:"Marhaba, {n}",li_new:"New producer? Visit the Liwa Box stall at the next festival to join.",days:"days",copy:"Copy link",copied:"Link copied",qr_t:"Scan to reorder from home"
@@ -751,12 +809,12 @@ prod_h:"منتجونا",prod_p:"ثلاث عائلات، ثلاث حِرف، وص
 box_h:"صندوق مدينتي",box_p:"كل ما تضيفه من منتجين مختلفين يُعبّأ معًا في ليوا ويسافر في رحلة واحدة إلى مدينتك.",where:"التوصيل إلى",leave:"يغادر ليوا",arrive:"يصل",empty_box:"صندوقك فارغ",empty_p:"أضف شيئًا أحببته في المهرجان.",remove:"إزالة",
 save_h:"ما يوفّره لك الصندوق المشترك",sep:"إرسال منفرد: {n} طرود",shared:"حصتك من صندوق المدينة",you_save:"توفّر {m} في التوصيل",assump:"يكلّف الطرد المنفرد من ليوا ٣٧ درهمًا مع ضريبة القيمة المضافة (سعر Quiqup للمناطق النائية). في الصندوق المشترك: ١٥ درهمًا لكل عائلة، تستلم طلبها من نقطة صندوق ليوا في مدينتها.",
 sub:"المنتجات",deliv:"التوصيل المشترك",total:"المجموع",checkout:"تابع إلى الدفع",
-co_h:"تفاصيل التوصيل",name:"الاسم الكامل",phone:"رقم الجوال",area:"المنطقة والمبنى",gift:"أضف بطاقة هدية (اختياري)",pay:"الدفع",cod:"الدفع الإلكتروني بالبطاقة",place:"أكّد الطلب",back_box:"رجوع إلى الصندوق",req:"يرجى إضافة الاسم والجوال والمنطقة.",
-ord_h:"تم تأكيد طلبك",ord_p:"الطلب {id}. أبلغنا المنتجين، وسيجهّز شاب من ليوا منتجاتك للصندوق المشترك القادم.",track:"تتبّع الطلب",cont:"تابع التسوق",
+co_h:"تفاصيل التوصيل",name:"الاسم الكامل",phone:"رقم الجوال",area:"منطقتك (لتحديد أقرب نقطة استلام)",gift:"أضف بطاقة هدية (اختياري)",pay:"الدفع",cod:"الدفع الإلكتروني بالبطاقة",place:"أكّد الطلب",back_box:"رجوع إلى الصندوق",req:"يرجى إضافة الاسم والجوال والمنطقة.",
+ord_h:"تم تأكيد طلبك",ord_p:"طلب تجريبي {id}. لم يُخصم أي مبلغ. في الخدمة الفعلية يُبلَّغ المنتجون فورًا، ويجهّز شاب من ليوا منتجاتك للصندوق المشترك القادم.",track:"تتبّع الطلب",cont:"تابع التسوق",
 st:["تم الطلب","عُبّئ في ليوا","في الطريق","تم التوصيل"],
 orders_h:"طلباتي",orders_none:"لا توجد طلبات بعد.",ord:"طلب",items:"منتجات",
 adopt_h:"تبنَّ عذق تمر",adopt_p:"المزارعون يسقون النخيل ويعتنون به أصلًا. أنت تتبنى عذقًا واحدًا، وتتابع نضجه، وتشارك في حصاد يوليو.",stages:[["الإزهار","فبراير"],["التلقيح","مارس"],["الكمري","أبريل–مايو"],["الخلال","يونيو"],["الرطب","يوليو"]],stage_say:["تتفتح أزهار النخلة. هنا يبدأ عذقك.","يُلقّح كل عذق باليد من أعلى النخلة.","صغير وأخضر وقاسٍ. صبرًا!","أصفر ومقرمش. بعض العائلات تحبه هكذا.","رطب طري وحلو. يوم الحصاد: تعال واقطفه معنا."],
-pick:"اختر مزرعة",left:"تبقّى {n} من {t} عذقًا",nameit:"سمِّ عذقك",name_ph:"مثلًا: نور",enjoy:"كيف ستستمتع به؟",visit_h:"يوم الحصاد في ليوا",box_d:"توصيل في صندوق يوليو",adopt_b:"تبنَّه مقابل {m}",cert_h:"{b} أصبح لك",cert_p:"تبنّيته في {f}. تصلك أول صورة في فبراير عندما تُزهر النخلة.",dl_cert:"حمّل الشهادة",illus:"الصور توضيحية لكل مرحلة.",your_bunch:"عذقك",adopted:"عذوقك",
+pick:"اختر مزرعة",left:"تبقّى {n} من {t} عذقًا",nameit:"سمِّ عذقك",name_ph:"مثلًا: نور",enjoy:"كيف ستستمتع به؟",visit_h:"يوم الحصاد في ليوا",box_d:"توصيل في صندوق يوليو",adopt_b:"جرّب التبني التجريبي · {m}",cert_h:"{b} أصبح لك",cert_p:"تبنٍّ تجريبي في {f}: لا يُحجز عذق ولا يُخصم أي مبلغ. في الخدمة الفعلية تصلك أول صورة في فبراير عندما تُزهر النخلة.",dl_cert:"حمّل الشهادة",illus:"الصور توضيحية لكل مرحلة.",your_bunch:"عذقك",adopted:"عذوقك",
 st_h:"استوديو المنتج",st_p:"كل ما يحتاجه المنتج ليواصل البيع بعد المهرجان، بالعربية وبالصوت.",as:"مسجّل باسم",t_over:"نظرة عامة",t_voice:"أضف بالصوت",t_poster:"صانع الملصقات",t_items:"منتجاتي",t_orders:"الطلبات",
 k1:"طلبات هذا الشهر",k2:"عملاء عائدون",k3:"الأرباح",k4:"ما وفّره التوصيل المشترك",chart_h:"الطلبات أسبوعيًا",chart_n:"استمرت الطلبات بعد المهرجان لأن الزوار أصبحوا يطلبون من بيوتهم.",wk:["أ١","أ٢","أ٣","أ٤","أ٥","أ٦"],fest:"المهرجان",
 v_h:"صِف منتجك، والذكاء الاصطناعي يكتب الإعلان",v_p:"اضغط على الميكروفون وقل اسم المنتج وحجمه وسعره، أو اكتبها، أو أضف صورة. يكتب الذكاء الاصطناعي الإعلان بالعربية والإنجليزية، ويمكنك تعديل كل كلمة.",v_tap:"اضغط وتكلّم",v_stop:"جارٍ الاستماع… اضغط للإيقاف",v_type:"أو اكتبه هنا",v_ph:"عسل سدر، خمسمية غرام، بمية وثمانين درهم",v_photo:"أضف صورة المنتج",v_go:"اكتب إعلاني",v_ready:"إعلانك",v_pub:"انشر في متجري",v_pubd:"نُشر في متجرك",ai_off:"الذكاء الاصطناعي غير متاح هنا. هذا إعلان نموذجي.",
@@ -764,7 +822,7 @@ po_h:"اصنع ملصقًا في ثوانٍ",po_p:"صِف ما تريد. يصم�
 items_h:"منتجاتي",it_name:"المنتج",it_price:"السعر (درهم)",it_stock:"المخزون",it_save:"احفظ التغييرات",it_saved:"تم الحفظ",
 so_none:"لا توجد طلبات لهذا المتجر بعد. اطلب من المتجر لتراها هنا.",mark:"علّمه: {s}",
 g_name:"دليل ليوا",g_sub:"مساعد ذكي · يجيب عن كل شيء",g_hi:"مرحبًا! أنا دليل ليوا. اسألني أي شيء: ماذا تشتري، كيف يعمل الصندوق المشترك، وصفات بالتمر، أو ما يحدث في ليوا. ويمكنني أيضًا إضافة منتجات إلى صندوقك.",g_ph:"اسأل أي شيء…",g_sugs:["ما الذي يميز عسل السدر؟","اقترح صندوق هدية بأقل من ٢٥٠ درهمًا","متى يغادر صندوق دبي؟","وصفة سريعة بتمر الخلاص"],g_note:"قد يخطئ الذكاء الاصطناعي. تحقّق من التفاصيل المهمة.",
-p_sub:"يرد الذكاء الاصطناعي بصوت المنتج نفسه",p_note:"ردود {n} يكتبها الذكاء الاصطناعي.",p_sugs:["متى صُنع هذا؟","هل يمكن إضافة بطاقة هدية؟","كيف أحفظه؟","حدّثني عن عائلتك"],
+p_sub:"عرض تجريبي بالذكاء الاصطناعي لمنتج نموذجي",p_note:"ردود {n} يكتبها الذكاء الاصطناعي.",p_sugs:["متى صُنع هذا؟","هل يمكن إضافة بطاقة هدية؟","كيف أحفظه؟","حدّثني عن عائلتك"],
 ai_err:"تعذّر الوصول إلى الذكاء الاصطناعي الآن. حاول مرة أخرى بعد قليل.",ai_none:"المحادثة الذكية غير متاحة هنا. افتح التطبيق في Claude للتحدث مع {n}.",speak:"اقرأ بصوت عالٍ",
 about_h:"لماذا صندوق ليوا؟",about_p:"يأتي الزوار إلى الظفرة من أجل المهرجانات، لكن جزءًا كبيرًا من القيمة يغادر معهم. صندوق ليوا يعيدها إلى ليوا طوال العام.",team:"الفريق",z:"الصف السابع · قائد المنتج والعرض",a:"الصف السابع · قائد البحث والأدلة",facts:[["+700,000","زائر في آخر دورة لمهرجان ليوا الدولي"],["+465","مزارعًا في مهرجان ليوا للرطب 2026"],["220 كم","من ليوا إلى أبوظبي، وأبعد إلى دبي"]],src:"الأرقام: غلف نيوز، أغسطس وأكتوبر 2026. أرقام المتاجر والطلبات والمزارع بيانات تجريبية.",
 aed:"درهم",close:"إغلاق",li_h:"دخول المنتجين",li_p:"سجّل الدخول لإدارة متجرك، وإضافة المنتجات بالصوت، وتصميم الملصقات، وتجهيز الطلبات.",li_u:"اسم المستخدم",li_pw:"كلمة المرور",li_show:"إظهار",li_hide:"إخفاء",li_go:"تسجيل الدخول",li_bad:"اسم المستخدم أو كلمة المرور غير صحيحة. تحقّق وحاول مرة أخرى.",li_demo:"تسجيل دخول تجريبي لهذا النموذج. عند الإطلاق الحقيقي يسجّل كل منتج برقم جواله ورمز لمرة واحدة.",li_out:"تسجيل الخروج",li_hi:"مرحبًا، {n}",li_new:"منتج جديد؟ زر منصة صندوق ليوا في المهرجان القادم للانضمام.",days:"أيام",copy:"انسخ الرابط",copied:"نُسخ الرابط",qr_t:"امسح لتطلب من البيت"
@@ -1203,7 +1261,7 @@ function vAbout(){
 
 /* ================= v5: who gains, costs, jobs, harvest day, WhatsApp, demo-day card ================= */
 const NT={en:{
-h2_k:"From the families of Liwa to your door",h2_h:"One shared box from Liwa to your city",h2_p:"Reorder honey, dates and bakhoor from the families you met at the festival. Every order for your city travels together, so even one jar costs AED 15 to send instead of AED 37.",h2_b1:"Start my box",h2_b2:"Name a date bunch",
+h2_k:"From the families of Liwa to your city",h2_h:"One shared box from Liwa to your city",h2_p:"Reorder honey, dates and bakhoor from the families you met at the festival. Every order for your city travels together, so even one jar costs AED 15 to send instead of AED 37.",h2_b1:"Start my box",h2_b2:"Name a date bunch",
 h2_t:"Next {c} box",h2_t2:"Leaves Liwa on {d}",h2_t3:"Delivery per family",
 only_h:"Only on Liwa Box",only_p:"Two ideas you won't find at any festival stall.",
 o1_h:"The shared city box",o1_p:"Instead of one courier parcel per order, every family's order for your city leaves Liwa together once a month.",o1_a:"Sent alone",o1_a2:"Plus VAT, for one parcel from Liwa",o1_t:"In the shared box",o1_t2:"Collect from your city's Liwa Box point",o1_f:"The box covers its own costs from {b} families. Every family after that makes it cheaper to run.",o1_b:"See my box",
@@ -1218,7 +1276,7 @@ mo_h:"Where your AED 15 goes",mo_p:"Delivery money pays for the courier, the pac
 sample:"Umm Saeed, Abu Hamad and Mariam are sample producers. They show how real Liwa shops will look.",
 imp_h:"Our goal for the first season",
 /* costs */
-c_h:"How the money works",c_p:"Simple numbers so anyone can check that Liwa Box pays for itself.",c_est:"Courier prices come from published UAE price lists (sources at the bottom of this page). We will confirm them with a written quote before the first box.",
+c_h:"How the money works",c_p:"Simple numbers so anyone can check that Liwa Box pays for itself.",c_est:"Courier prices come from published UAE price lists (sources at the bottom of this page). We will confirm them with a written quote before the first box. Not yet included: card payment fees (about 2 to 3%) and a thank-you for the collection host.",
 c1_h:"One shared city box",c1_n:"Families in the box",c_fee:"Delivery paid by families",c_cour:"Courier: Liwa to the city, two 10 kg cartons",c_pack:"Packing materials",c_pay:"Young packer's pay",c_left:"Left over",
 c_ok:"This box pays for itself.",c_no:"{n} more families needed. Small boxes wait for the next monthly date.",c_save:"Families save {m} together compared with sending alone.",c_each:"Sent alone: {a} plus VAT each. In the shared box: {b} each.",
 c2_h:"A jar of Sidr honey, {m}",c2_prod:"Umm Saeed keeps",c2_lb:"Liwa Box fee, which runs the app",
@@ -1227,7 +1285,7 @@ c4_h:"Running the app",c4:[["Website","GitHub Pages","AED 0"],["AI helper and ac
 /* join */
 j_h:"Work with Liwa Box",j_p:"Paid roles for young people of Al Dhafra, and a shop for every producer.",
 roles:[["packer","Box packer","One day a month in Mezaira'a","AED 4 for every order packed"],["host","Harvest Day host","Weekends in July","AED 20 for every family you host"],["photo","Photo reporter","One farm visit a month, Feb to Jul","AED 10 per bunch, for 5 photos"],["producer","Producer","Sell honey, dates, bakhoor or crafts","Keep 95% of every sale"]],
-j_f:"Tell us about you",j_name:"Your name",j_town:"Town",j_role:"I'd like to be a",j_age:"Age",j_a1:"16 or 17",j_a2:"18 or over",j_par:"My parent or guardian has agreed",j_wa:"WhatsApp number",j_go:"Send",j_req:"Please fill in your name, town and WhatsApp number.",j_parreq:"Under 18? Please tick that your parent or guardian agrees.",j_ok:"Thank you, {n}. We'll message you on WhatsApp before the next box leaves Liwa.",j_priv:"Your details stay on this device until we contact you.",
+j_f:"Tell us about you",j_name:"Your name",j_town:"Town",j_role:"I'd like to be a",j_age:"Age",j_a1:"16 or 17",j_a2:"18 or over",j_par:"My parent or guardian has agreed",j_wa:"WhatsApp number",j_go:"Send",j_req:"Please fill in your name, town and WhatsApp number.",j_parreq:"Under 18? Please tick that your parent or guardian agrees.",j_ok:"Thank you, {n}! In this prototype your details stay on this device. In the live service, we would message you on WhatsApp before the next box leaves Liwa.",j_priv:"Your details stay on this device until we contact you.",
 towns:["Mezaira'a","Liwa Oasis","Hameem","Madinat Zayed","Ghayathi","Ruwais","Sila","Another town"],
 /* whatsapp */
 wa_b:"WhatsApp {n}",wa_share:"Share on WhatsApp",wa_msg:"Hello {n}, I found your shop on Liwa Box.",wa_sh:"Look at {s} on Liwa Box: {u}",wa_h:"Your WhatsApp number",wa_p:"Visitors see a WhatsApp button on your shop page.",wa_save:"Save number",wa_ok:"WhatsApp number saved.",wa_bad:"Please enter a UAE mobile number, e.g. 050 123 4567.",
@@ -1235,10 +1293,10 @@ wa_b:"WhatsApp {n}",wa_share:"Share on WhatsApp",wa_msg:"Hello {n}, I found your
 inv_b:"Harvest Day invitation",inv_h:"You're invited to Harvest Day",inv_p:"Come back to Liwa and pick {b} with {w} at {f}. Young guides from Liwa will host you, with Arabic coffee and fresh rutab.",inv_when:"When",inv_where:"Where",inv_cal:"Add to calendar",inv_t:"6:00 to 10:00 am, before the heat",
 why_h:"Why come back in July?",why_p:"July is the Liwa Date Festival and harvest time. Adopting a bunch gives you a reason, and a date, to return.",
 /* card */
-k_h:"Taste Liwa at home",k_p:"Scan to pre-order from today's producers. Your order travels to your city in the next shared box.",k_o:"Pre-orders today",k_a:"Bunches adopted today",k_print:"Print table card",k_live:"Updates live",k_local:"Counted on this device",k_n:"Demo-day table card",
+k_h:"Taste Liwa at home",k_p:"Scan to pre-order from today's producers. Your order travels to your city in the next shared box.",k_o:"Demo orders today",k_a:"Demo adoptions today",k_print:"Print table card",k_live:"Updates live",k_local:"Counted on this device",k_n:"Demo-day table card",
 f_more:"Liwa Box",f_costs:"How the money works",f_join:"Work with us",f_card:"Demo-day table card"
 },ar:{
-h2_k:"من عائلات ليوا إلى بابك",h2_h:"صندوق واحد مشترك من ليوا إلى مدينتك",h2_p:"اطلب مجددًا العسل والتمور والبخور من العائلات التي قابلتها في المهرجان. كل طلبات مدينتك تسافر معًا، فتكلفة إرسال جرة واحدة ١٥ درهمًا بدلًا من ٣٧.",h2_b1:"ابدأ صندوقي",h2_b2:"سمِّ عذق تمر",
+h2_k:"من عائلات ليوا إلى مدينتك",h2_h:"صندوق واحد مشترك من ليوا إلى مدينتك",h2_p:"اطلب مجددًا العسل والتمور والبخور من العائلات التي قابلتها في المهرجان. كل طلبات مدينتك تسافر معًا، فتكلفة إرسال جرة واحدة ١٥ درهمًا بدلًا من ٣٧.",h2_b1:"ابدأ صندوقي",h2_b2:"سمِّ عذق تمر",
 h2_t:"صندوق {c} القادم",h2_t2:"يغادر ليوا {d}",h2_t3:"التوصيل لكل عائلة",
 only_h:"فقط في صندوق ليوا",only_p:"فكرتان لن تجدهما عند منصة المهرجان.",
 o1_h:"صندوق المدينة المشترك",o1_p:"بدل طرد منفصل لكل طلب، تغادر طلبات كل العائلات في مدينتك ليوا معًا مرة كل شهر.",o1_a:"إرسال منفرد",o1_a2:"مع الضريبة، طرد واحد من ليوا",o1_t:"في الصندوق المشترك",o1_t2:"استلم من نقطة صندوق ليوا في مدينتك",o1_f:"يغطي الصندوق تكاليفه من {b} عائلات، وكل عائلة بعدها تجعل تشغيله أرخص.",o1_b:"اعرض صندوقي",
@@ -1252,7 +1310,7 @@ yr:[["ديسمبر – يناير","مهرجان ليوا الدولي","قاب�
 mo_h:"أين تذهب الـ١٥ درهمًا",mo_p:"تغطي رسوم التوصيل شركة الشحن والتغليف وأجر شاب من ليوا يغلّف الصندوق. ويحتفظ المنتج بـ٩٥٪ من سعر المنتج.",mo_b:"اعرف أين يذهب المال",
 sample:"أم سعيد وأبو حمد ومريم منتجون نموذجيون، يوضحون كيف ستبدو متاجر ليوا الحقيقية.",
 imp_h:"هدفنا للموسم الأول",
-c_h:"كيف تُوزَّع الأموال",c_p:"أرقام بسيطة ليتأكد أي شخص أن صندوق ليوا يغطي تكاليفه.",c_est:"أسعار الشحن من قوائم أسعار منشورة في الإمارات (المصادر أسفل الصفحة). سنؤكدها بعرض سعر مكتوب قبل الصندوق الأول.",
+c_h:"كيف تُوزَّع الأموال",c_p:"أرقام بسيطة ليتأكد أي شخص أن صندوق ليوا يغطي تكاليفه.",c_est:"أسعار الشحن من قوائم أسعار منشورة في الإمارات (المصادر أسفل الصفحة). سنؤكدها بعرض سعر مكتوب قبل الصندوق الأول. لم تُحتسب بعد: رسوم الدفع بالبطاقة (نحو ٢ إلى ٣٪) ومكافأة لمضيف نقطة الاستلام.",
 c1_h:"صندوق مدينة مشترك واحد",c1_n:"عدد العائلات في الصندوق",c_fee:"رسوم التوصيل من العائلات",c_cour:"الشحن من ليوا إلى المدينة، كرتونتان بوزن ١٠ كغ",c_pack:"مواد التغليف",c_pay:"أجر الشاب المسؤول عن التغليف",c_left:"المتبقي",
 c_ok:"هذا الصندوق يغطي تكاليفه.",c_no:"نحتاج {n} عائلات إضافية. الصناديق الصغيرة تنتظر الموعد الشهري التالي.",c_save:"توفّر العائلات {m} معًا مقارنة بالإرسال المنفرد.",c_each:"الإرسال المنفرد: {a} مع الضريبة لكل عائلة. في الصندوق المشترك: {b}.",
 c2_h:"جرة عسل سدر، {m}",c2_prod:"حصة أم سعيد",c2_lb:"حصة صندوق ليوا لتشغيل التطبيق",
@@ -1260,12 +1318,12 @@ c3_h:"تبنّي عذق، {m}",c3_f:"المزارع",c3_host:"مضيف يوم ا
 c4_h:"تشغيل التطبيق",c4:[["الموقع","GitHub Pages","٠ درهم"],["مساعد الذكاء الاصطناعي والحسابات","الباقة المجانية من Cloudflare","٠ درهم"],["عنوان الموقع (اختياري)","liwabox.ae","نحو ١٥٠ درهمًا في السنة"]],
 j_h:"اعمل مع صندوق ليوا",j_p:"أدوار مدفوعة لشباب الظفرة، ومتجر لكل منتج.",
 roles:[["packer","مغلّف الصناديق","يوم واحد في الشهر في مزيرعة","٤ دراهم عن كل طلب"],["host","مضيف يوم الحصاد","عطلات نهاية الأسبوع في يوليو","٢٠ درهمًا عن كل عائلة"],["photo","مصوّر المزرعة","زيارة مزرعة كل شهر من فبراير إلى يوليو","١٠ دراهم لكل عذق مقابل ٥ صور"],["producer","منتج","بيع العسل أو التمور أو البخور أو الحرف","احتفظ بـ٩٥٪ من كل عملية بيع"]],
-j_f:"أخبرنا عنك",j_name:"اسمك",j_town:"المدينة",j_role:"أرغب أن أكون",j_age:"العمر",j_a1:"١٦ أو ١٧",j_a2:"١٨ أو أكثر",j_par:"وليّ أمري موافق",j_wa:"رقم واتساب",j_go:"إرسال",j_req:"يرجى كتابة الاسم والمدينة ورقم واتساب.",j_parreq:"أقل من ١٨؟ يرجى تأكيد موافقة وليّ الأمر.",j_ok:"شكرًا يا {n}. سنراسلك على واتساب قبل أن يغادر الصندوق التالي ليوا.",j_priv:"تبقى بياناتك على هذا الجهاز حتى نتواصل معك.",
+j_f:"أخبرنا عنك",j_name:"اسمك",j_town:"المدينة",j_role:"أرغب أن أكون",j_age:"العمر",j_a1:"١٦ أو ١٧",j_a2:"١٨ أو أكثر",j_par:"وليّ أمري موافق",j_wa:"رقم واتساب",j_go:"إرسال",j_req:"يرجى كتابة الاسم والمدينة ورقم واتساب.",j_parreq:"أقل من ١٨؟ يرجى تأكيد موافقة وليّ الأمر.",j_ok:"شكرًا يا {n}! في هذا النموذج التجريبي تبقى بياناتك على هذا الجهاز. في الخدمة الفعلية سنراسلك على واتساب قبل أن يغادر الصندوق التالي ليوا.",j_priv:"تبقى بياناتك على هذا الجهاز حتى نتواصل معك.",
 towns:["مزيرعة","واحة ليوا","حميم","مدينة زايد","غياثي","الرويس","السلع","مدينة أخرى"],
 wa_b:"واتساب {n}",wa_share:"مشاركة على واتساب",wa_msg:"مرحبًا {n}، وجدت متجرك على صندوق ليوا.",wa_sh:"شاهد {s} على صندوق ليوا: {u}",wa_h:"رقم واتساب الخاص بك",wa_p:"يرى الزوار زر واتساب في صفحة متجرك.",wa_save:"حفظ الرقم",wa_ok:"تم حفظ رقم واتساب.",wa_bad:"يرجى إدخال رقم جوال إماراتي، مثل 050 123 4567.",
 inv_b:"دعوة يوم الحصاد",inv_h:"أنت مدعو إلى يوم الحصاد",inv_p:"عُد إلى ليوا واقطف {b} مع {w} في {f}. يستضيفك شباب من ليوا، مع القهوة العربية والرطب الطازج.",inv_when:"متى",inv_where:"أين",inv_cal:"أضف إلى التقويم",inv_t:"من ٦ إلى ١٠ صباحًا، قبل الحر",
 why_h:"لماذا تعود في يوليو؟",why_p:"يوليو هو موسم مهرجان ليوا للرطب والحصاد. تبنّي العذق يمنحك سببًا وموعدًا للعودة.",
-k_h:"طعم ليوا في البيت",k_p:"امسح الرمز لتطلب مسبقًا من منتجي اليوم. يسافر طلبك إلى مدينتك في الصندوق المشترك القادم.",k_o:"طلبات مسبقة اليوم",k_a:"عذوق متبناة اليوم",k_print:"اطبع بطاقة الطاولة",k_live:"يُحدَّث مباشرة",k_local:"محسوبة على هذا الجهاز",k_n:"بطاقة طاولة يوم العرض",
+k_h:"طعم ليوا في البيت",k_p:"امسح الرمز لتطلب مسبقًا من منتجي اليوم. يسافر طلبك إلى مدينتك في الصندوق المشترك القادم.",k_o:"طلبات تجريبية اليوم",k_a:"تبنيات تجريبية اليوم",k_print:"اطبع بطاقة الطاولة",k_live:"يُحدَّث مباشرة",k_local:"محسوبة على هذا الجهاز",k_n:"بطاقة طاولة يوم العرض",
 f_more:"صندوق ليوا",f_costs:"كيف يعمل المال",f_join:"اعمل معنا",f_card:"بطاقة طاولة يوم العرض"
 }};
 Object.keys(NT).forEach(l=>Object.assign(T[l],NT[l]));
@@ -1285,6 +1343,7 @@ function vHome(){
   
   return `<section class="hero hero2"><img src="img/hd/hero.jpg" alt="Liwa dunes and date palms at golden hour"><div class="wrap"><div class="hgrid"><div><span class="kicker">${ico.leaf} ${t("h2_k")}</span><h1>${t("h2_h")}</h1><p class="lead">${t("h2_p")}</p><div class="row"><a class="btn saf" href="#shop">${t("h2_b1")}</a><a class="btn glass" href="#palm">${t("h2_b2")}</a></div></div>
   <a class="ticket" href="#box"><span class="tk1">${f(t("h2_t"),{c:L(c.n)})}</span><b>${f(t("h2_t2"),{d:fd(co.d,{weekday:"long",day:"numeric",month:"long"})})}</b><span class="tk2"><img src="img/hd/box.jpg" alt="">${t("h2_t3")}<em>${money(BOX.fee)}</em></span><span class="tk3">${P.map(p=>`<img src="${p.img}" alt="">`).join("")}<span>${f(t("cut2"),{n:num(co.days)})}</span></span></a></div></div></section>
+  ${routeMap()}
   <section class="sec"><div class="wrap"><div class="sh"><div><h2>${t("only_h")}</h2><p>${t("only_p")}</p></div></div>
    <div class="only"><article class="feat fbox"><h3>${t("o1_h")}</h3><p>${t("o1_p")}</p>
     <div class="vs"><div class="alone"><span>${t("o1_a")}</span><b>${money(BOX.alone)}</b><small>${t("o1_a2")}</small></div><div class="tog"><span>${t("o1_t")}</span><b>${money(BOX.fee)}</b><small>${t("o1_t2")}</small></div></div>
@@ -1379,7 +1438,7 @@ document.addEventListener("submit",e=>{
 });
 /* ================= v6: live city box, how it runs, sources, text size ================= */
 Object.assign(T.en,{
-fill_n:"{n} of {b} families in this month's {c} box",fill_0:"Be the first family in this month's {c} box",fill_ok:"It covers its costs. Every extra family makes it cheaper to run.",fill_more:"{n} more families and it covers its costs.",fill_inv:"Invite friends to fill it",fill_msg:"I'm adding to this month's Liwa Box to {c}: honey, dates and bakhoor from Liwa families, AED 15 delivery. {u}",fill_live:"Live count",
+fill_n:"{n} of {b} families in this month's {c} box (demo count)",fill_0:"Be the first family in this month's {c} box",fill_ok:"It covers its costs. Every extra family makes it cheaper to run.",fill_more:"{n} more families and it covers its costs.",fill_inv:"Invite friends to fill it",fill_msg:"I'm adding to this month's Liwa Box to {c}: honey, dates and bakhoor from Liwa families, AED 15 delivery. {u}",fill_live:"Live count",
 pick_h:"Collect from your city's Liwa Box point",pick_p:"The shared box arrives at one collection point in {c}. We send you the address and pickup times on WhatsApp before it arrives.",
 cod:"Online card payment",
 run_h:"How Liwa Box runs",run:[["Licences","Each producer sells under an Abu Dhabi trader licence for home businesses (about AED 800 for two years). Liwa Box needs an online trade licence (Tajer eCommerce). Before the first box we confirm food-safety approval for each product with ADAFSA."],["Packing day","Once a month in Mezaira'a. Producers bring their orders, and a young packer checks every item against the list and seals the cartons."],["Heat and freshness","Honey, dried dates and bakhoor travel well all year. Fresh rutab travels only in July, in insulated cool boxes."],["Collection points","One partner shop or host home in each city keeps the box until families collect. Families have already paid online, so collecting takes a minute."],["If something goes wrong","A broken or missing item is replaced in the next box or refunded. Producers are paid once families collect."],["First three months","Start with Dubai only. Add Abu Dhabi and Al Ain once a city's box reaches 10 families."]],
@@ -1388,7 +1447,7 @@ c_cour_n:"2 × (AED 34 + AED 8 remote-area fee) + fuel",
 big_on:"Larger text",big_off:"Normal text",skip:"Skip to content",c_reset:"Start a new chat",c_done:"Chat cleared."
 });
 Object.assign(T.ar,{
-fill_n:"{n} من {b} عائلات في صندوق {c} هذا الشهر",fill_0:"كن أول عائلة في صندوق {c} هذا الشهر",fill_ok:"يغطي تكاليفه، وكل عائلة إضافية تجعل تشغيله أرخص.",fill_more:"بقيت {n} عائلات ليغطي الصندوق تكاليفه.",fill_inv:"ادعُ أصدقاءك ليكتمل الصندوق",fill_msg:"أضيف طلبي إلى صندوق ليوا المتجه إلى {c} هذا الشهر: عسل وتمور وبخور من عائلات ليوا، والتوصيل ١٥ درهمًا. {u}",fill_live:"عدد مباشر",
+fill_n:"{n} من {b} عائلات في صندوق {c} هذا الشهر (عدد تجريبي)",fill_0:"كن أول عائلة في صندوق {c} هذا الشهر",fill_ok:"يغطي تكاليفه، وكل عائلة إضافية تجعل تشغيله أرخص.",fill_more:"بقيت {n} عائلات ليغطي الصندوق تكاليفه.",fill_inv:"ادعُ أصدقاءك ليكتمل الصندوق",fill_msg:"أضيف طلبي إلى صندوق ليوا المتجه إلى {c} هذا الشهر: عسل وتمور وبخور من عائلات ليوا، والتوصيل ١٥ درهمًا. {u}",fill_live:"عدد مباشر",
 pick_h:"استلم من نقطة صندوق ليوا في مدينتك",pick_p:"يصل الصندوق المشترك إلى نقطة استلام واحدة في {c}. نرسل لك العنوان ومواعيد الاستلام على واتساب قبل وصوله.",
 cod:"الدفع الإلكتروني بالبطاقة",
 run_h:"كيف يعمل صندوق ليوا",run:[["التراخيص","يبيع كل منتج بموجب رخصة تاجر للأعمال المنزلية في أبوظبي (نحو ٨٠٠ درهم لسنتين). ويحتاج صندوق ليوا إلى رخصة تجارة إلكترونية (تاجر). وقبل الصندوق الأول نتأكد من موافقة جهاز أبوظبي للزراعة والسلامة الغذائية على كل منتج."],["يوم التغليف","مرة في الشهر في مزيرعة. يحضر المنتجون طلباتهم، ويطابق شاب من المنطقة كل منتج مع القائمة ويغلق الكراتين."],["الحر والطزاجة","العسل والتمر المجفف والبخور تسافر جيدًا طوال العام. أما الرطب الطازج فيُرسل في يوليو فقط، في صناديق مبردة."],["نقاط الاستلام","متجر شريك أو بيت مضيف في كل مدينة يحفظ الصندوق حتى تستلم العائلات طلباتها، وقد دفعت العائلات إلكترونيًا مسبقًا، فلا يستغرق الاستلام سوى دقيقة."],["إذا حدثت مشكلة","يُستبدل المنتج المكسور أو الناقص في الصندوق التالي أو يُرد ثمنه. ويُدفع للمنتجين بعد أن تستلم العائلات."],["الأشهر الثلاثة الأولى","نبدأ بدبي فقط، ثم نضيف أبوظبي والعين عندما يصل صندوق المدينة إلى ١٠ عائلات."]],
@@ -1420,9 +1479,9 @@ document.addEventListener("click",e=>{const el=e.target.closest("#bigBtn,#bigF,#
 setInterval(()=>{const b=curRoute().base;if((b==="home"||b==="box")&&!document.hidden)loadBoxes()},30000);
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.lf==="price"){const pb=$("payb");if(pb)pb.outerHTML=payBox(e.target.value)}});
 /* ================= v8: tester role switch, 95% payout, voice language ================= */
-Object.assign(T.en,{bd_95:"95% direct producer share",bd_fam:"Al Dhafra family producer",bd_harv:"July harvest",fill_cmp:"Sent alone {a} · in the shared box {b}",tb_q:"Testing Liwa Box? Try it as:",tb_p:"Producer",tb_v:"Visitor",tb_pd:"Opens the producer sign-in",tb_vd:"Opens the shop, no sign-in needed",tb_ok_p:"You're now Umm Saeed, a producer. Try listing a product by voice.",tb_ok_v:"You're browsing as a visitor. Add something to your box.",
+Object.assign(T.en,{bd_95:"95% direct producer share",bd_fam:"Al Dhafra family producer",bd_harv:"July harvest",fill_cmp:"Sent alone {a} · in the shared box {b}",tb_q:"Testing Liwa Box? Try it as:",tb_p:"Producer",tb_v:"Visitor",tb_pd:"Opens the producer sign-in",tb_vd:"Opens the home page, no sign-in needed",tb_ok_p:"You're now Umm Saeed, a producer. Try listing a product by voice.",tb_ok_v:"You're browsing as a visitor. Add something to your box.",
 pay_h:"Producer payout",pay_line:"95% of the {p} sale price. The 5% platform fee ({b}) keeps the app running.",pay_kpi:"Your share of sales",v_lang:"The microphone listens in {l}; switch the language at the top to speak in the other one. Voice works best in Chrome, Edge or Safari, and you can always type instead.",lang_en:"English",lang_ar:"Arabic"});
-Object.assign(T.ar,{bd_95:"٩٥٪ حصة مباشرة للمنتج",bd_fam:"عائلة منتجة من الظفرة",bd_harv:"حصاد يوليو",fill_cmp:"إرسال منفرد {a} · في الصندوق المشترك {b}",tb_q:"هل تجرّب صندوق ليوا؟ جرّبه بصفة:",tb_p:"منتج",tb_v:"زائر",tb_pd:"يفتح صفحة دخول المنتجين",tb_vd:"يفتح المتجر دون تسجيل دخول",tb_ok_p:"أنت الآن أم سعيد، منتجة. جرّب إضافة منتج بالصوت.",tb_ok_v:"أنت تتصفح كزائر. أضف شيئًا إلى صندوقك.",
+Object.assign(T.ar,{bd_95:"٩٥٪ حصة مباشرة للمنتج",bd_fam:"عائلة منتجة من الظفرة",bd_harv:"حصاد يوليو",fill_cmp:"إرسال منفرد {a} · في الصندوق المشترك {b}",tb_q:"هل تجرّب صندوق ليوا؟ جرّبه بصفة:",tb_p:"منتج",tb_v:"زائر",tb_pd:"يفتح صفحة دخول المنتجين",tb_vd:"يفتح الصفحة الرئيسية دون تسجيل دخول",tb_ok_p:"أنت الآن أم سعيد، منتجة. جرّب إضافة منتج بالصوت.",tb_ok_v:"أنت تتصفح كزائر. أضف شيئًا إلى صندوقك.",
 pay_h:"حصة المنتج",pay_line:"٩٥٪ من سعر البيع البالغ {p}. أما رسوم المنصة ٥٪ ({b}) فتغطي تشغيل التطبيق.",pay_kpi:"حصتك من المبيعات",v_lang:"يستمع الميكروفون باللغة {l}، ويمكنك تغيير اللغة من الأعلى للتحدث باللغة الأخرى. يعمل الإدخال الصوتي بأفضل شكل في Chrome أو Edge أو Safari، ويمكنك الكتابة دائمًا بدلًا من ذلك.",lang_en:"الإنجليزية",lang_ar:"العربية"});
 const payBox=pr=>{pr=Math.max(0,Math.round(+pr||0));const a=Math.round(pr*.95*100)/100,b=Math.round((pr-a)*100)/100;return `<div class="payb" id="payb"><div class="payt"><b>${t("pay_h")}</b><span class="badge g">${t("bd_95")}</span></div><strong class="paya">${money(a)}</strong><span>${f(t("pay_line"),{p:money(pr),b:money(b)})}</span><div class="paybar" aria-hidden="true"><i style="flex:95"></i><i style="flex:5"></i></div></div>`};
 function testBar(){const el=$("testbar");if(!el)return;const r=curRoute(),prod=r.base==="studio",vis=!prod&&(S.guest||ACC)&&r.base!=="studio";
@@ -1430,11 +1489,11 @@ function testBar(){const el=$("testbar");if(!el)return;const r=curRoute(),prod=r
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=as-prod],[data-act=as-vis]");if(!el)return;e.preventDefault();e.stopPropagation();
   if(!ACC)S.guest=true;closeGate();CHAT=null;$("chat")?.classList.remove("on");
   if(el.dataset.act==="as-prod"){S.session=null;STAB="voice";LISTING=null;save();if(location.hash==="#studio")route();else location.hash="#studio";scrollTo({top:0});setTimeout(()=>document.querySelector("#liForm [name=u]")?.focus(),80)}
-  else{S.session=null;save();if(location.hash==="#shop")route();else location.hash="#shop";scrollTo({top:0});toast(t("tb_ok_v"))}},true);
+  else{S.session=null;save();if(location.hash==="#home"||location.hash==="")route();else location.hash="#home";scrollTo({top:0});toast(t("tb_ok_v"))}},true);
 
 /* ================= v10: online card payment only ================= */
-Object.assign(T.en,{cod:"Online card payment",pc_sub:"Visa, Mastercard and other debit or credit cards. You pay when you order.",pc_btn:"Pay {m} by card",pc_h:"Secure card payment",pc_p:"In the live service you will enter your card on a licensed payment provider's secure page, and Liwa Box never sees or stores your card number.",pc_demo:"This is a prototype, so no real payment is taken and no card details are asked for.",pc_go:"Confirm demo payment",pc_back:"Back to details",pc_total:"Amount to pay",pc_paid:"Paid by card"});
-Object.assign(T.ar,{cod:"الدفع الإلكتروني بالبطاقة",pc_sub:"فيزا وماستركارد وبطاقات الخصم والائتمان الأخرى. تدفع عند الطلب.",pc_btn:"ادفع {m} بالبطاقة",pc_h:"دفع آمن بالبطاقة",pc_p:"في الخدمة الفعلية تُدخل بيانات بطاقتك في صفحة آمنة لدى مزوّد دفع مرخّص، ولا يرى صندوق ليوا رقم بطاقتك ولا يحفظه.",pc_demo:"هذا نموذج تجريبي، لذلك لا يُخصم أي مبلغ حقيقي ولا نطلب بيانات البطاقة.",pc_go:"تأكيد الدفع التجريبي",pc_back:"العودة إلى التفاصيل",pc_total:"المبلغ المطلوب",pc_paid:"مدفوع بالبطاقة"});
+Object.assign(T.en,{cod:"Online card payment",pc_sub:"Visa, Mastercard and other debit or credit cards. You pay when you order.",pc_btn:"Pay {m} by card",pc_h:"Secure card payment",pc_p:"In the live service you will enter your card on a licensed payment provider's secure page, and Liwa Box never sees or stores your card number.",pc_demo:"This is a prototype, so no real payment is taken and no card details are asked for.",pc_go:"Confirm demo payment",pc_back:"Back to details",pc_total:"Amount to pay",pc_paid:"Demo payment, no money taken"});
+Object.assign(T.ar,{cod:"الدفع الإلكتروني بالبطاقة",pc_sub:"فيزا وماستركارد وبطاقات الخصم والائتمان الأخرى. تدفع عند الطلب.",pc_btn:"ادفع {m} بالبطاقة",pc_h:"دفع آمن بالبطاقة",pc_p:"في الخدمة الفعلية تُدخل بيانات بطاقتك في صفحة آمنة لدى مزوّد دفع مرخّص، ولا يرى صندوق ليوا رقم بطاقتك ولا يحفظه.",pc_demo:"هذا نموذج تجريبي، لذلك لا يُخصم أي مبلغ حقيقي ولا نطلب بيانات البطاقة.",pc_go:"تأكيد الدفع التجريبي",pc_back:"العودة إلى التفاصيل",pc_total:"المبلغ المطلوب",pc_paid:"دفع تجريبي، لم يُخصم أي مبلغ"});
 let PAYOK=false,PAYFORM=null;
 function payHTML(tot){return `<button class="x" data-act="close" aria-label="${t("close")}">×</button><div class="pad payst"><span class="pcico big" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h2 style="font-size:26px">${t("pc_h")}</h2><div class="pctot"><span>${t("pc_total")}</span><b>${money(tot)}</b></div><p class="mut">${t("pc_p")}</p><p class="pcdemo">${t("pc_demo")}</p><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-act="paygo">${t("pc_go")}</button><button class="btn ghost" data-act="close">${t("pc_back")}</button></div></div>`}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=paygo]");if(!el)return;e.preventDefault();e.stopPropagation();PAYOK=true;closeModal(true);if(PAYFORM&&document.body.contains(PAYFORM))PAYFORM.requestSubmit();else PAYOK=false},true);
@@ -1554,7 +1613,7 @@ Reply as Liwa Guide to the visitor's last message.`;
 Your products:
 ${its}
 Liwa Box facts: orders for each city travel together in one shared monthly box (AED 15 delivery per family); schedule: ${cityText()}. You can add gift notes and personal touches. Today is ${now}. ${about}
-Answer ANY question the visitor asks, in first person, warmly and naturally, like a real person texting from their farm or home: 1-4 sentences. You can talk about your craft, your family life, Liwa, Emirati traditions, recipes, storage, delivery, prices, or anything else. Stay consistent with the facts above and never invent other products or prices. No medical claims. If sincerely asked whether you are real, say kindly that you are a demo producer voiced by AI in Zayn and Arush's student prototype. Reply in the language of the visitor's last message. Plain text only.
+Answer ANY question the visitor asks, in first person, warmly and naturally, like a real person texting from their farm or home: 1-4 sentences. You can talk about your craft, your products, Liwa, Emirati traditions, recipes, storage, delivery and prices. Use only the facts above: never invent personal or family details, stories, stock, discounts, delivery promises, other products or prices. If asked something personal or something not in the facts above, say kindly that you are a sample producer voiced by AI in Zayn and Arush's student prototype, so you cannot share that. No medical claims. If asked whether you are real, say clearly that you are a sample producer voiced by AI in a student prototype. Reply in the language of the visitor's last message. Plain text only.
 Conversation so far:
 ${hist}
 Reply as ${p.name.en}.`;
@@ -1793,10 +1852,35 @@ document.addEventListener("input",e=>{
 });
 $("langBtn").addEventListener("click",()=>{S.lang=S.lang==="en"?"ar":"en";save();route();renderChat();if($("layer").classList.contains("on")&&location.hash.startsWith("#product-"))openProduct(location.hash.slice(9))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.open){location.hash="#product-"+e.target.dataset.open}if(e.key==="Escape"){if($("layer").classList.contains("on"))closeModal();else if($("chat").classList.contains("on"))closeChat()}});
+/* ================= v15: animated route map, Liwa to three cities ================= */
+function routeMap(){
+  const ar=S.lang==="ar";
+  const C=[{id:"ad",x:286,y:122,en:"Abu Dhabi",a:"أبوظبي",},{id:"dxb",x:470,y:52,en:"Dubai",a:"دبي",},{id:"ain",x:560,y:150,en:"Al Ain",a:"العين",}];
+  const L0={x:110,y:262};
+  const CP={ad:[150,150],dxb:[380,230],ain:[380,300]};const path=c=>`M${L0.x} ${L0.y} Q ${CP[c.id][0]} ${CP[c.id][1]} ${c.x} ${c.y}`;
+  const sel=S.city;
+  const routes=C.map((c,i)=>{const on=c.id===sel;return `<path id="rt-${c.id}" d="${path(c)}" class="rt${on?" on":""}"/>
+    <g class="rbox" style="--d:${i*1.1}s"><animateMotion dur="3.3s" begin="-${i*1.1}s" repeatCount="indefinite" rotate="0"><mpath href="#rt-${c.id}"/></animateMotion><rect x="-11" y="-9" width="22" height="18" rx="4"/><path d="M-11 -3h22M0 -9v18" /></g>
+    <g class="rcity${on?" on":""}" transform="translate(${c.x} ${c.y})"><circle r="${on?11:8}"/><text y="-18" text-anchor="middle">${ar?c.a:c.en}</text><text class="km" y="28" text-anchor="middle">${((CITIES.find(x=>x.id===c.id)||{}).km||"").replace(" km",ar?" كم":" km")}</text></g>`}).join("");
+  return `<section class="sec rsec"><div class="wrap rgrid">
+   <div><p class="rk">${ar?"صندوق واحد، ثلاث مدن":"One box, three cities"}</p><h2>${ar?"من ليوا إلى مدينتك، مرة كل شهر":"From Liwa to your city, once a month"}</h2>
+   <p class="mut">${ar?"بدل أن يُرسل كل طلب وحده، تجتمع طلبات كل مدينة في صندوق واحد يغادر ليوا كل شهر. كلما انضمت عائلات أكثر، صار الإرسال أرخص للجميع.":"Instead of every order travelling alone, each city's orders share one box that leaves Liwa every month. The more families join, the cheaper it is for everyone."}</p>
+   <div class="rstats"><div><b>AED 15</b><span>${ar?"لكل عائلة":"per family"}</span></div><div><b>1</b><span>${ar?"شحنة لكل مدينة شهريًا":"shipment per city a month"}</span></div><div><b>10</b><span>${ar?"عائلات تغطي التكاليف":"families cover the costs"}</span></div></div></div>
+   <figure class="rmap" aria-label="${ar?"خريطة توضيحية: صناديق تنطلق من ليوا إلى أبوظبي ودبي والعين":"Illustration: boxes travelling from Liwa to Abu Dhabi, Dubai and Al Ain"}">
+    <svg viewBox="0 0 640 320" role="img">
+     <path class="rcoast" d="M20 210 C 120 190, 200 150, 280 118 S 420 60, 520 20"/>
+     <text class="rsea" x="120" y="110">${ar?"الخليج العربي":"Arabian Gulf"}</text>
+     ${routes}
+     <g class="rliwa" transform="translate(${L0.x} ${L0.y})"><circle r="16"/><text y="5" text-anchor="middle" class="rl">★</text><text y="40" text-anchor="middle">${ar?"ليوا · الظفرة":"Liwa · Al Dhafra"}</text></g>
+    </svg><figcaption class="small mut">${ar?"رسم توضيحي، ليس خريطة بمقياس رسم.":"Illustration, not to scale."}</figcaption></figure>
+  </div></section>`;
+}
+
 
 route();
 if(ACC_ON){if(ACC&&ACC.token)accLoad();else gate()}
 }
+
 </script>
 </body>
 </html>
