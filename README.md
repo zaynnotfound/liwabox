@@ -22,7 +22,7 @@ Team: Zayn and Arush (Year 7)
 | 1. Impact and value to the community | [Who in Al Dhafra benefits](#who-in-al-dhafra-benefits) and [Impact in numbers](#impact-in-numbers) |
 | 2. Relevance to the challenge | [The problem](#the-problem): festival visitors buy once and never again (7 of 11 in our survey) |
 | 3. Feasibility of implementation | [How the money works](#how-the-money-works) (Aramex proof, the AED 15 box, break-even at 10 families) and [How Liwa Box runs](#how-liwa-box-runs) (licences, packing day, freshness) |
-| 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour) and [What Liwa Box does](#what-liwa-box-does) |
+| 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour), [What Liwa Box does](#what-liwa-box-does) and [Automated tests](#automated-tests) (19 of 19 checks pass) |
 | 5. Scalability after the hackathon | [How Liwa Box scales](#how-liwa-box-scales) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [User testing](#user-testing) (2 testers on video, 26 survey responses) and the Aramex screenshots |
 | 7. Repo documentation and completeness | This README, the presentation video above, [Try it yourself](#try-it-yourself) and screenshots |
@@ -218,6 +218,24 @@ A one-minute anonymous survey: "Liwa Box: Would you reorder from Liwa?" These 26
 | A map of pickup points before checkout, restock dates, search and filter, Apple Pay | Next steps |
 
 Evidence: [form questions](docs/survey-form-1.png) ([2](docs/survey-form-2.png), [3](docs/survey-form-3.png)) · [all 26 responses, no names or emails](docs/liwa-box-survey-responses.xlsx)
+
+## Automated tests
+
+Liwa Box comes with its own tests, so anyone can check in about a minute that it works. [`tests/smoke_test.py`](tests/smoke_test.py) opens the real app in a real browser and runs **19 checks**:
+
+- **Every page works.** All 16 pages are checked in English and Arabic (right-to-left), on a laptop screen and a phone screen. Each page must show content, fit the screen, show no "undefined" and throw no JavaScript errors.
+- **Ordering works from start to finish.** The test adds a box, fills in checkout and pays (demo payment). It then checks that the order is saved, that the receipt shows the AED 15 shared delivery, and that the producer sees the new order in the Producer studio.
+- **Adopt a Palm works on a phone.** The page must show farms and prices with no errors.
+
+The tests run offline (the AI server, fonts and Stripe are blocked), so they check the app itself and give the same result every time.
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python tests/smoke_test.py
+```
+
+Last run, 19 December 2026: **19 of 19 checks passed.**
 
 ## Testable claims
 
