@@ -17,6 +17,8 @@ Team Terra Nexus: Zayn and Arush (Year 7)
 
 ## For judges: where to find each criterion
 
+**Start here: [JUDGES.md](JUDGES.md)** has everything in one file: how the data flows, technical notes, what is new, and what is real or simulated.
+
 | Criterion | Where to look |
 |---|---|
 | 1. Impact and value to the community | [Who in Al Dhafra benefits](#who-in-al-dhafra-benefits) and [Impact in numbers](#impact-in-numbers) |
@@ -300,6 +302,7 @@ AI tools are encouraged in this hackathon. We used:
 ## How it is built
 
 - `index.html`: the whole app in one file (HTML, CSS and JavaScript, with images included). It runs in any browser, on a phone or a computer.
+- `v2/`: a preview copy we used to try changes safely. It is **not** the submission; the live app is `index.html` above.
 - `worker/worker.js`: a Cloudflare Worker for AI chat, AI images, visitor accounts (passwords are salted and hashed with PBKDF2), shared Bridge chats, Stripe checkout (test keys only; live keys are refused), the demo-day tally and the live count of families in each city box.
 
 **Run it yourself:** download `index.html` and open it in a browser. To use your own AI helper, deploy `worker/worker.js` on Cloudflare with a Workers AI binding called `AI` and a KV namespace binding called `LIWA_KV`, then change `window.LIWA_AI_URL` near the top of `index.html`. To switch on Stripe test payments, add a Stripe test secret key (it starts with `sk_test_`) to the Worker as a secret named `STRIPE_SECRET_KEY`.
