@@ -2,6 +2,9 @@
 
 **Adopt a palm in Liwa, and get its families' dates and honey in one shared box to your city.** Adopt a Palm is our main idea: visitors adopt a palm on a Liwa farm (alone, as a family, a school class or a company grove), follow it from pollination to harvest, gift it, and come back in July to pick it. Every order for a city travels together in one monthly box, so delivery is AED 15 per family, collected from one Liwa Box point in your city.
 
+**Link to Presentation:**
+https://drive.google.com/file/d/1tRZqY8C2nP4HKpwsGQDz24N3sobQAus8/view?usp=sharing
+
 **Tatweer Hackathon Edition 2 · Track 2: Community ("From visitors to opportunity")**
 Team: Zayn and Arush (Year 7)
 
