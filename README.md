@@ -87,6 +87,7 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 | Buying at the festival stall | After the festival there is no easy way to buy from the same family again. | Follow a producer and reorder all year, plus festival directions and history. |
 | Translation apps | Copy and paste between apps; the seller still has to reply. | A real two-way conversation with the producer, written and spoken. |
 | Date gift boxes | A one-off purchase with no link to a farm. | Adopt a Palm: a palm on a Liwa farm, picked with the farmer in July. |
+| Adopt-a-tree platforms (such as CrowdFarming in Spain) | People adopt a tree, beehive or farm animal and the harvest is shipped to their home. Built for European farms and harvests shipped from Europe; no Liwa farms and nothing in Arabic. | Adopt a palm on a **Liwa** farm, follow it, and **come back to pick it with the farmer on Harvest Day** in July, as part of a visit to Liwa, joined to the AED 15 shared box and Bridge. |
 | QR codes or shop pages at festival stalls | Visitors can find the family again, but every order is still one expensive parcel from Liwa, arranged by hand, usually only in Arabic. | The same QR codes **plus** the AED 15 shared box, Bridge in the visitor's language, and Adopt a Palm as a reason to return. |
 
 **Our edge in one line:** other ideas help visitors *find* Liwa producers again; Liwa Box also solves the **delivery cost** (one shared box per city), the **language gap** (Bridge) and gives a **reason to come back** (Adopt a Palm and Harvest Day).
