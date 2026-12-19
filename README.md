@@ -9,7 +9,7 @@ https://drive.google.com/file/d/1tRZqY8C2nP4HKpwsGQDz24N3sobQAus8/view?usp=shari
 0:00 Introduction · 0:24 The problem (7 of 11 never reordered) · 0:48 Delivery cost proof (Aramex) · 1:12 The AED 15 shared city box · 1:36 Adopt a Palm · 2:00 Bridge translation · 2:12 How AED 15 covers its costs · 2:48 Who benefits · **3:00 Tester 1 (small-scale entrepreneur)** · **5:24 Tester 2 (visitor)** · 10:48 Survey results (26 responses) · 11:12 Pilot plan · 11:36 Try Liwa Box now
 
 **Tatweer Hackathon Edition 2 · Track 2: Community ("From visitors to opportunity")**
-Team: Zayn and Arush (Year 7)
+Team Terra Nexus: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/liwabox/
 
@@ -26,6 +26,7 @@ Team: Zayn and Arush (Year 7)
 | 5. Scalability after the hackathon | [How Liwa Box scales](#how-liwa-box-scales) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [User testing](#user-testing) (2 testers on video, 26 survey responses) and the Aramex screenshots |
 | 7. Repo documentation and completeness | This README, the presentation video above, [Try it yourself](#try-it-yourself) and screenshots |
+| Bonus: Partnership | [All Terrain Off-road Garage LLC, Dubai](docs/partnership/README.md) confirmed it is working with Liwa Box as our Dubai collection point for the pilot (WhatsApp, 19 Dec 2026) |
 
 ### 2-minute tour
 
@@ -155,6 +156,12 @@ Instead of one parcel per family, a city's orders are packed together in Liwa on
 - **A jar of Sidr honey (AED 180):** the producer keeps AED 171 (95%). Liwa Box keeps AED 9 (5%) to run the app.
 - **Adopting a palm (AED 150 farm):** farmer AED 105, Harvest Day host AED 20, photo reporter AED 10, running costs AED 15. On the AED 120 and AED 140 farms, the host, photo and running amounts stay the same and the farmer receives the rest (AED 75 and AED 95).
 - **Running the app:** the website (GitHub Pages) and the AI helper and accounts (Cloudflare free tier) cost AED 0. A web address would cost about AED 150 a year.
+
+## Partner
+
+**All Terrain Off-road Garage LLC, Dubai** has confirmed in writing that it is working with Liwa Box as our **Dubai collection point** for the pilot. If the project goes ahead, Dubai families collect their monthly Liwa Box parcels from the garage. Details will be agreed with the partner before the pilot starts, and the partner is happy for the judges to contact them.
+
+[See the request and the written confirmation (19 December 2026)](docs/partnership/README.md)
 
 ## How Liwa Box runs
 
