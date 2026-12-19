@@ -1,6 +1,6 @@
 # Liwa Box · صندوق ليوا
 
-**Adopt a palm in Liwa, and get its families' dates and honey in one shared box to your city.** Adopt a Palm is our main idea: visitors adopt a palm on a Liwa farm (alone, as a family, a school class or a company grove), follow it from pollination to harvest, gift it, and come back in July to pick it. Every order for a city travels together in one monthly box, so delivery is AED 15 per family.
+**Adopt a palm in Liwa, and get its families' dates and honey in one shared box to your city.** Adopt a Palm is our main idea: visitors adopt a palm on a Liwa farm (alone, as a family, a school class or a company grove), follow it from pollination to harvest, gift it, and come back in July to pick it. Every order for a city travels together in one monthly box, so delivery is AED 15 per family, collected from one Liwa Box point in your city.
 
 **Tatweer Hackathon Edition 2 · Track 2: Community ("From visitors to opportunity")**
 Team: Zayn and Arush (Year 7)
@@ -19,17 +19,17 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 
 | Feature | What it does |
 |---|---|
-| **Shared city box** | Orders for each city leave Liwa together once a month. Delivery is AED 15 per family instead of AED 37 plus VAT for a parcel sent alone. A live counter shows how full each city's box is. |
-| **Name your own palm** | Adopt one bunch on a real palm, get a photo at each stage (flowering to rutab), then pick it with the farmer on Harvest Day in July. Comes with a certificate and a calendar invitation. |
+| **Shared city box** | Orders for each city leave Liwa together once a month. Delivery is AED 15 per family, collected from one point in your city, instead of AED 37 plus VAT for a parcel sent alone (Quiqup's remote-area price). A counter shows how full each city's box is (during testing it counts test orders). |
+| **Name your own palm** | Adopt a palm on a Liwa farm (AED 120–150 depending on the farm), follow it through each stage (flowering to rutab), then pick its dates with the farmer on Harvest Day in July. The stage photos in the prototype are samples. Comes with a certificate and a calendar invitation. |
 | **Bridge: talk in any language** | Visitors write or speak to a producer in any language (English, Hindi, Urdu, Malayalam, Tagalog, Spanish and more). The producer's AI assistant answers straight away in the visitor's language, written and read aloud. The producer reads the whole chat in Arabic in the Producer studio, can reply in person (translated back automatically), and can switch the AI off. Chats are saved online, so the visitor and the producer can be on different phones. AI replies are always labelled. |
 | **Producer shops** | Each producer has a page with their story, a voice note, a QR code for their festival stall, a "Message in your language" button that opens Bridge, and WhatsApp buttons. |
-| **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. An **Orders** tab shows what to pack, a **Messages** tab shows every visitor conversation with unread counts, and AI designs posters for Instagram or the stall. |
+| **Producer studio** | Producers list products by speaking Arabic or English, and AI writes the listing in both languages. A live payout card shows the producer's 95% share of every sale. An **Orders** tab shows what to pack (demo: it shows orders placed on the same device), a **Messages** tab shows every visitor conversation with unread counts, and AI designs posters for Instagram or the stall. |
 | **Liwa Guide** | An AI assistant (bottom right) that answers any question, adds products to the box and opens pages. |
 | **Work with us** | Paid roles for young people of Al Dhafra: box packer, Harvest Day host, photo reporter. |
 | **Visit the festival** | One tap opens Google Maps directions to the Liwa festival at Tal Moreeb, from where you are or from Abu Dhabi, Dubai or Al Ain, with an animated route map. |
 | **History of the festival** | A timeline of Liwa's story, from the Bani Yas oasis to today's festival, in English and Arabic, with sources. |
 | **Printable receipt** | Every order has a receipt to view or print. |
-| **Accounts** | Visitors can create an account so their box, orders and chats follow them to any device. |
+| **Accounts** | Visitors can create an account so their box, orders and adoptions follow them to any device. Bridge chats are saved online separately. |
 | **Arabic and English** | The whole app works in both languages, including right-to-left layout. |
 | **Easy testing** | A "Try it as: Producer / Visitor" bar on every page takes testers straight to the producer sign-in or the shop. |
 | **Card payment through Stripe** | Checkout is connected to Stripe, a licensed payment provider: the visitor pays on Stripe's secure page and Liwa Box never sees card numbers. The prototype runs in Stripe **test mode** (test card 4242 4242 4242 4242), so no real money moves. If Stripe is not switched on, a clearly labelled demo payment is used instead. |
@@ -41,10 +41,10 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 
 | Feature | What it does |
 |---|---|
-| **Adopt a Palm (main hook)** | Adopt a palm alone, as a **family** (up to six names), a **school class** (pupils join with a code) or a **company grove** (ten palms). Each palm gets its own page with a growth track (pollination, fruit set, rutab, harvest) and a certificate. |
+| **Adopt a Palm (main hook)** | Adopt a palm alone, as a **family** (up to six names), a **school class** (pupils join with a code; demo, works on the same device) or a **company grove** (ten palms). Each palm gets its own page with a growth track (pollination, fruit set, rutab, harvest) and a certificate. |
 | **Gift a palm** | As Eidiya, a birthday present or for National Day, with a printable gift card and a share link. |
 | **Date points** | Every box order earns 1 point per AED, or 1.5 once you have adopted a palm. Points add extras to the next box or go toward adopting a palm. No multiplied points, no "we miss you" box and no donating points. Stored on the device (demo). |
-| **Story of the Palm cards** | One card in every box and on the site: date varieties, how every part of the palm was used, and one Arabic word each time. Customers collect all 12 over the year. Text is a draft to be checked by an Emirati heritage adviser. |
+| **Story of the Palm cards** | On the site now, and planned as one printed card in every box: date varieties, how every part of the palm was used, and one Arabic word each time. Customers collect all 12 over the year. Text is a draft to be checked by an Emirati heritage adviser. |
 | **Karam: Share a pack** | At checkout, add a small extra pack for a neighbour, a building guard or a friend, with a printed note. Tied to 2026, the UAE's Year of Family. |
 | **Palm of Giving (planned)** | The harvest of some palms goes to a licensed food charity in Ramadan, with Iftar boxes through a charity partner. Liwa Box never collects or holds money (Federal Law No. 3 of 2021). Shown as planned; the buttons are off until a licensed partner joins. |
 | **The Liwa Box Year** | One page with a card for each occasion: Liwa International Festival, Eid Al Etihad, Haq Al Laila, Ramadan, Eid Al Fitr, Eid Al Adha, Emirati Children's Day, Liwa Date Festival (Harvest Day) and Emirati Women's Day. Hijri dates are approximate. |
@@ -69,8 +69,8 @@ Hundreds of thousands of people visit Al Dhafra for the Liwa festivals. They mee
 
 | Who | What they gain |
 |---|---|
-| **Producers** | Keep selling all year, not only at the festival. Keep 95% of every sale. Paid for palmes months before harvest. |
-| **Young people of Al Dhafra** | Paid local jobs: AED 4 for every order packed, AED 20 for every family hosted on Harvest Day, AED 10 per bunch for farm photos. |
+| **Producers** | Keep selling all year, not only at the festival. Keep 95% of every sale. Paid for adopted palms months before harvest. |
+| **Young people of Al Dhafra** | Paid local jobs: AED 4 for every order packed, AED 20 for every family hosted on Harvest Day, AED 10 per adopted palm for farm photos. |
 | **Visitors** | The taste of Liwa at home, delivery for AED 15, and a reason to come back to Liwa in July. |
 
 ## How the money works
@@ -102,26 +102,14 @@ Instead of one parcel per family, a city's orders are packed together in Liwa on
 
 - Courier cost per family: 90 ÷ 12 = **AED 7.50**, compared with AED 52.80 for one parcel on the easier Abu Dhabi route.
 - Break-even: at **10 families**, 10 × 15 = 150 covers courier 90 + packing 20 + packer 40 = 150.
-- Courier prices for the cartons are estimates from published price lists; a written quote is our next step.
+- **These courier prices are estimates** from published UAE price lists (sources below), with prices before 5% VAT and about AED 6 for fuel. With VAT added (about AED 4.50), the box still covers its costs. Aramex could not quote online from Liwa at all, so we will confirm a courier that collects from Mezaira'a with a written quote before the first box.
 
 ![How the money works](docs/costs.jpg)
 
-Courier prices come from published UAE price lists (sources below). We will confirm them with a written quote before the first box.
-
-**One shared city box with 12 families**
-
-| | AED |
-|---|---|
-| Delivery paid by families (12 × 15) | 180 |
-| Courier, Liwa to the city, two 10 kg cartons: 2 × (34 + 8 remote-area fee) + fuel | − 90 |
-| Packing materials (12 × 2) | − 24 |
-| Young packer's pay (12 × 4) | − 48 |
-| **Left over** | **18** |
-
-- A parcel sent alone from Liwa costs **AED 37 plus VAT**. Quiqup's price list names Liwa as a remote area. In the shared box, delivery is **AED 15**, and families collect from one Liwa Box point in their city.
-- The box covers its own costs from **10 families**. The app shows a live count of families in each city's box this month, with a WhatsApp button to invite friends to fill it.
+- **Comparing one parcel sent alone:** Quiqup's published price for a remote area such as Liwa is **AED 37 plus VAT**. Aramex's online calculator gave **no rate** from Liwa, and **AED 52.80** for the easier Abu Dhabi to Dubai route. In the shared box, delivery is **AED 15**, and families collect from one Liwa Box point in their city.
+- The box covers its own costs from **10 families**. The app shows a count of families in each city's box this month, with a WhatsApp button to invite friends to fill it.
 - **A jar of Sidr honey (AED 180):** the producer keeps AED 171 (95%). Liwa Box keeps AED 9 (5%) to run the app.
-- **Adopting a bunch (AED 150):** farmer AED 105, Harvest Day host AED 20, photo reporter AED 10, running costs AED 15.
+- **Adopting a palm (AED 150 farm):** farmer AED 105, Harvest Day host AED 20, photo reporter AED 10, running costs AED 15. On the AED 120 and AED 140 farms, the host, photo and running amounts stay the same and the farmer receives the rest (AED 75 and AED 95).
 - **Running the app:** the website (GitHub Pages) and the AI helper and accounts (Cloudflare free tier) cost AED 0. A web address would cost about AED 150 a year.
 
 ## How Liwa Box runs
@@ -143,15 +131,47 @@ Courier prices come from published UAE price lists (sources below). We will conf
 |---|---|
 | Dec – Jan | Liwa International Festival: visitors meet producers and scan their QR codes. |
 | Every month | The shared box leaves Liwa for each city. |
-| Feb – Jun | Adopted bunches grow, with a photo from the farm at each stage. |
-| July | Harvest Day in Liwa: visitors return to pick their bunch, hosted by young locals. |
+| Feb – Jun | Adopted palms grow, with a photo from the farm at each stage. |
+| July | Harvest Day in Liwa: visitors return to pick their palm's dates, hosted by young locals. |
 
-## What users told us, and what we changed
+## User testing
 
-| Who tested | What they tried | What worked | What was confusing | What we changed |
-|---|---|---|---|---|
-| Tester 1, small-scale entrepreneur | Producer studio | Adding and removing products | Needed a dashboard to see and track orders | Added an **Orders** tab that lists every order to pack |
-| Tester 2, visitor | Visitor shop | Ordering products | The adoption and payment steps | Made adoption and payment shorter and clearer, and added a receipt |
+We collected two separate kinds of evidence. They are different groups of people and are reported separately.
+
+### 1. Hands-on testing: 2 testers, recorded on video
+
+Each tester used the working app while we filmed them.
+
+| Who tested | Video | What they tried | What worked | What was confusing | What we changed |
+|---|---|---|---|---|---|
+| Tester 1, small-scale entrepreneur | [Watch](https://drive.google.com/file/d/1p-FSRs4G2YaGf9Xz3em42kBlAsYpusk9/view?usp=drive_link) | Producer studio | Adding and removing products | Needed a dashboard to see and track orders | Added an **Orders** tab that lists every order to pack |
+| Tester 2, visitor | [Watch](https://drive.google.com/file/d/1bcZUPG2reeRzGndxJWf75ynhso3pjnOh/view?usp=drive_link) | Visitor shop | Ordering products | The adoption and payment steps | Made adoption and payment shorter and clearer, and added a receipt |
+
+### 2. Survey: 26 responses (Google Form)
+
+A one-minute anonymous survey: "Liwa Box: Would you reorder from Liwa?" These 26 people answered questions about the idea; they are not counted as hands-on testers.
+
+| Question | What people answered (out of 26) |
+|---|---|
+| Visited Liwa or a festival in Al Dhafra? | 12 yes, 13 not yet but would like to, 1 no |
+| Bought honey, dates or bakhoor there? | 11 yes. Of these 11, **7 did not buy from the same producers again** and 3 did |
+| What stops you reordering? (choose all) | Don't know if they deliver **12** · Buy similar products in my city **10** · Delivery too expensive **9** · Don't have their contact **9** |
+| Would you use the AED 15 shared city box? (1 = definitely not, 5 = definitely yes) | Average **4.0**. 16 chose 4 or 5, 9 chose 3, 1 chose 2, none chose 1 |
+| Would you adopt on a Liwa farm (about AED 150)? *(asked as "a date bunch", before we renamed it Adopt a Palm)* | **14 yes** (6 would visit in July, 8 want it delivered), 7 maybe, 5 no |
+| Which city? | Dubai 8 · Abu Dhabi 6 · Al Ain 6 · Other 6 |
+
+**What the comments asked for, and where it stands**
+
+| Comment | Status |
+|---|---|
+| A translator, because some producers had language barriers | Built: **Bridge** |
+| A map to get to Liwa | Built: **Visit the festival** directions |
+| A card payment option | Built: Stripe checkout (test mode) |
+| "I'd rather pay AED 25 for door-to-door" (1 person), and 8 people wanted their adoption harvest delivered | Next step: a delivered option for adoptions and a paid door-to-door option |
+| What happens if I can't come to Liwa in July? | Next step: an FAQ (the harvest can be delivered instead) |
+| A map of pickup points before checkout, restock dates, search and filter, Apple Pay | Next steps |
+
+Evidence: [form questions](docs/survey-form-1.png) ([2](docs/survey-form-2.png), [3](docs/survey-form-3.png)) · [all 26 responses, no names or emails](docs/liwa-box-survey-responses.xlsx)
 
 ## Pilot plan
 
@@ -160,7 +180,7 @@ Courier prices come from published UAE price lists (sources below). We will conf
 | Festival (Dec – Jan) | Sign up 3 producers at their stalls in the Liwa village; each stall shows its QR code | 3 producers listed, QR scans |
 | Month 1 | First Dubai box, one collection point | 10 families in the box (the break-even point) |
 | Months 2 – 3 | Add Abu Dhabi and Al Ain once each reaches 10 families | Families who reorder a second time |
-| July | Harvest Day for adopted bunches | Families who come back to Liwa |
+| July | Harvest Day for adopted palms | Families who come back to Liwa |
 
 **Next steps after the hackathon:** a written courier quote, live card payments once Liwa Box has a trade licence, prices checked on the server, and a WhatsApp version of the Producer studio.
 
