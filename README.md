@@ -5,6 +5,9 @@
 **Link to Presentation:**
 https://drive.google.com/file/d/1tRZqY8C2nP4HKpwsGQDz24N3sobQAus8/view?usp=sharing
 
+**Jump to a part of the presentation (about 12 minutes):**
+0:00 Introduction · 0:24 The problem (7 of 11 never reordered) · 0:48 Delivery cost proof (Aramex) · 1:12 The AED 15 shared city box · 1:36 Adopt a Palm · 2:00 Bridge translation · 2:12 How AED 15 covers its costs · 2:48 Who benefits · **3:00 Tester 1 (small-scale entrepreneur)** · **5:24 Tester 2 (visitor)** · 10:48 Survey results (26 responses) · 11:12 Pilot plan · 11:36 Try Liwa Box now
+
 **Tatweer Hackathon Edition 2 · Track 2: Community ("From visitors to opportunity")**
 Team: Zayn and Arush (Year 7)
 
