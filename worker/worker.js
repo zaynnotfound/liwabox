@@ -17,7 +17,7 @@ async function hashPw(pw, saltHex) {
 // Bridge: producer keys are SHA-256 of "liwabox-bridge:<id>:<password>" for the sample producers.
 const PRODUCER_KEYS = {"honey": "140888b394ad0284af7c0d43b3a4560afb652cca8223446d9e416ea75856060f", "dates": "581a04c8a67c289fe78bc27a4146862345fb127f0449a47382154e936cdfe919", "bakhoor": "a06150f1c349fcc7071971fd8750ec888886529d0f922292d9092c976f677d32"};
 const PRODUCERS = Object.keys(PRODUCER_KEYS);
-const RETURN_OK = /^https:\/\/zaynnotfound\.github\.io\/liwabox\/|^http:\/\/localhost(:\d+)?\//;
+const RETURN_OK = /^https:\/\/zaynnotfound\.github\.io\/(liwabox|yahla)\/|^http:\/\/localhost(:\d+)?\//;
 const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 export default {
