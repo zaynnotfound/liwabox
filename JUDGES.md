@@ -9,6 +9,7 @@ Everything the judges need, in one file. **Team Terra Nexus: Zayn and Arush (Yea
 | **Partnership proof** | [All Terrain Off-road Garage LLC, Dubai collection point](docs/partnership/README.md) (WhatsApp confirmation, 19 Dec 2026) |
 | **User evidence** | [2 testers on video and a 26-response survey](README.md#user-testing) |
 | **Automated tests** | [`tests/smoke_test.py`](tests/smoke_test.py): 19 of 19 checks pass |
+| **How we built it** | [CHANGELOG.md](CHANGELOG.md): day by day, from our commit history, and what testing changed |
 
 ## 1. Hardware
 
