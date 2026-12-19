@@ -318,7 +318,7 @@ We used **Claude** to generate the code, design the app and troubleshoot problem
 | On phones, the top bar was wider than the screen | Rearranged the header so it fits |
 | Voice listing only understood Arabic | The microphone now listens in the language the app is set to |
 | Testers could get stuck on the sign-in screen | Added a "Try it as: Producer / Visitor" bar to every page |
-| The design looked too playful for judges | Moved to a formal look with Inter and Tajawal fonts, line icons and clear badges |
+| The design looked too playful for testers | Moved to a formal look with Inter and Tajawal fonts, line icons and clear badges |
 | Our colours looked like an existing snack brand | Changed to UAE colours, with a Liwa Festival red header and Sadu patterns |
 | Some labels made the demo look like real sales | Labelled every demo count, payment and receipt honestly |
 | Visitors and producers did not share a language | Built Bridge, a two-way AI interpreter with read-aloud |
